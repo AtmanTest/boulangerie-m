@@ -56,7 +56,7 @@ Le harness exécute ~35 cas automatisés (accueil, carte, admin, étiquettes, AP
 
 ## À personnaliser avant mise en ligne
 
-- ~~adresse & horaires~~ : **à jour** — 227 rue Étienne Marcel, 93100 Montreuil (Croix de Chavaux), 09 86 17 29 01, tous les jours 7h–20h30, Instagram @latelierm_boulangerie ;
+- ~~adresse & horaires~~ : **à jour** — 8 rue d'Alembert, 93100 Montreuil, 09 86 17 29 01, tous les jours 7h–20h30, Instagram @latelierm_boulangerie ;
 - images de la section « La maison » : visages IA remplacés par des photos au rendu documentaire (Pollinations.ai) — **remplaçables en 1 clic dans l'admin** (panneau « Photos perso & avis », 3 max, redimensionnement automatique) ;
 - prix du JARDIN GOURMAND chocolat et ingrédients des COOKIES / FRAMBOISIER 25 CM / CHOCOLAT 25 CM (« à compléter » dans les PDF d'origine — visibles en badge dans l'admin) ;
 - code de l'espace admin (`PIN` en tête de `assets/js/admin.js` — verrouillage léger côté navigateur, le site étant statique).

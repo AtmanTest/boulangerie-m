@@ -84,7 +84,7 @@ Trois leviers, trois questions :
 - ✅ Fidélité : présentation de la carte à tampons + consigne + anniversaire + parrainage
 - ✅ Transmission : bouton « Parler de la maison autour de moi » (partage natif mobile)
 - ✅ Conversion mobile : barre fixe Appeler / Itinéraire / La carte
-- ✅ SEO local : JSON-LD Bakery (adresse 227 rue Étienne Marcel, horaires 7h–20h30, geo, note), NAP cohérent avec la fiche Google
+- ✅ SEO local : JSON-LD Bakery (adresse 8 rue d'Alembert, horaires 7h–20h30, geo, note), NAP cohérent avec la fiche Google
 - ✅ Performance : images chargées au scroll (`loading="lazy"`), hero prioritaire
 
 ## 5. À faire en boutique (hors site)

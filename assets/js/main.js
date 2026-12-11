@@ -158,7 +158,7 @@
     b.addEventListener("click", function () {
       var data = {
         title: "L'Atelier M — Montreuil",
-        text: "L'Atelier M, 227 rue Étienne Marcel à Montreuil : entremets maison et four qui n'a jamais dormi (4,7★ sur Google).",
+        text: "L'Atelier M, 8 rue d'Alembert à Montreuil : entremets maison et four qui n'a jamais dormi (4,7★ sur Google).",
         url: "https://latelierm.fr"
       };
       if (navigator.share) {
