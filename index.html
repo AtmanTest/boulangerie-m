@@ -55,7 +55,7 @@
     <nav class="nav" aria-label="Navigation principale">
       <a href="#histoire">Notre histoire</a>
       <a href="#fournées">Fournées</a>
-      <a href="#equipe">L'équipe</a>
+      <a href="#equipe">La maison</a>
       <a href="carte.html">La carte</a>
       <a href="#contact">Nous trouver</a>
       <a class="btn small ghost" href="admin.html">Espace admin</a>
@@ -93,10 +93,10 @@
   <section aria-label="Chiffres clés" style="padding-top:0">
     <div class="wrap">
       <div class="stats" data-reveal>
-        <div class="stat"><b id="stat-recipes" data-count="21">0</b><span>recettes à la carte</span></div>
-        <div class="stat"><b data-count="5" data-suffix="h">0</b><span>du matin, le four s'allume</span></div>
-        <div class="stat"><b data-count="100" data-suffix=" %">0</b><span>maison, du praliné à la pâte</span></div>
-        <div class="stat"><b data-count="1" data-suffix=" an">0</b><span>déjà — merci d'être là</span></div>
+        <div class="stat"><b id="s1v" data-count="21">0</b><span id="s1l">recettes à la carte</span></div>
+        <div class="stat"><b id="s2v" data-count="5" data-suffix="h">0</b><span id="s2l">du matin, le four s'allume</span></div>
+        <div class="stat"><b id="s3v" data-count="100" data-suffix=" %">0</b><span id="s3l">maison, du praliné à la pâte</span></div>
+        <div class="stat"><b id="s4v" data-count="1" data-suffix=" an">0</b><span id="s4l">déjà — merci d'être là</span></div>
       </div>
     </div>
   </section>
@@ -179,17 +179,16 @@
     </div>
   </section>
 
-  <!-- ============ L'ÉQUIPE (portraits IA) ============ -->
-  <section id="equipe" aria-label="L'équipe">
-    <div class="wrap">
-      <p class="eyebrow" data-reveal>Celles qui font lever la maison</p>
-      <h2 data-reveal>Nos <em class="ital">boulangères</em></h2>
+  <!-- ============ LA MAISON (visages & sourires) ============ -->
+  <section id="equipe" aria-label="La maison et ses clients">
+    <div class="wrap" id="maison">
+      <p class="eyebrow" data-reveal>Le comptoir, de près</p>
+      <h2 data-reveal>Des visages, des <em class="ital">sourires</em></h2>
       <div class="grid-photos three">
-        <figure class="photo-tile" data-reveal><img loading="lazy" src="assets/img/boulangere-1.jpg" alt="Jeune boulangère souriante présentant un plateau de viennoiseries"><figcaption>Viennoiseries pur beurre — sortie de four, 6h05</figcaption></figure>
-        <figure class="photo-tile" data-reveal><img loading="lazy" src="assets/img/boulangere-2.jpg" alt="Cheffe pâtissière dressant un entremets aux fraises"><figcaption>L'entremets dressé au millimètre</figcaption></figure>
-        <figure class="photo-tile" data-reveal><img loading="lazy" src="assets/img/boulangere-3.jpg" alt="Boulangère souriante au comptoir devant les pains"><figcaption>Au comptoir dès 7h — et jusqu'à 20h30</figcaption></figure>
+        <figure class="photo-tile" data-reveal><img loading="lazy" src="assets/img/boulangere-1.jpg" alt="La caissière au fournil dans la lumière du matin"><figcaption>La caissière du matin — toujours un mot gentil</figcaption></figure>
+        <figure class="photo-tile" data-reveal><img loading="lazy" src="assets/img/boulangere-2.jpg" alt="Clients heureux patientant dans la file d'attente d'une boulangerie artisanale"><figcaption>La file du matin — ça en vaut la peine</figcaption></figure>
+        <figure class="photo-tile" data-reveal><img loading="lazy" src="assets/img/boulangere-3.jpg" alt="Clientes installées à une table avec un cappuccino, prises électriques disponibles"><figcaption>Cappuccino &amp; prises dispo — on s'installe</figcaption></figure>
       </div>
-      <p style="text-align:center;color:var(--ink-soft);font-size:.85rem;margin-top:1.4rem" data-reveal>Portraits générés par IA — remplacez-les par vos vraies photos dans <code>assets/img/</code>.</p>
     </div>
   </section>
 
@@ -232,20 +231,14 @@
           <a class="btn" href="tel:+33986172901">Retirer la carte au comptoir →</a>
         </article>
         <div>
-          <blockquote class="quote-card" data-reveal>
-            <p>“Really lovely spot, L'Atelier M has both indoor and outdoor seating, and it's clean and well-kept. I got the café noisette &amp; a croissant, a cookie, and some petit pains, and everything was great.”</p>
-            <cite>— Avis Google · 5★ · août 2026</cite>
-          </blockquote>
-          <blockquote class="quote-card" data-reveal>
-            <p>“The pastries all looked delicious and although the line was long it went by very fast… the food makes up for that. Very convenient walk from the nearby Ibis hotel!”</p>
-            <cite>— Avis Google · 4★ · octobre 2026</cite>
-          </blockquote>
-          <a class="google-note" href="https://www.google.com/maps/search/?api=1&query=L%27Atelier+M%2C+227+rue+%C3%89tienne+Marcel%2C+93100+Montreuil" rel="noopener" target="_blank" data-reveal>★ 4,7/5 — lire les 235 avis Google →</a>
-          <div style="margin-top:1.4rem" data-reveal>
+          <a class="google-note" href="https://www.google.com/maps/search/?api=1&query=L%27Atelier+M%2C+227+rue+%C3%89tienne+Marcel%2C+93100+Montreuil" rel="noopener" target="_blank" data-reveal>★ 4,7/5 · 235 avis Google — lire tout →</a>
+          <div style="margin-top:1.2rem" data-reveal>
             <button class="btn ghost" id="btn-partage" type="button">📣 Parler de la maison autour de moi</button>
           </div>
+          <p style="color:var(--ink-soft);font-size:.88rem;margin-top:1.2rem" data-reveal>En dessous, les premiers avis Google 5★ de la maison. Tout est modifiable dans l'espace admin (texte, photo client).</p>
         </div>
       </div>
+      <div class="review-grid" id="review-grid" style="margin-top:1.6rem"></div>
     </div>
   </section>
 
@@ -257,10 +250,12 @@
       <div class="info-grid">
         <article class="info-card" data-reveal>
           <h3>L'Atelier M</h3>
-          <p><a href="https://www.google.com/maps/search/?api=1&query=L%27Atelier+M%2C+227+rue+%C3%89tienne+Marcel%2C+93100+Montreuil" rel="noopener" target="_blank">227 rue Étienne Marcel<br>93100 Montreuil</a><br>
+          <p><a id="c-maps" href="https://www.google.com/maps/search/?api=1&query=L%27Atelier+M%2C+227+rue+%C3%89tienne+Marcel%2C+93100+Montreuil" rel="noopener" target="_blank"><span id="c-addr1">227 rue Étienne Marcel</span><br><span id="c-addr2">93100 Montreuil</span></a><br>
              Croix de Chavaux · <a href="https://www.google.com/maps/dir/?api=1&destination=48.8557444,2.4169997" rel="noopener" target="_blank">Itinéraire →</a></p>
-          <p><a href="tel:+33986172901">09 86 17 29 01</a><br>
-             <a href="https://www.instagram.com/latelierm_boulangerie/" rel="noopener" target="_blank">@latelierm_boulangerie</a></p>
+          <p><a id="c-phone" href="tel:+33986172901">09 86 17 29 01</a><br>
+             <a id="c-email" href="mailto:bonjour@latelierm.fr" style="display:none">bonjour@latelierm.fr</a></p>
+          <p id="c-socials" style="display:flex;gap:.5rem;margin:.2rem 0 0"></p>
+          <div class="comfort"><span>☕ à emporter ou sur place</span><span>🔌 prises électriques — télétravail bienvenu</span><span>🪑 sièges intérieur &amp; extérieur</span></div>
         </article>
         <article class="info-card" data-reveal>
           <h3>Horaires</h3>
@@ -284,7 +279,7 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <img class="foot-logo" src="assets/img/logo.png" alt="Logo L'Atelier M — Boulangerie & Pâtisserie">
+        <img class="foot-logo" src="assets/img/logo.svg" alt="Logo L'Atelier M — Boulangerie & Pâtisserie">
         <p>Boulangerie &amp; pâtisserie artisanale ouverte en décembre 2025. Tout est fait maison, chaque jour.</p>
       </div>
       <div>
@@ -306,7 +301,7 @@
       <div>
         <h4>Crédits</h4>
         <p style="font-size:.85rem">Photos libres de droit : <a href="https://unsplash.com" rel="noopener" target="_blank">Unsplash</a> &amp; <a href="https://www.pexels.com" rel="noopener" target="_blank">Pexels</a>. Portraits d'équipe générés par IA (<a href="https://pollinations.ai" rel="noopener" target="_blank">Pollinations.ai</a>).
-        Étiquettes &amp; recettes issues des gabarits d'étiquettes 85×55 mm (ATMAN, déc. 2026).</p>
+        Étiquettes &amp; recettes issues des gabarits d'étiquettes 85×55 mm.</p>
       </div>
     </div>
     <div class="foot-bottom">

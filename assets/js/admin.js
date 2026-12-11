@@ -1,9 +1,11 @@
 /* ============================================================
-   L'ATELIER M — espace admin
-   Ajouter / modifier / supprimer les recettes ; chaque fiche
-   se met à jour instantanément sur le site public (Store).
-   Les étiquettes reprennent les 3 modèles des gabarits PDF
-   85×55 mm, imprimables à l'unité ou en planche A4.
+   L'ATELIER M — espace admin v2
+   · Recettes : ajouter / modifier / supprimer
+   · Étiquettes : 3 modèles des gabarits PDF + logo en cercle,
+     impression 85×55 mm exact ou planche A4 (par 10)
+   · Site public : chiffres, adresse, téléphone, e-mail, réseaux
+   · Photos perso : 3 max, redimensionnement automatique
+   · Avis Google : gestion des 6 affichés (+ photos client)
    ============================================================ */
 
 (function () {
@@ -11,6 +13,18 @@
 
   var esc = window.ATELIER_UI.esc;
   var PIN = "1234"; // code de démonstration (session uniquement)
+  var K_CFG = "atelier-m:config:v1";
+  var K_PH = "atelier-m:photos:v1";
+  var K_RV = "atelier-m:reviews:v1";
+
+  function readLS(key, fb) {
+    try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? fb : v; }
+    catch (e) { return fb; }
+  }
+  function writeLS(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("atelier:changed", { detail: val }));
+  }
 
   /* ---------- verrouillage ---------- */
   function initLock(onUnlock) {
@@ -41,7 +55,29 @@
     toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
   }
 
-  /* ---------- KPIs + tableau ---------- */
+  /* ---------- redimensionnement d'image automatique ---------- */
+  function resizeImage(file, max, quality) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onerror = function () { reject(new Error("lecture impossible")); };
+      fr.onload = function () {
+        var img = new Image();
+        img.onerror = function () { reject(new Error("image illisible")); };
+        img.onload = function () {
+          var scale = Math.min(1, max / Math.max(img.width, img.height));
+          var c = document.createElement("canvas");
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          resolve(c.toDataURL("image/jpeg", quality));
+        };
+        img.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  /* ---------- KPIs + tableau produits ---------- */
   var filterCat = "all", filterQ = "";
 
   function renderKpis() {
@@ -64,7 +100,7 @@
     var tbody = document.getElementById("prod-rows");
     var list = filtered();
     if (!list.length) {
-      tbody.innerHTML = '<tr><td colspan="5" class="empty-note">Aucune recette — ajoutez-en une ou réinitialisez les données des gabarits.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="5" class="empty-note">Aucune recette — ajoutez-en une ou restaurez les données d'origine.</td></tr>';
       return;
     }
     tbody.innerHTML = list.map(function (p) {
@@ -82,7 +118,7 @@
     }).join("");
   }
 
-  /* ---------- tiroir formulaire ---------- */
+  /* ---------- tiroir produit ---------- */
   function openDrawer(product) {
     var drawer = document.getElementById("drawer");
     var isNew = !product;
@@ -99,8 +135,7 @@
     document.getElementById("f-badge").innerHTML = [["", "(aucun)"], ["best", "Best-seller"], ["saison", "De saison"], ["nouveau", "Nouveau"], ["complet", "À compléter"]]
       .map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === (p.badge || "") ? " selected" : "") + ">" + o[1] + "</option>"; }).join("");
 
-    var boxes = document.querySelectorAll("#f-allerg input");
-    boxes.forEach(function (b) {
+    document.querySelectorAll("#f-allerg input").forEach(function (b) {
       b.checked = (p.allerg || []).indexOf(b.value) >= 0;
       b.closest("label").classList.toggle("on", b.checked);
     });
@@ -117,9 +152,9 @@
     var allerg = [];
     document.querySelectorAll("#f-allerg input:checked").forEach(function (b) { allerg.push(b.value); });
 
-    var id = document.getElementById("f-id").value;
+    var existingId = document.getElementById("f-id").value;
     var taken = window.Store.all().map(function (p) { return p.id; });
-    if (!id) id = window.Store.slugify(name, taken);
+    var id = existingId || window.Store.slugify(name, taken);
 
     window.Store.upsert({
       id: id,
@@ -131,34 +166,22 @@
       badge: document.getElementById("f-badge").value || null
     });
     closeDrawer(); refreshAll();
-    toast((document.getElementById("f-id").value ? "Recette mise à jour" : "Recette ajoutée") + " — le site est à jour ✓");
+    toast(existingId ? "Recette mise à jour — le site est à jour ✓" : "Recette ajoutée — le site est à jour ✓");
   }
 
   /* ---------- étiquettes (gabarits PDF 85×55 mm) ---------- */
-  var labelModel = "m1";
+  var labelModel = "m1", labelCercle = false;
 
-  function logoCercle() {
-    return '<span class="logo-cercle"><b>L\'atelier<i>M</i><small>Boulangerie &amp; Pâtisserie</small></b></span>';
-  }
-
-  function buildLabel(p, model) {
-    var name = "<div class=\"l-name\">" + esc(p.name) + "</div>";
+  function buildLabel(p, model, cercle) {
+    var head = '<span class="l-head' + (cercle ? " cercle" : "") + '"><img src="assets/img/logo.svg" alt="L\'Atelier M"></span>';
+    var name = '<div class="l-name">' + esc(p.name) + "</div>";
     var rule = '<div class="l-rule"></div>';
     var ing = '<div class="l-ing">' + esc(p.ing) + "</div>";
     var price = '<div class="l-price">' + esc(p.price || "à compléter") + "</div>";
     var all = '<div class="l-all">Allergènes : ' + (p.allerg && p.allerg.length ? esc(p.allerg.join(", ")) : "à compléter") + "</div>";
-    var logo = '<span class="l-head">' + logoCercle() + "</span>";
-
-    if (model === "m2") {
-      return '<div class="label m2">' +
-        '<div class="l-top"><div style="flex:1">' + name + rule + ing + "</div>" + price + "</div>" +
-        logo + all + "</div>";
-    }
-    if (model === "m3") {
-      return '<div class="label m3">' + logo.replace('class="l-head"', 'class="l-head"') + name + rule + ing + price + all + "</div>";
-    }
-    // m1 : nom et prix centrés, logo en haut à droite
-    return '<div class="label m1">' + logo + name + rule + ing + price + all + "</div>";
+    if (model === "m2") return '<div class="label m2">' + name + price + rule + ing + head + all + "</div>";
+    if (model === "m3") return '<div class="label m3">' + head + name + rule + ing + price + all + "</div>";
+    return '<div class="label m1">' + head + name + rule + ing + price + all + "</div>";
   }
 
   function renderLabelPreview() {
@@ -169,10 +192,9 @@
       return '<option value="' + p.id + '"' + (p.id === curId ? " selected" : "") + ">" + esc(p.name) + "</option>";
     }).join("");
     var p = window.Store.byId(sel.value) || list[0];
-    document.getElementById("label-preview").innerHTML = p ? buildLabel(p, labelModel) : "";
+    document.getElementById("label-preview").innerHTML = p ? buildLabel(p, labelModel, labelCercle) : "";
   }
 
-  /* ---------- impression ---------- */
   function printLabels(mode) {
     var zone = document.getElementById("print-zone");
     var style = document.getElementById("print-style");
@@ -182,22 +204,20 @@
       var p = window.Store.byId(document.getElementById("label-product").value);
       if (!p) return;
       style.textContent = "@page { size: 85mm 55mm; margin: 0; }";
-      zone.innerHTML = buildLabel(p, labelModel);
+      zone.innerHTML = buildLabel(p, labelModel, labelCercle);
     } else {
-      style.textContent = "@page { size: A4; margin: 0; } .board { page-break-after: always; }";
+      style.textContent = "@page { size: A4; margin: 0; }";
       var pages = [];
       for (var i = 0; i < list.length; i += 10) {
         var chunk = list.slice(i, i + 10);
         pages.push('<div class="board">' + chunk.map(function (p) {
-          return '<div class="slot">' + buildLabel(p, labelModel) + "</div>";
+          return '<div class="slot">' + buildLabel(p, labelModel, labelCercle) + "</div>";
         }).join("") + "</div>");
       }
       zone.innerHTML = pages.join("");
     }
 
-    document.body.classList.add("printing");
     var cleanup = function () {
-      document.body.classList.remove("printing");
       zone.innerHTML = "";
       window.removeEventListener("afterprint", cleanup);
     };
@@ -205,7 +225,7 @@
     setTimeout(function () { window.print(); }, 60);
   }
 
-  /* ---------- données ---------- */
+  /* ---------- données produits ---------- */
   function exportJSON() {
     var blob = new Blob([window.Store.exportJSON()], { type: "application/json" });
     var a = document.createElement("a");
@@ -220,43 +240,224 @@
     var fr = new FileReader();
     fr.onload = function () {
       try {
-        var n = window.Store.importJSON(fr.result).length;
-        refreshAll(); toast(n + " recettes importées ✓");
+        var parsed = JSON.parse(fr.result);
+        var list = Array.isArray(parsed) ? parsed : parsed.produits;
+        if (!Array.isArray(list)) throw new Error("format non reconnu");
+        list = list.filter(function (p) { return p && p.name; }).map(function (p) {
+          return {
+            id: p.id || window.Store.slugify(p.name, []),
+            name: String(p.name), cat: p.cat || "entremets",
+            ing: p.ing || "Ingrédients à compléter.", price: p.price || "à compléter",
+            allerg: Array.isArray(p.allerg) ? p.allerg : [], badge: p.badge || null
+          };
+        });
+        if (!list.length) throw new Error("aucune recette valide");
+        writeLS(window.Store.key, list);
+        document.dispatchEvent(new CustomEvent("atelier:changed"));
+        refreshAll();
+        toast(list.length + " recettes importées ✓");
       } catch (e) { toast("Import impossible : " + e.message); }
     };
     fr.readAsText(file);
   }
 
   function resetSeed() {
-    if (!confirm("Revenir aux 21 recettes d'origine (extraites des PDF d'étiquettes) ?")) return;
-    window.Store.reset(); refreshAll(); toast("Données des gabarits restaurées ✓");
+    // double confirmation, comme demandé
+    if (!confirm("Remplacer toutes les recettes par les 21 d'origine ?")) return;
+    if (!confirm("C'est votre dernier mot ?\nVos modifications seront définitivement perdues.")) return;
+    window.Store.reset(); refreshAll(); toast("Données d'origine restaurées ✓");
+  }
+
+  /* ---------- config du site public ---------- */
+  function fillConfigForm() {
+    var cfg = readLS(K_CFG, {});
+    var stats = Array.isArray(cfg.stats) ? cfg.stats : [];
+    for (var i = 1; i <= 4; i++) {
+      var s = stats[i - 1] || {};
+      document.getElementById("cf-s" + i + "v").value = s.value != null ? s.value : "";
+      document.getElementById("cf-s" + i + "s").value = s.suffix || "";
+      document.getElementById("cf-s" + i + "l").value = s.label || "";
+    }
+    var c = cfg.contact || {};
+    document.getElementById("cf-addr1").value = c.address1 || "";
+    document.getElementById("cf-addr2").value = c.address2 || "";
+    document.getElementById("cf-phone").value = c.phone || "";
+    document.getElementById("cf-email").value = c.email || "";
+    document.getElementById("cf-ig").value = c.instagram || "";
+    document.getElementById("cf-fb").value = c.facebook || "";
+    document.getElementById("cf-wa").value = c.whatsapp || "";
+    document.getElementById("cf-maps").value = c.maps || "";
+  }
+
+  function saveConfig() {
+    var stats = [];
+    for (var i = 1; i <= 4; i++) {
+      stats.push({
+        value: document.getElementById("cf-s" + i + "v").value.trim(),
+        suffix: document.getElementById("cf-s" + i + "s").value.trim(),
+        label: document.getElementById("cf-s" + i + "l").value.trim()
+      });
+    }
+    var cfg = readLS(K_CFG, {});
+    cfg.stats = stats;
+    cfg.contact = {
+      address1: document.getElementById("cf-addr1").value.trim(),
+      address2: document.getElementById("cf-addr2").value.trim(),
+      phone: document.getElementById("cf-phone").value.trim(),
+      email: document.getElementById("cf-email").value.trim(),
+      instagram: document.getElementById("cf-ig").value.trim(),
+      facebook: document.getElementById("cf-fb").value.trim(),
+      whatsapp: document.getElementById("cf-wa").value.trim(),
+      maps: document.getElementById("cf-maps").value.trim()
+    };
+    writeLS(K_CFG, cfg);
+    toast("Site public enregistré ✓ (rechargez l'accueil pour voir)");
+  }
+
+  /* ---------- photos perso (3 max, auto-redimensionnées) ---------- */
+  function renderPhSlots() {
+    var photos = readLS(K_PH, []);
+    for (var i = 0; i < 3; i++) {
+      var img = document.getElementById("ph-img-" + i);
+      var del = document.getElementById("ph-del-" + i);
+      if (photos[i]) { img.src = photos[i]; img.style.display = ""; del.style.display = ""; }
+      else { img.style.display = "none"; del.style.display = "none"; img.removeAttribute("src"); }
+    }
+  }
+
+  function bindPhotoSlots() {
+    for (var i = 0; i < 3; i++) {
+      (function (i) {
+        document.getElementById("ph-in-" + i).addEventListener("change", function (e) {
+          var f = e.target.files[0]; e.target.value = "";
+          if (!f) return;
+          resizeImage(f, 1600, 0.82).then(function (data) {
+            var photos = readLS(K_PH, []);
+            photos[i] = data;
+            writeLS(K_PH, photos);
+            renderPhSlots();
+            toast("Photo " + (i + 1) + " enregistrée et redimensionnée ✓");
+          }).catch(function (err) { toast("Photo impossible : " + err.message); });
+        });
+        document.getElementById("ph-del-" + i).addEventListener("click", function () {
+          var photos = readLS(K_PH, []);
+          photos[i] = null;
+          writeLS(K_PH, photos);
+          renderPhSlots();
+          toast("Photo retirée ✓");
+        });
+      })(i);
+    }
+  }
+
+  /* ---------- avis Google ---------- */
+  var revDraft = [];
+
+  function getReviews() {
+    var r = readLS(K_RV, null);
+    if (!Array.isArray(r)) r = JSON.parse(JSON.stringify(window.REVIEWS_SEED || []));
+    return r;
+  }
+
+  function renderRevAdmin() {
+    var list = getReviews();
+    var box = document.getElementById("rev-admin-list");
+    box.innerHTML = list.map(function (r, i) {
+      return '<div style="display:flex;gap:.8rem;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:var(--r-sm);padding:.7rem .9rem">' +
+        '<span style="color:var(--gold);letter-spacing:.1em">★★★★★'.slice(0, (r.stars || 5)) + "</span>" +
+        '<div style="flex:1;min-width:0"><b>' + esc(r.name) + "</b> · " + esc(r.date) +
+        '<div class="psub" style="white-space:normal">' + esc(r.text) + "</div></div>" +
+        '<button class="icon-btn" data-rev="' + i + '">✏️ Modifier</button>' +
+        '<button class="icon-btn danger" data-revdel="' + i + '">🗑</button></div>';
+    }).join("");
+  }
+
+  function openRevDrawer(index) {
+    var list = getReviews();
+    var isNew = index == null;
+    var r = isNew ? { name: "", date: "", stars: 5, text: "", photos: [] } : list[index];
+    revDraft = (r.photos || []).slice(0, 3);
+
+    document.getElementById("rev-title").textContent = isNew ? "Ajouter un avis" : "Modifier l'avis";
+    document.getElementById("rv-id").value = isNew ? "" : String(index);
+    document.getElementById("rv-name").value = r.name || "";
+    document.getElementById("rv-date").value = r.date || "";
+    document.getElementById("rv-stars").value = String(r.stars || 5);
+    document.getElementById("rv-text").value = r.text || "";
+    for (var i = 0; i < 3; i++) {
+      var img = document.getElementById("rv-ph-" + i);
+      if (revDraft[i]) { img.src = revDraft[i]; img.style.display = ""; }
+      else { img.removeAttribute("src"); img.style.display = "none"; }
+    }
+    document.getElementById("rev-drawer").classList.add("open");
+  }
+
+  function closeRevDrawer() { document.getElementById("rev-drawer").classList.remove("open"); }
+
+  function saveReview() {
+    var name = document.getElementById("rv-name").value.trim();
+    var text = document.getElementById("rv-text").value.trim();
+    if (!name || !text) { toast("Nom et texte requis"); return; }
+    var list = getReviews();
+    var idVal = document.getElementById("rv-id").value;
+    var item = {
+      id: idVal ? list[Number(idVal)].id : "r" + Date.now(),
+      name: name,
+      date: document.getElementById("rv-date").value.trim() || "—",
+      stars: Number(document.getElementById("rv-stars").value) || 5,
+      text: text,
+      photos: revDraft.filter(Boolean)
+    };
+    if (idVal) list[Number(idVal)] = item; else list.push(item);
+    writeLS(K_RV, list);
+    closeRevDrawer(); renderRevAdmin();
+    toast("Avis enregistré ✓");
+  }
+
+  function bindReviewDrawer() {
+    for (var i = 0; i < 3; i++) {
+      (function (i) {
+        document.getElementById("rv-in-" + i).addEventListener("change", function (e) {
+          var f = e.target.files[0]; e.target.value = "";
+          if (!f) return;
+          resizeImage(f, 800, 0.8).then(function (data) {
+            while (revDraft.length < 3) revDraft.push(null);
+            revDraft[i] = data;
+            var img = document.getElementById("rv-ph-" + i);
+            img.src = data; img.style.display = "";
+          }).catch(function (err) { toast("Photo impossible : " + err.message); });
+        });
+      })(i);
+    }
+    document.getElementById("rev-save").addEventListener("click", saveReview);
+    document.getElementById("rev-cancel").addEventListener("click", closeRevDrawer);
+    document.querySelector("#rev-drawer .veil").addEventListener("click", closeRevDrawer);
   }
 
   /* ---------- câblage ---------- */
-  function refreshAll() { renderKpis(); renderTable(); renderLabelPreview(); }
+  function refreshAll() { renderKpis(); renderTable(); renderLabelPreview(); renderPhSlots(); renderRevAdmin(); }
 
   function initAdmin() {
-    // sélecteur de catégorie du filtre
     var sel = document.getElementById("filter-cat");
     sel.innerHTML = '<option value="all">Toutes les catégories</option>' + (window.CATEGORIES || [])
       .map(function (c) { return '<option value="' + c.key + '">' + esc(c.label) + "</option>"; }).join("");
 
+    fillConfigForm();
     refreshAll();
 
     document.getElementById("btn-add").addEventListener("click", function () { openDrawer(null); });
     document.getElementById("form-save").addEventListener("click", saveForm);
     document.getElementById("form-cancel").addEventListener("click", closeDrawer);
-    document.querySelector(".drawer .veil").addEventListener("click", closeDrawer);
+    document.querySelector(".drawer:not(#rev-drawer) .veil").addEventListener("click", closeDrawer);
 
     document.getElementById("filter-q").addEventListener("input", function (e) { filterQ = e.target.value.trim().toLowerCase(); renderTable(); });
     sel.addEventListener("change", function (e) { filterCat = e.target.value; renderTable(); });
 
-    // actions du tableau (délégation)
     document.getElementById("prod-rows").addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
       var id = b.getAttribute("data-edit") || b.getAttribute("data-del") || b.getAttribute("data-label");
-      var p = window.Store.byId(id); if (!p && id !== null) return;
-      if (b.hasAttribute("data-edit")) openDrawer(p);
+      var p = window.Store.byId(id);
+      if (b.hasAttribute("data-edit")) { if (p) openDrawer(p); }
       else if (b.hasAttribute("data-label")) {
         document.getElementById("label-product").value = id;
         renderLabelPreview();
@@ -264,25 +465,31 @@
         toast("Aperçu de l'étiquette ci-dessous ✓");
       }
       else if (b.hasAttribute("data-del")) {
+        if (!p) return;
         if (confirm('Supprimer « ' + p.name + " » ? Cette recette disparaîtra du site.")) {
           window.Store.remove(id); refreshAll(); toast("Recette supprimée ✓");
         }
       }
     });
 
-    // cases allergènes : surbrillance
     document.getElementById("f-allerg").addEventListener("change", function (e) {
       e.target.closest("label").classList.toggle("on", e.target.checked);
     });
 
     // étiquettes
-    var modelBtns = document.querySelectorAll(".model-switch .pill");
+    var modelBtns = document.querySelectorAll(".model-switch .pill[data-model]");
     modelBtns.forEach(function (b) {
       b.addEventListener("click", function () {
         labelModel = b.getAttribute("data-model");
         modelBtns.forEach(function (x) { x.classList.toggle("active", x === b); });
         renderLabelPreview();
       });
+    });
+    var cercleBtn = document.getElementById("btn-cercle");
+    cercleBtn.addEventListener("click", function () {
+      labelCercle = !labelCercle;
+      cercleBtn.classList.toggle("active", labelCercle);
+      renderLabelPreview();
     });
     document.getElementById("label-product").addEventListener("change", renderLabelPreview);
     document.getElementById("btn-print-label").addEventListener("click", function () { printLabels("single"); });
@@ -293,9 +500,31 @@
     document.getElementById("btn-reset").addEventListener("click", resetSeed);
     document.getElementById("file-import").addEventListener("change", function (e) { if (e.target.files[0]) importJSON(e.target.files[0]); e.target.value = ""; });
 
+    // site public
+    document.getElementById("cf-save").addEventListener("click", saveConfig);
+
+    // photos & avis
+    bindPhotoSlots();
+    bindReviewDrawer();
+    document.getElementById("rev-add").addEventListener("click", function () { openRevDrawer(null); });
+    document.getElementById("rev-seed").addEventListener("click", function () {
+      if (!confirm("Restaurer les 6 avis Google d'origine ?")) return;
+      writeLS(K_RV, JSON.parse(JSON.stringify(window.REVIEWS_SEED || [])));
+      renderRevAdmin(); toast("Avis Google restaurés ✓");
+    });
+    document.getElementById("rev-admin-list").addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.hasAttribute("data-rev")) openRevDrawer(Number(b.getAttribute("data-rev")));
+      if (b.hasAttribute("data-revdel")) {
+        var list = getReviews();
+        list.splice(Number(b.getAttribute("data-revdel")), 1);
+        writeLS(K_RV, list); renderRevAdmin(); toast("Avis supprimé ✓");
+      }
+    });
+
     // raccourcis
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeDrawer();
+      if (e.key === "Escape") { closeDrawer(); closeRevDrawer(); }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); document.getElementById("filter-q").focus(); }
     });
 

@@ -379,60 +379,69 @@ table.prods .psub { color: var(--ink-soft); font-size: .8rem; max-width: 34ch; d
 .checks input { accent-color: var(--terra); }
 .checks label.on { border-color: var(--terra); background: rgba(184, 112, 80, .1); color: var(--terra-deep); }
 
-/* ---------- aperçu étiquette 85×55 mm (gabarits PDF) ---------- */
+/* ============================================================
+   ÉTIQUETTE 85×55 mm — reproduction fidèle des gabarits PDF
+   (Arial ; nom & prix en gras ; marges 5 mm ; filet 20 mm ;
+   logo 10 mm de haut, cercle 13 mm ; allergènes en bas à gauche)
+   ============================================================ */
 .label-stage { display: flex; gap: 1.6rem; align-items: flex-start; flex-wrap: wrap; margin-top: 1rem; }
-.label-scale { transform-origin: top left; }
 
 .label {
-  width: 85mm; height: 55mm; background: #fff; color: #000; position: relative; padding: 5mm;
-  font-family: var(--font-label); box-shadow: var(--shadow-2); border-radius: 2px; overflow: hidden;
+  width: 85mm; height: 55mm; background: #fff; color: #000; position: relative; overflow: hidden;
+  font-family: var(--font-label); box-shadow: var(--shadow-2); border-radius: 2px; flex: none;
 }
-.label .l-name { font-weight: bold; font-size: 4.6mm; line-height: 1.12; }
-.label .l-rule { width: 20mm; height: .7pt; background: #8a8a8a; margin: 1.6mm 0; }
-.label .l-ing, .label .l-all { font-size: 2.55mm; line-height: 1.35; color: #111; }
-.label .l-all { position: absolute; left: 5mm; right: 5mm; bottom: 4mm; font-size: 2.3mm; color: #333; }
-.label .l-price { font-weight: bold; font-size: 4.6mm; white-space: nowrap; }
+.label * { margin: 0; padding: 0; }
+.l-name { position: absolute; font-weight: bold; line-height: 1.08; }
+.l-rule { position: absolute; background: #8a8a8a; }
+.l-ing  { position: absolute; text-align: center; line-height: 1.42; color: #111; overflow: hidden; }
+.l-price { position: absolute; font-weight: bold; white-space: nowrap; }
+.l-all  { position: absolute; color: #222; line-height: 1.3; font-size: 2.25mm; }
+.l-head { position: absolute; line-height: 0; }
+.l-head img { display: block; height: 10mm; width: auto; }
+.l-head.cercle { width: 13mm; height: 13mm; border: .35mm solid #b87050; border-radius: 50%; display: grid; place-items: center; }
+.l-head.cercle img { height: 10.6mm; width: auto; }
 
-.logo-cercle {
-  width: 13mm; height: 13mm; border-radius: 50%; border: .5pt solid #b87050; color: #b87050;
-  display: grid; place-items: center; text-align: center; line-height: 1.05; flex: none;
-}
-.logo-cercle b { font-size: 2.6mm; }
-.logo-cercle i { display: block; font-style: normal; font-weight: 900; font-size: 4.6mm; letter-spacing: -.03em; }
-.logo-cercle small { display: block; font-size: 1.15mm; letter-spacing: .18em; text-transform: uppercase; margin-top: .4mm; }
+/* modèle 1 — nom & prix centrés, logo en haut à droite */
+.label.m1 .l-name  { top: 6mm; left: 5mm; right: 5mm; text-align: center; font-size: 5.1mm; }
+.label.m1 .l-rule  { top: 13.8mm; left: 50%; transform: translateX(-50%); width: 20mm; height: .25mm; }
+.label.m1 .l-ing   { top: 17mm; left: 9mm; right: 9mm; font-size: 2.75mm; }
+.label.m1 .l-price { top: 31.5mm; left: 0; right: 0; text-align: center; font-size: 4.9mm; }
+.label.m1 .l-all   { left: 5mm; bottom: 8.5mm; max-width: 64mm; }
+.label.m1 .l-head  { top: 4mm; right: 5mm; }
 
-/* modèle 1 : nom+prix centrés, logo en haut à droite */
-.label.m1 .l-head { position: absolute; top: 5mm; right: 5mm; }
-.label.m1 .l-name, .label.m1 .l-price { text-align: center; }
-.label.m1 .l-rule { margin-left: auto; margin-right: auto; }
+/* modèle 2 — nom à gauche, prix en haut à droite, filet pleine largeur, logo en bas à droite */
+.label.m2 .l-name  { top: 6.5mm; left: 5mm; max-width: 50mm; font-size: 5.1mm; }
+.label.m2 .l-price { top: 7mm; right: 5mm; font-size: 5.1mm; }
+.label.m2 .l-rule  { top: 15.2mm; left: 5mm; right: 5mm; height: .25mm; }
+.label.m2 .l-ing   { top: 18mm; left: 9mm; right: 9mm; font-size: 2.75mm; }
+.label.m2 .l-all   { left: 5mm; bottom: 8.5mm; max-width: 56mm; }
+.label.m2 .l-head  { bottom: 4mm; right: 5mm; }
 
-/* modèle 2 : nom à gauche, prix en haut à droite, logo en bas à droite */
-.label.m2 .l-top { display: flex; justify-content: space-between; gap: 4mm; align-items: flex-start; }
-.label.m2 .l-head { position: absolute; bottom: 9mm; right: 5mm; }
+/* modèle 3 — nom & prix centrés, logo en bas à droite */
+.label.m3 .l-name  { top: 6mm; left: 5mm; right: 5mm; text-align: center; font-size: 5.1mm; }
+.label.m3 .l-rule  { top: 13.8mm; left: 50%; transform: translateX(-50%); width: 20mm; height: .25mm; }
+.label.m3 .l-ing   { top: 17mm; left: 9mm; right: 9mm; font-size: 2.75mm; }
+.label.m3 .l-price { top: 31.5mm; left: 0; right: 0; text-align: center; font-size: 4.9mm; }
+.label.m3 .l-all   { left: 5mm; bottom: 8.5mm; max-width: 58mm; }
+.label.m3 .l-head  { bottom: 4mm; right: 5mm; }
 
-/* modèle 3 : nom+prix centrés, logo en bas à droite */
-.label.m3 .l-name, .label.m3 .l-price { text-align: center; }
-.label.m3 .l-rule { margin-left: auto; margin-right: auto; }
-.label.m3 .l-head { position: absolute; bottom: 9mm; right: 5mm; }
-
-/* laisser la place au logo encerclé à droite des allergènes */
-.label.m2 .l-all, .label.m3 .l-all { right: 20mm; }
-
-.model-switch { display: flex; gap: .5rem; margin-top: 1.2rem; }
+.model-switch { display: flex; gap: .5rem; margin-top: 1.2rem; flex-wrap: wrap; }
 
 /* ---------- zone d'impression ---------- */
 #print-zone { display: none; }
 
+/* On masque VRAIMENT le reste de la page (display:none) : sinon le
+   contenu invisible garde sa hauteur et imprime des pages blanches. */
 @media print {
-  body * { visibility: hidden; }
-  #print-zone, #print-zone * { visibility: visible; }
-  #print-zone { display: block !important; position: absolute; inset: 0; margin: 0; }
-  .label { box-shadow: none !important; border-radius: 0; }
-  body.printing .grain, body.printing .ribbon, body.printing .site-head, body.printing .admin-head, body.printing .site-foot { display: none !important; }
+  body > *:not(#print-zone) { display: none !important; }
+  html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  #print-zone { display: block !important; position: static; margin: 0; }
+  #print-zone .label { box-shadow: none !important; border-radius: 0; margin: 0; break-inside: avoid; }
 }
 
 /* planche A4 : 10 étiquettes + traits de coupe (comme les Planches des gabarits) */
-.board { display: grid; grid-template-columns: repeat(2, 85mm); gap: 2mm 10mm; padding: 6mm 10mm; width: 210mm; min-height: 297mm; background: #fff; }
+.board { display: grid; grid-template-columns: repeat(2, 85mm); gap: 2mm 10mm; padding: 6mm 10mm; width: 210mm; height: 296mm; overflow: hidden; background: #fff; }
+@media print { .board { break-after: page; } .board:last-of-type { break-after: auto; } }
 .board .slot { position: relative; }
 .board .slot::before, .board .slot::after { content: ""; position: absolute; background: #cfcfcf; }
 .board .slot::before { width: 3mm; height: .4mm; top: -2mm; left: -4mm; }
@@ -450,6 +459,13 @@ table.prods .psub { color: var(--ink-soft); font-size: .8rem; max-width: 34ch; d
 .toast.show { transform: translate(-50%, 0); }
 
 .empty-note { text-align: center; color: var(--ink-soft); padding: 3rem 1rem; font-weight: 600; }
+
+/* ---------- admin : photos perso ---------- */
+.ph-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+@media (max-width: 700px) { .ph-row { grid-template-columns: 1fr; } }
+.ph-slot { background: var(--cream); border: 2px dashed var(--line); border-radius: var(--r-md); padding: .9rem; display: grid; gap: .6rem; justify-items: center; text-align: center; }
+.ph-slot img { width: 100%; height: 130px; object-fit: cover; border-radius: var(--r-sm); }
+.ph-slot .ph-actions { display: flex; gap: .5rem; }
 
 /* ============================================================
    MARKETING : pièce du jour, fidélité, preuve sociale, CTA mobile
@@ -483,6 +499,34 @@ table.prods .psub { color: var(--ink-soft); font-size: .8rem; max-width: 34ch; d
 .quote-card cite { font-style: normal; font-weight: 800; font-size: .78rem; color: var(--ink-soft); letter-spacing: .04em; }
 .google-note { display: inline-flex; align-items: center; gap: .5rem; font-weight: 800; color: var(--terra-deep); text-decoration: none; margin-top: .2rem; }
 .google-note:hover { text-decoration: underline; }
+
+/* ---------- mur des gourmands (avis) ---------- */
+.review-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 900px) { .review-grid { grid-template-columns: 1fr; } }
+.review-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.2rem 1.3rem; box-shadow: var(--shadow-1); display: flex; flex-direction: column; gap: .55rem; }
+.review-card .stars { color: var(--gold); letter-spacing: .18em; font-size: .95rem; line-height: 1; }
+.review-card p { margin: 0; color: var(--ink-soft); font-size: .92rem; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.review-card p.open { -webkit-line-clamp: unset; display: block; }
+.review-more { align-self: flex-start; background: none; border: 0; color: var(--terra-deep); font-weight: 800; font-size: .8rem; padding: 0; }
+.review-more:hover { text-decoration: underline; }
+.review-card cite { font-style: normal; font-weight: 800; font-size: .76rem; color: var(--ink); letter-spacing: .03em; }
+.review-photos { display: flex; gap: .4rem; flex-wrap: wrap; }
+.review-photos img { width: 54px; height: 54px; object-fit: cover; border-radius: 8px; }
+
+/* ---------- bouton retour accueil (fab) ---------- */
+.home-fab { position: fixed; right: 18px; bottom: 26px; z-index: 150; width: 54px; height: 54px; border-radius: 50%; background: var(--terra); color: #fff; display: grid; place-items: center; font-family: var(--font-label); font-weight: 900; font-size: 1.45rem; text-decoration: none; box-shadow: var(--shadow-2); opacity: 0; transform: translateY(16px) scale(.9); transition: .3s; pointer-events: none; }
+.home-fab.show { opacity: 1; transform: none; pointer-events: auto; }
+.home-fab:hover { background: var(--terra-deep); transform: rotate(-8deg) scale(1.07); }
+.home-fab .tip { position: absolute; right: 64px; top: 50%; transform: translateY(-50%); background: var(--ink); color: var(--cream); font-family: var(--font-body); font-size: .72rem; font-weight: 800; padding: .35rem .75rem; border-radius: 999px; white-space: nowrap; opacity: 0; transition: .25s; pointer-events: none; }
+.home-fab:hover .tip { opacity: 1; }
+@media (max-width: 760px) { .home-fab { bottom: 72px; right: 14px; width: 48px; height: 48px; } }
+
+/* ----------comfort ---------- */
+.comfort { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .9rem; }
+.comfort span { background: rgba(250, 243, 231, .1); border: 1px solid rgba(250, 243, 231, .22); border-radius: 999px; padding: .3rem .7rem; font-size: .74rem; font-weight: 700; }
+.social-ic { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(250, 243, 231, .4); transition: .2s; }
+.social-ic:hover { background: var(--terra); border-color: var(--terra); }
+.social-ic svg { width: 16px; height: 16px; fill: currentColor; }
 
 .sticky-cta { display: none; }
 @media (max-width: 760px) {

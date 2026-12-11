@@ -20,6 +20,22 @@ window.CATEGORIES = [
   { key: "douceurs",  label: "Cookies & douceurs" },
 ];
 
+/* Avis Google réels (5★) collectés déc. 2026 — modifiables dans l'admin */
+window.REVIEWS_SEED = [
+  { id: "r1", name: "Ben Gaied Borhane", date: "06/11/2025", stars: 5,
+    text: "Franchement, une boulangerie au top ! L'Atelier M, c'est une vraie découverte 😍 Tout est bon, aussi bien le salé que le sucré, mais alors le sucré… une tuerie ! Les gâteaux, les viennoiseries, tout est d'une qualité incroyable et super gourmand 🤤 En plus, l'accueil est juste parfait : toujours un sourire, toujours un mot gentil, on se sent super bien dès qu'on pousse la porte. Bref, un vrai coup de cœur ❤️ Je recommande à 100 % !", photos: [] },
+  { id: "r2", name: "Inés Zordane", date: "13/10/2025", stars: 5,
+    text: "Une pépite à Montreuil. Nous y avons été avec monsieur un dimanche pour le petit déjeuner. Les pâtisseries sont délicates, innovantes et excellentes. J'ai goûté le nuage vanille et la tarte pistache : un 10/10. Ces pâtisseries nous emportent directement au cœur d'un palace parisien 🥰 Encore bravo au chef Sofiane et toute son équipe pour l'ouverture et pour ses créations qui apportent du peps au quartier.", photos: [] },
+  { id: "r3", name: "Camilia", date: "29/05/2026", stars: 5,
+    text: "Excellente boulangerie ! J'ai goûté leurs trompe l'œil et ils étaient tous excellents, surtout celui aux cacahuètes. Les vendeuses sont extrêmement gentilles, merci à elles.", photos: [] },
+  { id: "r4", name: "Sarah", date: "21/05/2026", stars: 5,
+    text: "Une boulangerie incroyable, très belle, très propre, avec un personnel accueillant et très agréable ! Ça fait vraiment plaisir et je resterai fidèle 🙂 (leurs sandwichs vg sont incroyables, je vous les recommande vivement !)", photos: [] },
+  { id: "r5", name: "Chef Adil Aïn El Hayat", date: "28/05/2026", stars: 5,
+    text: "Chaque visite est un plaisir, autant pour la qualité que pour l'ambiance humaine qui règne dans cette boulangerie. Bravo à Massi et à toute son équipe pour ce magnifique travail. Une adresse qui mérite largement ses 5 étoiles et que je recommande les yeux fermés !", photos: [] },
+  { id: "r6", name: "Fanny", date: "13/12/2025", stars: 5,
+    text: "Excellente boulangerie, tout était très bon : les pains au chocolat, la salade César et les sandwichs. Mention spéciale au petit pain aux lardons et au tiramisu, on s'est régalé ! Merci aussi pour l'accueil très agréable.", photos: [] }
+];
+
 window.ALLERGENS = [
   "gluten", "œuf", "lait", "fruits à coque", "arachide",
   "soja", "sésame", "moutarde", "poisson", "fruits à coque (pistache)",

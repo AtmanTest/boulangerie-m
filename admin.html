@@ -18,7 +18,7 @@
 <!-- ============ VERROU ============ -->
 <div class="lock" id="lock">
   <div class="box">
-    <img src="assets/img/logo.png" alt="Logo L'Atelier M" style="width:84px;margin:0 auto 1.2rem;filter:brightness(0) invert(.9)">
+    <img src="assets/img/logo.svg" alt="Logo L'Atelier M" style="width:84px;margin:0 auto 1.2rem">
     <h1 style="color:var(--gold);font-size:2rem;margin:.2em 0">Espace admin</h1>
     <p style="opacity:.7">Gérez la carte et les étiquettes de L'Atelier M.</p>
     <input type="password" inputmode="numeric" placeholder="Code d'accès" autocomplete="off">
@@ -67,7 +67,7 @@
     </div>
 
     <p style="margin-top:1.4rem;font-size:.85rem;color:var(--ink-soft)">
-      Données d'origine : les 21 étiquettes des fichiers PDF « Lot 21 etiquettes » (gabarits ATMAN).
+      Données d'origine : les 21 étiquettes des fichiers PDF « Lot 21 etiquettes ».
       <button class="icon-btn" id="btn-reset" style="margin-left:.4rem">↺ Restaurer les données des gabarits</button>
     </p>
   </section>
@@ -87,6 +87,7 @@
       <button class="pill active" data-model="m1">Modèle 1 · logo en haut à droite</button>
       <button class="pill" data-model="m2">Modèle 2 · nom à gauche</button>
       <button class="pill" data-model="m3">Modèle 3 · logo en bas à droite</button>
+      <button class="pill" id="btn-cercle" type="button">⃝ Logo en cercle</button>
     </div>
 
     <div class="label-stage">
@@ -96,6 +97,76 @@
         <button class="btn ghost" id="btn-print-board">📄 Planche A4 · toutes les recettes (par 10, traits de coupe)</button>
         <p style="font-size:.82rem;color:var(--ink-soft);max-width:36ch;margin:0">Astuce : dans la boîte d'impression, choisissez « PDF › Enregistrer » pour obtenir le fichier prêt à imprimer.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ LE SITE PUBLIC ============ -->
+  <section class="panel" id="panel-site" aria-label="Le site public">
+    <p class="eyebrow">Le site public · chiffres &amp; coordonnées</p>
+    <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Les chiffres et l'adresse, <em class="ital">à votre main</em></h2>
+    <p style="color:var(--ink-soft);max-width:70ch">Ces valeurs s'affichent sur la page d'accueil. Modifiez-les, enregistrez : la vitrine se met à jour (pensez à recharger l'onglet du site).</p>
+
+    <div class="field-row" style="margin-top:1.2rem">
+      <div class="field"><label for="cf-s1v">Chiffre 1 — valeur</label><input type="text" id="cf-s1v" placeholder="21"></div>
+      <div class="field"><label for="cf-s1s">Chiffre 1 — suffixe (optionnel)</label><input type="text" id="cf-s1s" placeholder="ex. h, %, an"></div>
+    </div>
+    <div class="field"><label for="cf-s1l">Chiffre 1 — texte affiché</label><input type="text" id="cf-s1l" placeholder="recettes à la carte"></div>
+    <div class="field-row">
+      <div class="field"><label for="cf-s2v">Chiffre 2 — valeur</label><input type="text" id="cf-s2v" placeholder="5"></div>
+      <div class="field"><label for="cf-s2s">Chiffre 2 — suffixe</label><input type="text" id="cf-s2s" placeholder="h"></div>
+    </div>
+    <div class="field"><label for="cf-s2l">Chiffre 2 — texte</label><input type="text" id="cf-s2l" placeholder="du matin, le four s'allume"></div>
+    <div class="field-row">
+      <div class="field"><label for="cf-s3v">Chiffre 3 — valeur</label><input type="text" id="cf-s3v" placeholder="100"></div>
+      <div class="field"><label for="cf-s3s">Chiffre 3 — suffixe</label><input type="text" id="cf-s3s" placeholder="%"></div>
+    </div>
+    <div class="field"><label for="cf-s3l">Chiffre 3 — texte</label><input type="text" id="cf-s3l" placeholder="maison, du praliné à la pâte"></div>
+    <div class="field-row">
+      <div class="field"><label for="cf-s4v">Chiffre 4 — valeur</label><input type="text" id="cf-s4v" placeholder="1"></div>
+      <div class="field"><label for="cf-s4s">Chiffre 4 — suffixe</label><input type="text" id="cf-s4s" placeholder="an"></div>
+    </div>
+    <div class="field"><label for="cf-s4l">Chiffre 4 — texte</label><input type="text" id="cf-s4l" placeholder="déjà — merci d'être là"></div>
+
+    <div class="field-row">
+      <div class="field"><label for="cf-addr1">Adresse — ligne 1</label><input type="text" id="cf-addr1" placeholder="227 rue Étienne Marcel"></div>
+      <div class="field"><label for="cf-addr2">Adresse — ligne 2</label><input type="text" id="cf-addr2" placeholder="93100 Montreuil"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="cf-phone">Téléphone (affiché)</label><input type="text" id="cf-phone" placeholder="09 86 17 29 01"></div>
+      <div class="field"><label for="cf-maps">Lien Google Maps (facultatif)</label><input type="text" id="cf-maps" placeholder="https://…"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="cf-email">E-mail (facultatif)</label><input type="text" id="cf-email" placeholder="bonjour@…"></div>
+      <div class="field"><label for="cf-wa">WhatsApp (numéro)</label><input type="text" id="cf-wa" placeholder="+336…"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="cf-ig">Instagram (URL)</label><input type="text" id="cf-ig" placeholder="https://www.instagram.com/…"></div>
+      <div class="field"><label for="cf-fb">Facebook (URL)</label><input type="text" id="cf-fb" placeholder="https://www.facebook.com/…"></div>
+    </div>
+    <button class="btn" id="cf-save">Enregistrer le site ✓</button>
+  </section>
+
+  <!-- ============ PHOTOS & AVIS ============ -->
+  <section class="panel" id="panel-media" aria-label="Photos et avis">
+    <p class="eyebrow">Photos perso &amp; avis Google</p>
+    <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Vos images, vos <em class="ital">avis</em></h2>
+    <p style="color:var(--ink-soft);max-width:74ch">Jusqu'à <b>3 photos perso</b> (redimensionnement automatique) qui remplacent les images de la section « La maison » de l'accueil. En dessous, la gestion des 6 avis Google affichés, photos clients comprises (3 max, réduites).</p>
+
+    <div class="ph-row">
+      <div class="ph-slot"><img id="ph-img-0" alt="Photo perso 1"><div class="ph-actions"><label class="icon-btn">+ Photo 1<input type="file" id="ph-in-0" accept="image/*" hidden></label><button class="icon-btn danger" id="ph-del-0">Retirer</button></div></div>
+      <div class="ph-slot"><img id="ph-img-1" alt="Photo perso 2"><div class="ph-actions"><label class="icon-btn">+ Photo 2<input type="file" id="ph-in-1" accept="image/*" hidden></label><button class="icon-btn danger" id="ph-del-1">Retirer</button></div></div>
+      <div class="ph-slot"><img id="ph-img-2" alt="Photo perso 3"><div class="ph-actions"><label class="icon-btn">+ Photo 3<input type="file" id="ph-in-2" accept="image/*" hidden></label><button class="icon-btn danger" id="ph-del-2">Retirer</button></div></div>
+    </div>
+
+    <div style="margin-top:1.8rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+        <h3 style="margin:0">Les avis affichés sur l'accueil</h3>
+        <div style="display:flex;gap:.5rem">
+          <button class="btn small" id="rev-add">+ Ajouter un avis</button>
+          <button class="icon-btn" id="rev-seed">↺ Restaurer les avis Google</button>
+        </div>
+      </div>
+      <div id="rev-admin-list" style="margin-top:1rem;display:grid;gap:.7rem"></div>
     </div>
   </section>
 
@@ -135,6 +206,32 @@
     <div style="display:flex;gap:.7rem;margin-top:1.6rem">
       <button class="btn" id="form-save">Enregistrer ✓</button>
       <button class="btn ghost" id="form-cancel">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- tiroir avis -->
+<div class="drawer" id="rev-drawer" role="dialog" aria-modal="true" aria-labelledby="rev-title">
+  <div class="veil"></div>
+  <div class="sheet">
+    <h2 id="rev-title" style="font-size:1.6rem;margin-top:.4rem">Avis</h2>
+    <input type="hidden" id="rv-id">
+    <div class="field-row">
+      <div class="field"><label for="rv-name">Nom du client</label><input type="text" id="rv-name"></div>
+      <div class="field"><label for="rv-date">Date</label><input type="text" id="rv-date" placeholder="13/10/2025"></div>
+    </div>
+    <div class="field"><label for="rv-stars">Étoiles</label><select id="rv-stars"><option value="5">★★★★★ (5)</option><option value="4">★★★★ (4)</option><option value="3">★★★ (3)</option><option value="2">★★ (2)</option><option value="1">★ (1)</option></select></div>
+    <div class="field"><label for="rv-text">Texte de l'avis</label><textarea id="rv-text"></textarea></div>
+    <div class="field"><label>Photos client (3 max, redimensionnées automatiquement)</label>
+      <div style="display:flex;gap:.6rem">
+        <label class="icon-btn" style="padding:.4rem"><img id="rv-ph-0" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;display:none"><span>+ 1</span><input type="file" id="rv-in-0" accept="image/*" hidden></label>
+        <label class="icon-btn" style="padding:.4rem"><img id="rv-ph-1" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;display:none"><span>+ 2</span><input type="file" id="rv-in-1" accept="image/*" hidden></label>
+        <label class="icon-btn" style="padding:.4rem"><img id="rv-ph-2" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;display:none"><span>+ 3</span><input type="file" id="rv-in-2" accept="image/*" hidden></label>
+      </div>
+    </div>
+    <div style="display:flex;gap:.7rem;margin-top:1.6rem">
+      <button class="btn" id="rev-save">Enregistrer ✓</button>
+      <button class="btn ghost" id="rev-cancel">Annuler</button>
     </div>
   </div>
 </div>
