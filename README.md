@@ -1,0 +1,51 @@
+# L'Atelier M — site vitrine moderne · déjà 1 an 🥐
+
+Site statique de boulangerie-pâtisserie (HTML + CSS + JavaScript vanilla, **aucune dépendance, aucun build**),
+construit à partir des **gabarits d'étiquettes PDF** du dossier ATMAN (déc. 2026) :
+
+- les **21 recettes** (nom, ingrédients, prix, allergènes) ont été extraites automatiquement des PDF « Lot 21 etiquettes » → `assets/js/data.js` ;
+- le **logo** (L'atelier M, terracotta `#b87050`) a été extrait avec son alpha des gabarits → `assets/img/logo.png`, favicon monogramme M ;
+- les **étiquettes 85×55 mm** sont reproduites à l'échelle en HTML/CSS (3 modèles des gabarits, filet de 20 mm, marges de 5 mm) et s'impriment à l'unité ou en planche A4 par 10 avec traits de coupe.
+
+## Ouvrir le site
+
+Aucun serveur nécessaire : ouvrez `index.html` dans un navigateur.
+
+```bash
+python3 -m http.server 8080   # puis http://localhost:8080 (recommandé)
+```
+
+| Page | Rôle |
+|---|---|
+| `index.html` | accueil : hero « déjà 1 an », stats animées, stars du moment, histoire & frise, fournées, galerie, contact |
+| `carte.html` | les 21 recettes : recherche instantanée + filtres par catégorie, allergènes affichés |
+| `admin.html` | **espace admin** (code démo : `1234`) |
+| `mentions-legales.html` | mentions légales + paragraphe allergènes INCO |
+
+`STRATEGIE-MARKETING.md` — stratégie d'attraction & fidélisation (7 livres de marketing + enquêtes sectorielles) : STEPPS de Jonah Berger, Made to Stick, Purple Cow, pic-fin de Kahneman, hospitalité de Danny Meyer, marketing sensoriel de Lindstrom, recadrage de Sutherland — avec carte à tampons, parrainage, plan 90 jours et KPIs.
+
+## L'espace admin
+
+- **Ajouter / modifier / supprimer** les recettes depuis un tiroir formulaire (nom, catégorie, composition, prix « à la française », allergènes à cases, signal best-seller/saison/nouveau).
+- Les changements sont enregistrés dans le `localStorage` du navigateur et se répercutent **instantanément** sur l'accueil et la carte.
+- **Étiquettes** : aperçu live aux formats des gabarits (modèles 1, 2, 3), impression 85×55 mm à 100 % ou planche A4 (par 10 + traits de coupe) → « Enregistrer en PDF » dans la boîte d'impression.
+- **Sauvegardes** : export / import JSON, restauration des 21 recettes d'origine.
+
+## Arborescence
+
+```
+index.html · carte.html · admin.html · mentions-legales.html · favicon.svg
+assets/css/style.css   design system (terracotta #b87050, crème, cacao — Fraunces + Manrope)
+assets/js/data.js      les 21 recettes extraites des PDF d'étiquettes (graine initiale)
+assets/js/store.js     magasin partagé localStorage (site ⇄ admin)
+assets/js/main.js      animations au scroll, compteurs, recherche/filtres, cartes produit
+assets/js/admin.js     CRUD, aperçu & impression des étiquettes, import/export JSON
+assets/img/            logo extrait des PDF + photos libres Unsplash/Pexels
+```
+
+## À personnaliser avant mise en ligne
+
+- ~~adresse & horaires~~ : **à jour** — 227 rue Étienne Marcel, 93100 Montreuil (Croix de Chavaux), 09 86 17 29 01, tous les jours 7h–20h30, Instagram @latelierm_boulangerie ;
+- portraits d'équipe **générés par IA** (Pollinations.ai) : remplacer `assets/img/boulangere-*.jpg` par vos vraies photos ;
+- prix du JARDIN GOURMAND chocolat et ingrédients des COOKIES / FRAMBOISIER 25 CM / CHOCOLAT 25 CM (« à compléter » dans les PDF d'origine — visibles en badge dans l'admin) ;
+- code de l'espace admin (`PIN` en tête de `assets/js/admin.js` — verrouillage léger côté navigateur, le site étant statique).

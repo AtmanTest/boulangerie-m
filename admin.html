@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace admin — L'Atelier M</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,700;0,900;1,600;1,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style id="print-style"></style>
+</head>
+<body class="admin-body">
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ VERROU ============ -->
+<div class="lock" id="lock">
+  <div class="box">
+    <img src="assets/img/logo.png" alt="Logo L'Atelier M" style="width:84px;margin:0 auto 1.2rem;filter:brightness(0) invert(.9)">
+    <h1 style="color:var(--gold);font-size:2rem;margin:.2em 0">Espace admin</h1>
+    <p style="opacity:.7">Gérez la carte et les étiquettes de L'Atelier M.</p>
+    <input type="password" inputmode="numeric" placeholder="Code d'accès" autocomplete="off">
+    <div class="err"></div>
+    <button class="btn" style="margin-top:.6rem">Déverrouiller</button>
+    <p style="opacity:.45;font-size:.8rem;margin-top:1.2rem">Démonstration — code : 1234</p>
+  </div>
+</div>
+
+<!-- ============ EN-TÊTE ============ -->
+<header class="admin-head">
+  <div class="wrap" style="position:relative">
+    <p class="eyebrow" style="color:var(--gold)">L'Atelier M · back-office</p>
+    <h1>La carte, la main sur le <em style="font-style:normal;color:#fff">four.</em></h1>
+    <p>Ajoutez, modifiez, supprimez : le site public se met à jour instantanément. Les étiquettes suivent les gabarits PDF 85×55 mm.</p>
+    <div class="admin-actions-top">
+      <button class="btn small ghost" style="color:var(--cream);border-color:rgba(250,243,231,.4)" id="btn-export">⬇ Exporter</button>
+      <label class="btn small ghost" style="color:var(--cream);border-color:rgba(250,243,231,.4);cursor:pointer">⬆ Importer<input type="file" id="file-import" accept=".json,application/json" hidden></label>
+      <a class="btn small ghost" style="color:var(--cream);border-color:rgba(250,243,231,.4)" href="index.html">Voir le site</a>
+    </div>
+  </div>
+</header>
+
+<main class="admin-main wrap">
+
+  <!-- ============ KPIs + TABLEAU ============ -->
+  <section class="panel" aria-label="Les recettes">
+    <div class="kpis">
+      <div class="kpi"><b id="kpi-total">0</b><span>recettes en ligne</span></div>
+      <div class="kpi"><b id="kpi-entremets">0</b><span>entremets</span></div>
+      <div class="kpi"><b id="kpi-best">0</b><span>best-sellers</span></div>
+      <div class="kpi"><b id="kpi-complets">0</b><span>champs à compléter</span></div>
+    </div>
+
+    <div class="toolbar" style="margin:.4rem 0 1.2rem">
+      <input type="search" id="filter-q" class="search" placeholder="Rechercher (⌘K)…" aria-label="Rechercher une recette">
+      <select id="filter-cat" class="search" style="flex:0 1 auto;min-width:auto;border-radius:999px"></select>
+      <button class="btn" id="btn-add">+ Ajouter une recette</button>
+    </div>
+
+    <div style="overflow-x:auto">
+      <table class="prods">
+        <thead><tr><th>Recette</th><th>Catégorie</th><th>Prix</th><th>Signal</th><th>Actions</th></tr></thead>
+        <tbody id="prod-rows"></tbody>
+      </table>
+    </div>
+
+    <p style="margin-top:1.4rem;font-size:.85rem;color:var(--ink-soft)">
+      Données d'origine : les 21 étiquettes des fichiers PDF « Lot 21 etiquettes » (gabarits ATMAN).
+      <button class="icon-btn" id="btn-reset" style="margin-left:.4rem">↺ Restaurer les données des gabarits</button>
+    </p>
+  </section>
+
+  <!-- ============ ÉTIQUETTES ============ -->
+  <section class="panel" id="etiquettes" aria-label="Étiquettes 85 sur 55 mm">
+    <p class="eyebrow">Étiquettes · d'après les gabarits PDF</p>
+    <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Imprimez la fiche produit au <em class="ital">format 85×55 mm</em></h2>
+    <p style="color:var(--ink-soft);max-width:70ch">Les trois modèles des gabarits (logo encerclé, filet de 20 mm sous le nom, marges de 5 mm).
+      Impression à 100 %, jamais « ajuster à la page ».</p>
+
+    <div class="toolbar" style="margin:1.4rem 0 .4rem">
+      <select id="label-product" class="search" style="flex:0 1 auto;min-width:auto;border-radius:999px" aria-label="Choisir la recette à étiqueter"></select>
+    </div>
+
+    <div class="model-switch" role="group" aria-label="Modèle d'étiquette">
+      <button class="pill active" data-model="m1">Modèle 1 · logo en haut à droite</button>
+      <button class="pill" data-model="m2">Modèle 2 · nom à gauche</button>
+      <button class="pill" data-model="m3">Modèle 3 · logo en bas à droite</button>
+    </div>
+
+    <div class="label-stage">
+      <div id="label-preview"></div>
+      <div style="display:grid;gap:.7rem;align-content:start">
+        <button class="btn" id="btn-print-label">🖨 Imprimer cette étiquette (85×55 mm)</button>
+        <button class="btn ghost" id="btn-print-board">📄 Planche A4 · toutes les recettes (par 10, traits de coupe)</button>
+        <p style="font-size:.82rem;color:var(--ink-soft);max-width:36ch;margin:0">Astuce : dans la boîte d'impression, choisissez « PDF › Enregistrer » pour obtenir le fichier prêt à imprimer.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ TIROIR FORMULAIRE ============ -->
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="form-title">
+  <div class="veil"></div>
+  <div class="sheet">
+    <h2 id="form-title" style="font-size:1.6rem;margin-top:.4rem">Ajouter une recette</h2>
+    <input type="hidden" id="f-id">
+
+    <div class="field"><label for="f-name">Nom de la recette</label><input type="text" id="f-name" placeholder="Ex. TARTE CITRON MERINGUE"></div>
+
+    <div class="field-row">
+      <div class="field"><label for="f-cat">Catégorie</label><select id="f-cat"></select></div>
+      <div class="field"><label for="f-price">Prix (format français, virgule)</label><input type="text" id="f-price" placeholder="6,40 € · 8 € les 100 g"></div>
+    </div>
+
+    <div class="field"><label for="f-ing">Ingrédients / composition</label><textarea id="f-ing" placeholder="Biscuit…, croustillant…, mousse…"></textarea></div>
+
+    <div class="field"><label>Allergènes</label>
+      <div class="checks" id="f-allerg">
+        <label><input type="checkbox" value="gluten">gluten</label>
+        <label><input type="checkbox" value="œuf">œuf</label>
+        <label><input type="checkbox" value="lait">lait</label>
+        <label><input type="checkbox" value="fruits à coque">fruits à coque</label>
+        <label><input type="checkbox" value="arachide">arachide</label>
+        <label><input type="checkbox" value="soja">soja</label>
+        <label><input type="checkbox" value="sésame">sésame</label>
+        <label><input type="checkbox" value="moutarde">moutarde</label>
+      </div>
+    </div>
+
+    <div class="field"><label for="f-badge">Signal sur la fiche</label><select id="f-badge"></select></div>
+
+    <div style="display:flex;gap:.7rem;margin-top:1.6rem">
+      <button class="btn" id="form-save">Enregistrer ✓</button>
+      <button class="btn ghost" id="form-cancel">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<div id="print-zone" aria-hidden="true"></div>
+
+<footer class="site-foot" style="margin-top:0">
+  <div class="wrap"><div class="foot-bottom" style="border:0;margin:0;padding:0">
+    <span><a href="index.html">← Site public</a> · © <span data-year>2026</span> L'Atelier M</span>
+    <span>Espace admin — données locales (navigateur), export JSON conseillé.</span>
+  </div></div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
