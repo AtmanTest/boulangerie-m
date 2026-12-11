@@ -152,7 +152,12 @@
       <div class="field"><label for="cf-ig" data-i18n="ad.ig">Instagram (URL)</label><input type="text" id="cf-ig" placeholder="https://www.instagram.com/…"></div>
       <div class="field"><label for="cf-fb" data-i18n="ad.fb">Facebook (URL)</label><input type="text" id="cf-fb" placeholder="https://www.facebook.com/…"></div>
     </div>
-    <button class="btn" id="cf-save" data-i18n="ad.save">Enregistrer le site ✓</button>
+    <details id="hours-details" style="margin-top:1.2rem">
+      <summary style="cursor:pointer;font-weight:800;color:var(--terra-deep)" data-i18n="hours.title">Horaires</summary>
+      <div id="hours-fields" style="margin-top:.8rem"></div>
+    </details>
+
+    <button class="btn" id="cf-save" data-i18n="ad.save" style="margin-top:1.2rem">Enregistrer le site ✓</button>
   </section>
 
   <!-- ============ PHOTOS & AVIS ============ -->
@@ -228,6 +233,7 @@
     <div class="field-row">
       <div class="field"><label for="rv-name" data-i18n="rv.name">Nom du client</label><input type="text" id="rv-name"></div>
       <div class="field"><label for="rv-date" data-i18n="rv.date">Date</label><input type="text" id="rv-date" placeholder="13/10/2025"></div>
+      <div class="field"><label for="rv-url" data-i18n="rv.url">Lien Google (URL de l'avis)</label><input type="text" id="rv-url" placeholder="https://www.google.com/maps/…"></div>
     </div>
     <div class="field"><label for="rv-stars" data-i18n="rv.stars">Étoiles</label><select id="rv-stars"><option value="5">★★★★★ (5)</option><option value="4">★★★★ (4)</option><option value="3">★★★ (3)</option><option value="2">★★ (2)</option><option value="1">★ (1)</option></select></div>
     <div class="field"><label for="rv-text" data-i18n="rv.text">Texte de l'avis</label><textarea id="rv-text"></textarea></div>

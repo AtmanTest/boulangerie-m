@@ -3,6 +3,15 @@
 > Ce fichier est **rempli après chaque run global** (harness + Playwright).
 > Plan de référence : [PLAN-DE-TEST.md](PLAN-DE-TEST.md) — 171 cas.
 
+## Run #2 — 2026-12-11 — ✅ 177/177 (chromium + firefox + mobile, séquentiel, ~2,5 min)
+
+Ajouts du run #2 : horaires stratégiques (hero + carte + badge ouvert/fermé live, 7 jours éditables
+dans l'admin), liens Google sur nom/date/«Avis Google» des avis (champ URL dans le tiroir admin),
+export/import v2 horodaté + titre, correctifs anti-flash (header plus opaque, grain sous le header,
+hover galerie GPU-friendly), specs FIELD-ALL-* (tous les champs modifiables : stats, contact,
+horaires, 27 textes — édition → vitrine → persistance → nettoyage) et NAV-01→04 (navigation,
+options vitrine, sélecteur de langue). Correctif FIELD-ALL-HOURS : le hero affiche le jour courant.
+
 ## Run #1 — 2026-12-11 — ✅ 102/102 (Playwright, chromium + mobile/webkit, séquentiel, 58 s)
 
 | Runner | Groupe | Cas | Résultat |

@@ -54,7 +54,7 @@ button { font: inherit; cursor: pointer; }
 
 /* ---------- grain : texture papier ---------- */
 .grain {
-  position: fixed; inset: 0; z-index: 9998; pointer-events: none; opacity: .5;
+  position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .5;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .04 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -71,8 +71,9 @@ button { font: inherit; cursor: pointer; }
 /* ---------- header ---------- */
 .site-head {
   position: sticky; top: 0; z-index: 100;
-  background: color-mix(in srgb, var(--cream) 82%, transparent);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  background: rgba(250, 243, 231, .95);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transform: translateZ(0); backface-visibility: hidden;
   border-bottom: 1px solid var(--line);
 }
 .head-in {
@@ -567,11 +568,13 @@ table.prods .psub { color: var(--ink-soft); font-size: .8rem; max-width: 34ch; d
             padding: .2rem;
             border-radius: var(--r-md); background: var(--cream); scrollbar-width: thin; }
 .gal-item { position: relative; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 12px; overflow: hidden;
-            transition: transform .25s ease, box-shadow .25s ease; min-height: 120px; }
+            transition: transform .25s ease, box-shadow .25s ease; min-height: 120px;
+            contain: layout paint; transform: translateZ(0); }
 .gal-item img { width: 100%; aspect-ratio: 1 / 1; min-height: 120px; object-fit: cover; display: block;
                 transition: transform .35s cubic-bezier(.2,.7,.2,1); background: var(--sand); }
-.gal-item:hover { transform: scale(1.06); box-shadow: var(--shadow-2); z-index: 2; }
-.gal-item:hover img { transform: scale(1.14); }
+.gal-item:hover { transform: scale(1.04); box-shadow: var(--shadow-2); z-index: 2; }
+.gal-item:hover img { transform: scale(1.10); }
+.gal-item img { will-change: transform; backface-visibility: hidden; }
 .gal-item .check { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%;
                    background: rgba(255, 251, 244, .95); color: var(--terra); font-weight: 900; display: grid; place-items: center;
                    opacity: 0; transform: scale(.6); transition: .2s; box-shadow: var(--shadow-1); }
@@ -580,6 +583,17 @@ table.prods .psub { color: var(--ink-soft); font-size: .8rem; max-width: 34ch; d
 .gal-item.sel img { filter: saturate(1.1); }
 .gal-box footer { display: flex; justify-content: flex-end; gap: .6rem; margin-top: 1rem; }
 @media (max-width: 640px) { .gal-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); } }
+
+/* ---------- horaires stratégiques ---------- */
+.hero-hours { display: inline-flex; align-items: center; gap: .55rem; flex-wrap: wrap; margin: 1.1rem 0 0;
+              font-weight: 800; font-size: .92rem; color: var(--ink-soft); }
+.open-badge { border-radius: 999px; padding: .28rem .75rem; font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: #fff; }
+.open-badge.is-open { background: var(--pistache); }
+.open-badge.is-closed { background: var(--berry); }
+.hours-row.today { background: rgba(184, 112, 80, .1); border-radius: 8px; padding: .35rem .5rem; margin: 0 -.5rem; }
+.hours-row.today span { color: var(--terra-deep); font-weight: 800; }
+.hours-edit-row { display: grid; grid-template-columns: 1fr 100px 100px; gap: .5rem; align-items: center; margin-bottom: .45rem; }
+.hours-edit-row span { font-weight: 700; font-size: .85rem; color: var(--ink-soft); }
 
 /* ---------- sélecteur de langue FR/EN ---------- */
 .lang-sw { border: 2px solid var(--line); background: transparent; border-radius: 999px; padding: .35rem .85rem;

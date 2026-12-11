@@ -58,6 +58,14 @@ Deux runners, un seul plan de test : [tests/PLAN-DE-TEST.md](tests/PLAN-DE-TEST.
 
 Le harness exécute ~35 cas automatisés (accueil, carte, admin, étiquettes, API Store, intégrations localStorage ⇄ pages) + 2 cas manuels ; les cas **destructifs** (reset, config) sont derrière l'interrupteur « mode destructif ». Rapport exportable en Markdown. Playwright couvre chromium / firefox / webkit / mobile.
 
+## Fonctionnalités clés (v4)
+
+- **Horaires stratégiques** : chip « Ouvert 7j/7 · 7h – 20h30 » + badge **Ouvert maintenant / Fermé** calculé en direct dans le hero ; tableau jour par jour (jour courant surligné) dans « Nous trouver » ; **7 jours éditables** dans l'admin (panneau « Horaires »).
+- **Avis Google cliquables** : nom + date + « Avis Google » de chaque fiche pointent vers l'avis (champ « Lien Google » dans le tiroir admin ; repli sur la fiche Google de la maison).
+- **Export/import v2 horodaté** : `atelier-m-sauvegarde-AAAA-MM-JJ_HHhMM.json`, avec titre et date/heure embarqués ; sauvegarde TOUT (recettes, contenus FR/EN, stats, contact, horaires, photos, avis, langue).
+- **Anti-flash** : header plus opaque (plus de scintillement backdrop-filter), grain sous le header, hover galerie accéléré GPU.
+- **i18n FR/EN** complète (vitrine + back-office), **responsive** testé 375/768 px, **galerie** admin (hover agrandit, clic coche, molette/doigt défile, OK valide).
+
 ## À personnaliser avant mise en ligne
 
 - ~~adresse & horaires~~ : **à jour** — 8 rue d'Alembert, 93100 Montreuil, 09 86 17 29 01, tous les jours 7h–20h30, Instagram @latelierm_boulangerie ;

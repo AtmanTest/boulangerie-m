@@ -268,7 +268,9 @@
         '<p id="rev-t' + i + '">' + esc(r.text) + "</p>" +
         (long ? '<button class="review-more" type="button" data-t="rev-t' + i + '">' + t("rm.more") + "</button>" : "") +
         (r.photos && r.photos.length ? '<span class="review-photos">' + r.photos.map(function (s) { return '<img src="' + s + '" alt="Photo publiée par un client" loading="lazy">'; }).join("") + "</span>" : "") +
-        "<cite>" + esc(r.name) + " · " + esc(r.date) + " · " + t("review.google") + "</cite></article>";
+        "<cite><a href=\"" + esc(r.url || window.ATELIER_META.google) + "\" target=\"_blank\" rel=\"noopener\">" + esc(r.name) +
+        "</a> · <a href=\"" + esc(r.url || window.ATELIER_META.google) + "\" target=\"_blank\" rel=\"noopener\">" + esc(r.date) +
+        "</a> · <a href=\"" + esc(r.url || window.ATELIER_META.google) + "\" target=\"_blank\" rel=\"noopener\">" + t("review.google") + "</a></cite></article>";
     }).join("");
     grid.addEventListener("click", function (e) {
       var b = e.target.closest(".review-more"); if (!b) return;
@@ -292,7 +294,7 @@
     var content = cfg.content || {};
     document.querySelectorAll("[data-edit]").forEach(function (el) {
       var k = el.getAttribute("data-edit");
-      if (content[k] != null && content[k] !== "") { el.textContent = content[k]; }
+      if (content[k] != null && content[k] !== "" && el.textContent !== content[k]) { el.textContent = content[k]; }
       else if (isEN() && window.CONTENT_DEFAULTS_EN && window.CONTENT_DEFAULTS_EN[k]) { el.textContent = window.CONTENT_DEFAULTS_EN[k]; }
     });
     window.ATELIER_REFRESH = {
@@ -313,6 +315,34 @@
     });
   }
 
+  /* ---------- horaires stratégiques + badge ouvert/fermé ---------- */
+  var DAY_KEYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+  function initHours() {
+    var cfg = readLS("atelier-m:config:v1", {});
+    var hours = Array.isArray(cfg.hours) && cfg.hours.length === 7 ? cfg.hours : (window.HOURS_DEFAULT || []);
+    if (!hours.length) return;
+    var now = new Date();
+    var idx = (now.getDay() + 6) % 7; // 0 = lundi
+    var rows = document.getElementById("hours-rows");
+    if (rows) {
+      rows.innerHTML = hours.map(function (h, i) {
+        var lab = t("days." + DAY_KEYS[i]);
+        return '<div class="hours-row' + (i === idx ? " today" : "") + '"><span>' + lab +
+          (i === idx ? " · " + t("hours.today") : "") + "</span><b>" + esc(h.o) + " → " + esc(h.c) + "</b></div>";
+      }).join("");
+    }
+    var line = document.getElementById("hours-line");
+    if (line) line.textContent = t("hours.line") + " · " + hours[idx].o + " – " + hours[idx].c;
+    var badge = document.getElementById("open-badge");
+    if (badge) {
+      function toMin(x) { var p = String(x).split(":"); return (+p[0] || 0) * 60 + (+p[1] || 0); }
+      var hm = now.getHours() * 60 + now.getMinutes();
+      var open = hm >= toMin(hours[idx].o) && hm < toMin(hours[idx].c);
+      badge.textContent = open ? t("hours.openNow") : t("hours.closed");
+      badge.className = "open-badge " + (open ? "is-open" : "is-closed");
+    }
+  }
+
   /* ---------- pied de page : année ---------- */
   function initYear() {
     document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
@@ -324,6 +354,7 @@
     initStats();
     initHome();
     initContact();
+    initHours();
     initPhotos();
     initReviews();
     initCarte();

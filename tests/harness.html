@@ -600,6 +600,33 @@
         assertEq(window.Store.all().length, 21, "reset après v1");
       } },
 
+    /* ===== HORAIRES & AVIS GOOGLE ===== */
+    { id: "HOURS-01", group: "i18n & champs", title: "Horaires : 7 lignes + badge ouvert/fermé + édition admin", run: async function () {
+        await loadPage("index.html");
+        assertEq(qa("index.html", "#hours-rows .hours-row").length, 7, "lignes d'horaires");
+        var badge = q("index.html", "#open-badge").textContent;
+        assert(badge && badge !== "…", "badge non calculé");
+        assert(/Ouvert maintenant|Fermé|Open now|Closed/.test(badge), "badge inconnu : " + badge);
+        await loadPage("admin.html"); await unlockAdmin();
+        if (!q("admin.html", "#hours-details").open) q("admin.html", "#hours-details summary").click();
+        q("admin.html", "#cf-h0o").value = "09:00";
+        q("admin.html", "#cf-save").click(); await wait(200);
+        await loadPage("index.html");
+        assert(/09:00/.test(q("index.html", "#hours-rows").textContent), "horaire modifié non répercuté");
+        await loadPage("admin.html"); await unlockAdmin();
+        if (!q("admin.html", "#hours-details").open) q("admin.html", "#hours-details summary").click();
+        q("admin.html", "#cf-h0o").value = "07:00";
+        q("admin.html", "#cf-save").click(); await wait(150);
+      } },
+    { id: "REV-02", group: "i18n & champs", title: "Avis : nom + date + «Avis Google» lien vers Google", run: async function () {
+        await loadPage("index.html");
+        var cite = q("index.html", ".review-card cite");
+        var links = qa("index.html", ".review-card cite a");
+        assert(links.length >= 3, "au moins 3 liens dans un cite");
+        assert(links.every(function (a) { return /google/.test(a.getAttribute("href")); }), "liens hors Google");
+        assert(/Avis Google|Google review/.test(cite.textContent), "mention Avis Google absente");
+      } },
+
     /* ===== LOGOS (régression : xmlns corrompu = logos invisibles) ===== */
     { id: "LOGO-01", group: "Logos", title: "logo.svg : namespace SVG valide + décodage", run: async function () {
         var txt = await (await fetch("../assets/img/logo.svg?v=2")).text();

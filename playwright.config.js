@@ -24,8 +24,8 @@ module.exports = defineConfig({
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'firefox',  use: { ...devices['Desktop Firefox'] } },
     { name: 'mobile',   use: { ...devices['iPhone 13'] } },
-    // Optionnels (lancer manuellement si besoin) : firefox, webkit desktop
   ],
   /* le serveur doit tourner avant : voir package.json "pretest" */
 });

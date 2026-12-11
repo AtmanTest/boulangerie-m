@@ -244,9 +244,11 @@
   /* ---------- données produits ---------- */
   function exportJSON() {
     var blob = new Blob([window.Store.exportJSON()], { type: "application/json" });
+    var d = new Date();
+    var p = function (n) { return String(n).padStart(2, "0"); };
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "atelier-m-produits.json";
+    a.download = "atelier-m-sauvegarde-" + d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "_" + p(d.getHours()) + "h" + p(d.getMinutes()) + ".json";
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
     toast(t("ts.exported"));
@@ -273,6 +275,17 @@
   }
 
   /* ---------- champs « tous les textes » (valeur validée en gris) ---------- */
+  function genHoursFields() {
+    var box = document.getElementById("hours-fields");
+    if (!box) return;
+    var keys = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+    box.innerHTML = keys.map(function (k, i) {
+      return '<div class="hours-edit-row"><span data-i18n="days.' + k + '">' + k + '</span>' +
+        '<input type="text" id="cf-h' + i + 'o" data-h="o" data-i="' + i + '" placeholder="07:00" aria-label="Ouverture ' + k + '">' +
+        '<input type="text" id="cf-h' + i + 'c" data-h="c" data-i="' + i + '" placeholder="20:30" aria-label="Fermeture ' + k + '"></div>';
+    }).join("");
+  }
+
   function genContentFields() {
     var box = document.getElementById("content-fields");
     if (!box) return;
@@ -328,6 +341,13 @@
     document.getElementById("cf-fb").value = c.facebook || "";
     document.getElementById("cf-wa").value = c.whatsapp || "";
     document.getElementById("cf-maps").value = c.maps || "";
+    var hoursCfg = Array.isArray(cfg.hours) && cfg.hours.length === 7 ? cfg.hours : (window.HOURS_DEFAULT || []);
+    hoursCfg.forEach(function (h, i) {
+      var o = document.getElementById("cf-h" + i + "o");
+      var c2 = document.getElementById("cf-h" + i + "c");
+      if (o) o.value = h.o || "";
+      if (c2) c2.value = h.c || "";
+    });
     fillContentFields(cfg);
   }
 
@@ -352,6 +372,16 @@
       whatsapp: document.getElementById("cf-wa").value.trim(),
       maps: document.getElementById("cf-maps").value.trim()
     };
+    var hours = [];
+    for (var i = 0; i < 7; i++) {
+      var o = document.getElementById("cf-h" + i + "o");
+      var c2 = document.getElementById("cf-h" + i + "c");
+      hours.push({
+        o: (o && o.value.trim()) || "07:00",
+        c: (c2 && c2.value.trim()) || "20:30"
+      });
+    }
+    cfg.hours = hours;
     var content = collectContent();
     if (Object.keys(content).length) cfg.content = content; else delete cfg.content;
     cfg.updatedAt = Date.now();   // déclenche le refresh auto de la vitrine
@@ -461,6 +491,7 @@
     document.getElementById("rv-id").value = isNew ? "" : String(index);
     document.getElementById("rv-name").value = r.name || "";
     document.getElementById("rv-date").value = r.date || "";
+    document.getElementById("rv-url").value = r.url || "";
     document.getElementById("rv-stars").value = String(r.stars || 5);
     document.getElementById("rv-text").value = r.text || "";
     for (var i = 0; i < 3; i++) {
@@ -483,6 +514,7 @@
       id: idVal ? list[Number(idVal)].id : "r" + Date.now(),
       name: name,
       date: document.getElementById("rv-date").value.trim() || "—",
+      url: document.getElementById("rv-url").value.trim(),
       stars: Number(document.getElementById("rv-stars").value) || 5,
       text: text,
       photos: revDraft.filter(Boolean)
@@ -581,6 +613,7 @@
 
     // site public
     genContentFields();
+    genHoursFields();
     fillConfigForm();
     document.getElementById("cf-save").addEventListener("click", saveConfig);
     document.getElementById("btn-content-reset").addEventListener("click", function () {

@@ -470,6 +470,21 @@
   Object.assign(D.fr, { "my.pcount": "prix du comptoir", "dr.none": "(aucun)" });
   Object.assign(D.en, { "my.pcount": "counter price", "dr.none": "(none)" });
 
+  Object.assign(D.fr, {
+    "days.mon": "Lundi", "days.tue": "Mardi", "days.wed": "Mercredi", "days.thu": "Jeudi",
+    "days.fri": "Vendredi", "days.sat": "Samedi", "days.sun": "Dimanche",
+    "hours.today": "aujourd'hui", "hours.line": "Ouvert 7j/7",
+    "hours.openNow": "Ouvert maintenant", "hours.closed": "Fermé — à demain",
+    "hours.title": "Horaires"
+  });
+  Object.assign(D.en, {
+    "days.mon": "Monday", "days.tue": "Tuesday", "days.wed": "Wednesday", "days.thu": "Thursday",
+    "days.fri": "Friday", "days.sat": "Saturday", "days.sun": "Sunday",
+    "hours.today": "today", "hours.line": "Open 7 days",
+    "hours.openNow": "Open now", "hours.closed": "Closed — see you tomorrow",
+    "hours.title": "Opening hours"
+  });
+
   function lang() {
     try { return localStorage.getItem(KEY) === "en" ? "en" : "fr"; }
     catch (e) { return "fr"; }

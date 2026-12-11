@@ -69,10 +69,13 @@
        reste accepté pour la rétro-compatibilité. */
     exportJSON: function () {
       function rd(k, fb) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? fb : v; } catch (e) { return fb; } }
+      var now = new Date();
+      var p = function (n) { return String(n).padStart(2, "0"); };
       return JSON.stringify({
         app: "atelier-m",
         version: 2,
-        exportedAt: new Date().toISOString(),
+        title: "Sauvegarde complète L'Atelier M — " + p(now.getDate()) + "/" + p(now.getMonth() + 1) + "/" + now.getFullYear() + " " + p(now.getHours()) + "h" + p(now.getMinutes()),
+        exportedAt: now.toISOString(),
         lang: (function () { try { return localStorage.getItem("atelier-m:lang"); } catch (e) { return null; } })(),
         produits: load(),
         config: rd("atelier-m:config:v1", null),
