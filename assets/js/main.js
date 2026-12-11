@@ -14,18 +14,43 @@
     });
   }
 
+  /* ---------- helpers i18n ---------- */
+  function isEN() { return window.I18N_APP && window.I18N_APP.lang() === "en"; }
+  function t(k, v) { return window.I18N_APP ? window.I18N_APP.t(k, v) : k; }
+  function catL(key) {
+    var c = (window.CATEGORIES || []).find(function (x) { return x.key === key; });
+    if (!c) return key;
+    return isEN() && c.labelEn ? c.labelEn : c.label;
+  }
+  function badgeL(b) {
+    if (!b) return "";
+    return isEN() ? ((window.BADGES_EN || {})[b] || b) : window.Store.badgeLabel(b);
+  }
+  function pview(p) {
+    if (!isEN()) return p;
+    var en = (window.PRODUCTS_SEED_EN || {})[p.id] || {};
+    var ae = window.ALLERGENS_EN || {};
+    var price = String(p.price || "");
+    Object.keys(window.PRICE_EN || {}).forEach(function (k) { price = price.split(k).join(window.PRICE_EN[k]); });
+    return { id: p.id, name: en.name || p.name, ing: en.ing || p.ing,
+             allerg: (p.allerg || []).map(function (a) { return ae[a] || a; }),
+             price: price, cat: p.cat, badge: p.badge };
+  }
+
   /* ---------- carte produit (partagée index + carte) ---------- */
-  function productCard(p) {
-    var priceCls = /à compléter/i.test(p.price || "") ? "price pending" : "price";
-    var priceTxt = /à compléter/i.test(p.price || "") ? "prix à venir" : esc(p.price);
-    var flag = p.badge ? '<span class="flag ' + esc(p.badge) + '">' + esc(window.Store.badgeLabel(p.badge)) + "</span>" : "";
+  function productCard(raw) {
+    var p = pview(raw);
+    var pending = /à compléter|to be completed/i.test(p.price || "");
+    var priceCls = pending ? "price pending" : "price";
+    var priceTxt = pending ? t("card.pricePending") : esc(p.price);
+    var flag = p.badge ? '<span class="flag ' + esc(p.badge) + '">' + esc(badgeL(p.badge)) + "</span>" : "";
     var chips = (p.allerg && p.allerg.length)
       ? '<div class="chips">' + p.allerg.map(function (a) { return '<span class="chip">' + esc(a) + "</span>"; }).join("") + "</div>"
-      : '<div class="chips"><span class="chip">allergènes à compléter</span></div>';
+      : '<div class="chips"><span class="chip">' + t("card.allergPending") + "</span></div>";
 
     return (
       '<article class="pcard" data-reveal>' + flag +
-        '<span class="cat">' + esc(window.Store.catLabel(p.cat)) + "</span>" +
+        '<span class="cat">' + esc(catL(p.cat)) + "</span>" +
         "<h3>" + esc(p.name) + "</h3>" +
         '<p class="ing">' + esc(p.ing) + "</p>" +
         chips +
@@ -114,15 +139,16 @@
         return (p.name + " " + p.ing).toLowerCase().indexOf(q) >= 0;
       });
       grid.innerHTML = list.length ? list.map(productCard).join("")
-        : '<p class="empty-note">Aucune recette ne correspond — essayez « fraise », « pistache »…</p>';
-      if (note) note.textContent = list.length + " recette" + (list.length > 1 ? "s" : "") + " affichée" + (list.length > 1 ? "s" : "");
+        : '<p class="empty-note">' + t("ca.empty") + "</p>";
+      if (note) note.textContent = t("ca.count", { n: list.length });
       watchReveals();
     }
 
     // pills de catégories
-    var cats = [{ key: "all", label: "Tout" }].concat(window.CATEGORIES || []);
+    var cats = [{ key: "all", label: t("ca.all") }].concat(window.CATEGORIES || []);
     pillsBox.innerHTML = cats.map(function (c) {
-      return '<button class="pill' + (c.key === cat ? " active" : "") + '" data-cat="' + c.key + '">' + esc(c.label) + "</button>";
+      var label = c.key === "all" ? t("ca.all") : (isEN() && c.labelEn ? c.labelEn : c.label);
+      return '<button class="pill' + (c.key === cat ? " active" : "") + '" data-cat="' + c.key + '">' + esc(label) + "</button>";
     }).join("");
     pillsBox.addEventListener("click", function (e) {
       var b = e.target.closest(".pill"); if (!b) return;
@@ -146,9 +172,10 @@
     var start = new Date(now.getFullYear(), 0, 0);
     var dayOfYear = Math.floor((now - start) / 86400000);
     var p = list[dayOfYear % list.length];
-    el.textContent = p.name;
+    var pv = pview(p);
+    el.textContent = pv.name;
     document.getElementById("mystery-meta").textContent =
-      window.Store.catLabel(p.cat) + " · " + (p.price || "prix du comptoir");
+      catL(pv.cat) + " · " + (pv.price || t("my.pcount"));
   }
 
   /* ---------- marketing : partager (moteur de bouche-à-oreille) ---------- */
@@ -157,8 +184,8 @@
     if (!b) return;
     b.addEventListener("click", function () {
       var data = {
-        title: "L'Atelier M — Montreuil",
-        text: "L'Atelier M, 8 rue d'Alembert à Montreuil : entremets maison et four qui n'a jamais dormi (4,7★ sur Google).",
+        title: t("sh.title"),
+        text: t("sh.text"),
         url: "https://latelierm.fr"
       };
       if (navigator.share) {
@@ -237,15 +264,15 @@
       return '<article class="review-card" data-reveal>' +
         '<span class="stars" aria-label="' + (r.stars || 5) + ' étoiles sur 5">' + stars + "</span>" +
         '<p id="rev-t' + i + '">' + esc(r.text) + "</p>" +
-        (long ? '<button class="review-more" type="button" data-t="rev-t' + i + '">Lire la suite ↓</button>' : "") +
+        (long ? '<button class="review-more" type="button" data-t="rev-t' + i + '">' + t("rm.more") + "</button>" : "") +
         (r.photos && r.photos.length ? '<span class="review-photos">' + r.photos.map(function (s) { return '<img src="' + s + '" alt="Photo publiée par un client" loading="lazy">'; }).join("") + "</span>" : "") +
-        "<cite>" + esc(r.name) + " · " + esc(r.date) + " · Avis Google</cite></article>";
+        "<cite>" + esc(r.name) + " · " + esc(r.date) + " · " + t("review.google") + "</cite></article>";
     }).join("");
     grid.addEventListener("click", function (e) {
       var b = e.target.closest(".review-more"); if (!b) return;
       var p = document.getElementById(b.getAttribute("data-t")); if (!p) return;
       var open = p.classList.toggle("open");
-      b.textContent = open ? "Réduire ↑" : "Lire la suite ↓";
+      b.textContent = open ? t("rm.less") : t("rm.more");
     });
   }
 
@@ -263,7 +290,8 @@
     var content = cfg.content || {};
     document.querySelectorAll("[data-edit]").forEach(function (el) {
       var k = el.getAttribute("data-edit");
-      if (content[k] != null && content[k] !== "") el.textContent = content[k];
+      if (content[k] != null && content[k] !== "") { el.textContent = content[k]; }
+      else if (isEN() && window.CONTENT_DEFAULTS_EN && window.CONTENT_DEFAULTS_EN[k]) { el.textContent = window.CONTENT_DEFAULTS_EN[k]; }
     });
     window.ATELIER_REFRESH = {
       applied: cfg.updatedAt || 0,

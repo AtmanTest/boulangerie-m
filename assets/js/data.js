@@ -14,10 +14,10 @@ window.ATELIER_META = {
 };
 
 window.CATEGORIES = [
-  { key: "entremets", label: "Entremets individuels" },
-  { key: "tartes",    label: "Tartes & flans" },
-  { key: "partager",  label: "À partager · 25 cm" },
-  { key: "douceurs",  label: "Cookies & douceurs" },
+  { key: "entremets", label: "Entremets individuels", labelEn: "Individual entremets" },
+  { key: "tartes",    label: "Tartes & flans",        labelEn: "Tarts & flans" },
+  { key: "partager",  label: "À partager · 25 cm",    labelEn: "To share · 25 cm" },
+  { key: "douceurs",  label: "Cookies & douceurs",    labelEn: "Cookies & sweets" },
 ];
 
 /* Avis Google réels (5★) collectés déc. 2026 — modifiables dans l'admin */
@@ -160,3 +160,109 @@ window.PRODUCTS_SEED = [
     ing: "Ingrédients à compléter.",
     price: "26 €", allerg: [], badge: "complet" },
 ];
+
+
+/* ============================================================
+   ANGLAIS (i18n) — seeds EN utilisés quand atelier-m:lang = en
+   ============================================================ */
+
+window.ALLERGENS_EN = {
+  "gluten": "gluten", "œuf": "egg", "lait": "milk",
+  "fruits à coque": "tree nuts", "arachide": "peanuts",
+  "soja": "soy", "sésame": "sesame", "moutarde": "mustard",
+  "poisson": "fish", "fruits à coque (pistache)": "pistachio (tree nuts)"
+};
+
+window.BADGES_EN = { best: "Best-seller", saison: "Seasonal", nouveau: "New", complet: "To complete" };
+
+window.PRODUCTS_SEED_EN = {
+  "exotique": { name: "THE EXOTIC", ing: "Coconut biscuit, mango-passion crunch, mango-passion confit, coconut mousse." },
+  "velours-emeraude": { name: "EMERALD VELVET", ing: "Vanilla biscuit, pistachio crunch, pistachio crémeux, raspberry confits, vanilla mousse." },
+  "cheesecake-speculoos": { name: "SPECULOOS CHEESECAKE", ing: "Speculoos biscuit, Philadelphia cream." },
+  "tartelette-pistache": { name: "PISTACHIO TARTLET", ing: "Sweet pastry, pistachio ganache, house pistachio praliné, orange-blossom ganache." },
+  "intense": { name: "THE INTENSE", ing: "Gluten-free chocolate biscuit, dark-chocolate crunch, hazelnut crémeux, chocolate mousse." },
+  "cacahuete": { name: "THE PEANUT", ing: "Peanut praliné, peanut mousse, caramel, peanut bits, peanut crunch." },
+  "fraise": { name: "THE STRAWBERRY", ing: "Almond biscuit, strawberry marmalade, vanilla ganache." },
+  "jardin-gourmand": { name: "THE GOURMAND GARDEN", ing: "Almond biscuit, almond crunch, strawberry confits, lemon gel, vanilla mousse." },
+  "tarte-vanille-pecan": { name: "VANILLA PECAN TART", ing: "Sweet pastry, pecan crunch, dolce crémeux, vanilla ganache, house pecan praliné." },
+  "ecrin-pecan": { name: "THE PECAN POD", ing: "Vanilla biscuit, pecan crunch, dolce cream, vanilla mousse." },
+  "flan-pecan": { name: "PECAN FLAN", ing: "Puff pastry, Madagascar-vanilla flan custard, house pecan praliné, pecan bits." },
+  "fraisier": { name: "FRAISIER", ing: "Almond biscuit, vanilla ganache, red-fruit confit, fresh strawberries." },
+  "paris-brest-pistache": { name: "PARIS-BREST PISTACHIO", ing: "Choux pastry, whipped pistachio ganache, pistachio crunch, house pistachio praliné." },
+  "cookies": { name: "COOKIES", ing: "Ingredients to come." },
+  "jardin-gourmand-chocolat": { name: "THE GOURMAND GARDEN · chocolate", ing: "Chocolate sweet pastry, almond-hazelnut praliné, chocolate crémeux, tonka chocolate ganache." },
+  "finger-cafe-noisette": { name: "COFFEE HAZELNUT FINGER", ing: "Hazelnut biscuit, duja crunch, hazelnut crémeux, coffee pannacotta, coffee chantilly." },
+  "amande-enrobee": { name: "CHOCOLATE-COATED ALMONDS", ing: "Milk or dark chocolate." },
+  "macaron": { name: "THE MACARON", ing: "White-chocolate ganache, raspberries." },
+  "fraisier-25": { name: "FRAISIER 25 CM", ing: "Almond biscuit, vanilla ganache, red-fruit confit, fresh strawberries." },
+  "framboisier-25": { name: "RASPBERRY GATEAU 25 CM", ing: "Ingredients to come." },
+  "chocolat-25": { name: "CHOCOLATE GATEAU 25 CM", ing: "Ingredients to come." }
+};
+
+/* Prix EN : remplacements lisibles */
+window.PRICE_EN = { " les 100 g": " for 100 g", "à compléter": "to be completed" };
+
+/* Libellés EN des 4 chiffres d'accueil (quand aucun override admin) */
+window.STATS_EN = ["recipes on the menu", "in the morning, the oven lights up", "homemade, from praliné to dough", "year already — thank you for being here"];
+
+/* Textes EN des 27 champs éditables (CONTENT_DEFAULTS en anglais) */
+window.CONTENT_DEFAULTS_EN = {
+  "h-eyebrow": "Montreuil (93) — open since December 2025",
+  "h-title": "L'atelier M, the oven that never sleeps.",
+  "h-lead": "Sourdough bread, all-butter viennoiserie and entremets drawn like jewels: for a year now, the house runs on morning time. Everything is made here, every day — and you can see it in the window.",
+  "h-cta1": "See the 21 recipes →",
+  "h-cta2": "Book a 25 cm cake",
+  "my-label": "Today's counter piece",
+  "r-line": "🥐 Already one year of bakes  ✦  All-butter croissants every morning  ✦  100 % house praliné  ✦  Fresh strawberries on Friday  ✦  25 cm cakes on order  ✦",
+  "r-names": "THE EXOTIC · EMERALD VELVET · THE PEANUT · PARIS-BREST PISTACHIO · PECAN FLAN · RASPBERRY GATEAU 25 CM ·",
+  "st-eyebrow": "Window picks",
+  "st-title": "Our little secrets",
+  "hi-eyebrow": "Our story",
+  "hi-title": "A year of bakes already",
+  "hi-para": "Opened in December 2025, the house has grown with the seasons and the dough rises. One year on, the menu counts 21 recipes — each labelled by hand, like a workshop that owns its pencils.",
+  "fo-eyebrow": "House rhythm",
+  "fo-title": "The warm hours",
+  "ma-eyebrow": "The counter, up close",
+  "ma-title": "Faces, smiles",
+  "ga-eyebrow": "The house in pictures",
+  "ga-title": "Behind the counter",
+  "fi-eyebrow": "Loyal cards & gourmands' wall",
+  "fi-title": "Come back — we remember",
+  "co-eyebrow": "Find us · order",
+  "co-title": "Step up to the counter",
+  "cf1": "☕ to go or on the spot",
+  "cf2": "🔌 power outlets — remote work welcome",
+  "cf3": "🪑 indoor & outdoor seating",
+  "ft-baseline": "Artisan bakery & patisserie opened in December 2025. Everything homemade, every day."
+};
+
+/* Libellés EN des champs du panneau « textes » de l'admin */
+window.CONTENT_LABELS_EN = {
+  "h-eyebrow": "Subtitle above the title",
+  "h-title": "Big title (plain text replaces the styled markup)",
+  "h-lead": "Hook paragraph",
+  "h-cta1": "Main button",
+  "h-cta2": "Secondary button",
+  "my-label": "Small title of the day's piece",
+  "r-line": "Scrolling ribbon n°1",
+  "r-names": "Scrolling ribbon n°2 (product names)",
+  "st-eyebrow": "Eyebrow — Our stars",
+  "st-title": "Title — Our stars",
+  "hi-eyebrow": "Eyebrow — Story",
+  "hi-title": "Title — Story",
+  "hi-para": "Paragraph — Story",
+  "fo-eyebrow": "Eyebrow — Oven times",
+  "fo-title": "Title — Oven times",
+  "ma-eyebrow": "Eyebrow — The house",
+  "ma-title": "Title — The house",
+  "ga-eyebrow": "Eyebrow — Gallery",
+  "ga-title": "Title — Gallery",
+  "fi-eyebrow": "Eyebrow — Loyalty",
+  "fi-title": "Title — Loyalty",
+  "co-eyebrow": "Eyebrow — Contact",
+  "co-title": "Title — Contact",
+  "cf1": "Comfort mention 1",
+  "cf2": "Comfort mention 2",
+  "cf3": "Comfort mention 3",
+  "ft-baseline": "Footer line"
+};

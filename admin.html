@@ -20,12 +20,12 @@
 <div class="lock" id="lock">
   <div class="box">
     <img src="assets/img/logo.svg?v=2" alt="Logo L'Atelier M" style="width:84px;margin:0 auto 1.2rem">
-    <h1 style="color:var(--gold);font-size:2rem;margin:.2em 0">Espace admin</h1>
-    <p style="opacity:.7">Gérez la carte et les étiquettes de L'Atelier M.</p>
-    <input type="password" inputmode="numeric" placeholder="Code d'accès" autocomplete="off">
+    <h1 style="color:var(--gold);font-size:2rem;margin:.2em 0" data-i18n="ad.lockTitle">Espace admin</h1>
+    <p style="opacity:.7" data-i18n="ad.lockSub">Gérez la carte et les étiquettes de L'Atelier M.</p>
+    <input type="password" inputmode="numeric" placeholder="Code d'accès" data-i18n-ph="ad.lockPh" autocomplete="off">
     <div class="err"></div>
-    <button class="btn" style="margin-top:.6rem">Déverrouiller</button>
-    <p style="opacity:.45;font-size:.8rem;margin-top:1.2rem">Démonstration — code : 1234</p>
+    <button class="btn" style="margin-top:.6rem" data-i18n="ad.lockBtn">Déverrouiller</button>
+    <p style="opacity:.45;font-size:.8rem;margin-top:1.2rem" data-i18n="ad.lockHint">Démonstration — code : 1234</p>
   </div>
 </div>
 
@@ -33,14 +33,15 @@
 <header class="admin-head">
   <div class="wrap ah-flex">
     <div class="ah-left">
-      <p class="eyebrow" style="color:var(--gold)">L'Atelier M · back-office</p>
-      <h1>La carte, la main sur le <em style="font-style:normal;color:#fff">four.</em></h1>
-      <p>Ajoutez, modifiez, supprimez : le site public se met à jour instantanément. Les étiquettes suivent les gabarits PDF 85×55 mm.</p>
+      <p class="eyebrow" style="color:var(--gold)" data-i18n="ad.headEyebrow">L'Atelier M · back-office</p>
+      <h1 data-i18n-html="ad.h1">La carte, la main sur le <em style="font-style:normal;color:#fff">four.</em></h1>
+      <p data-i18n="ad.sub">Ajoutez, modifiez, supprimez : le site public se met à jour instantanément. Les étiquettes suivent les gabarits PDF 85×55 mm.</p>
     </div>
     <div class="admin-actions-top">
-      <button class="btn small ghost" style="color:var(--cream);border-color:rgba(250,243,231,.4)" id="btn-export">⬇ Exporter</button>
-      <label class="btn small ghost" style="color:var(--cream);border-color:rgba(250,243,231,.4);cursor:pointer">⬆ Importer<input type="file" id="file-import" accept=".json,application/json" hidden></label>
-      <a class="btn small ghost" style="color:var(--cream);border-color:rgba(250,243,231,.4)" href="index.html">Voir le site</a>
+      <button class="btn small ghost" style="color:var(--cream);border-color:rgba(250,243,231,.4)" id="btn-export" data-i18n="ad.export">⬇ Exporter</button>
+      <label class="btn small ghost" style="color:var(--cream);border-color:rgba(250,243,231,.4);cursor:pointer"><span data-i18n="ad.import">⬆ Importer</span><input type="file" id="file-import" accept=".json,application/json" hidden></label>
+      <a class="btn small ghost" style="color:var(--cream);border-color:rgba(250,243,231,.4)" href="index.html" data-i18n="ad.site">Voir le site</a>
+      <button id="lang-sw" class="lang-sw" style="color:var(--cream);border-color:rgba(250,243,231,.4)" type="button" aria-label="Langue / Language">EN</button>
     </div>
   </div>
 </header>
@@ -50,36 +51,36 @@
   <!-- ============ KPIs + TABLEAU ============ -->
   <section class="panel" aria-label="Les recettes">
     <div class="kpis">
-      <div class="kpi"><b id="kpi-total">0</b><span>recettes en ligne</span></div>
-      <div class="kpi"><b id="kpi-entremets">0</b><span>entremets</span></div>
-      <div class="kpi"><b id="kpi-best">0</b><span>best-sellers</span></div>
-      <div class="kpi"><b id="kpi-complets">0</b><span>champs à compléter</span></div>
+      <div class="kpi"><b id="kpi-total">0</b><span data-i18n="ad.kpi1">recettes en ligne</span></div>
+      <div class="kpi"><b id="kpi-entremets">0</b><span data-i18n="ad.kpi2">entremets</span></div>
+      <div class="kpi"><b id="kpi-best">0</b><span data-i18n="ad.kpi3">best-sellers</span></div>
+      <div class="kpi"><b id="kpi-complets">0</b><span data-i18n="ad.kpi4">champs à compléter</span></div>
     </div>
 
     <div class="toolbar" style="margin:.4rem 0 1.2rem">
-      <input type="search" id="filter-q" class="search" placeholder="Rechercher (⌘K)…" aria-label="Rechercher une recette">
+      <input type="search" id="filter-q" class="search" placeholder="Rechercher (⌘K)…" aria-label="Rechercher une recette" data-i18n-ph="ad.search">
       <select id="filter-cat" class="search" style="flex:0 1 auto;min-width:auto;border-radius:999px"></select>
-      <button class="btn" id="btn-add">+ Ajouter une recette</button>
+      <button class="btn" id="btn-add" data-i18n="ad.add">+ Ajouter une recette</button>
     </div>
 
     <div style="overflow-x:auto">
       <table class="prods">
-        <thead><tr><th>Recette</th><th>Catégorie</th><th>Prix</th><th>Signal</th><th>Actions</th></tr></thead>
+        <thead><tr><th data-i18n="ad.th1">Recette</th><th data-i18n="ad.th2">Catégorie</th><th data-i18n="ad.th3">Prix</th><th data-i18n="ad.th4">Signal</th><th data-i18n="ad.th5">Actions</th></tr></thead>
         <tbody id="prod-rows"></tbody>
       </table>
     </div>
 
     <p style="margin-top:1.4rem;font-size:.85rem;color:var(--ink-soft)">
-      Données d'origine : les 21 étiquettes des fichiers PDF « Lot 21 etiquettes ».
-      <button class="icon-btn" id="btn-reset" style="margin-left:.4rem">↺ Restaurer les données des gabarits</button>
+      <span data-i18n="ad.resetRow">Données d'origine : les 21 étiquettes des fichiers PDF « Lot 21 etiquettes ».</span>
+      <button class="icon-btn" id="btn-reset" style="margin-left:.4rem" data-i18n="ad.resetBtn">↺ Restaurer les données des gabarits</button>
     </p>
   </section>
 
   <!-- ============ ÉTIQUETTES ============ -->
   <section class="panel" id="etiquettes" aria-label="Étiquettes 85 sur 55 mm">
-    <p class="eyebrow">Étiquettes · d'après les gabarits PDF</p>
-    <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Imprimez la fiche produit au <em class="ital">format 85×55 mm</em></h2>
-    <p style="color:var(--ink-soft);max-width:70ch">Les trois modèles des gabarits (logo encerclé, filet de 20 mm sous le nom, marges de 5 mm).
+    <p class="eyebrow" data-i18n="ad.etqEyebrow">Étiquettes · d'après les gabarits PDF</p>
+    <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)" data-i18n-html="ad.etqH2">Imprimez la fiche produit au <em class="ital">format 85×55 mm</em></h2>
+    <p style="color:var(--ink-soft);max-width:70ch" data-i18n="ad.etqP">Les trois modèles des gabarits (logo encerclé, filet de 20 mm sous le nom, marges de 5 mm).
       Impression à 100 %, jamais « ajuster à la page ».</p>
 
     <div class="toolbar" style="margin:1.4rem 0 .4rem">
@@ -87,77 +88,77 @@
     </div>
 
     <div class="model-switch" role="group" aria-label="Modèle d'étiquette">
-      <button class="pill active" data-model="m1">Modèle 1 · logo en haut à droite</button>
-      <button class="pill" data-model="m2">Modèle 2 · nom à gauche</button>
-      <button class="pill" data-model="m3">Modèle 3 · logo en bas à droite</button>
-      <button class="pill" id="btn-cercle" type="button">⃝ Logo en cercle</button>
+      <button class="pill active" data-model="m1" data-i18n="ad.model1">Modèle 1 · logo en haut à droite</button>
+      <button class="pill" data-model="m2" data-i18n="ad.model2">Modèle 2 · nom à gauche</button>
+      <button class="pill" data-model="m3" data-i18n="ad.model3">Modèle 3 · logo en bas à droite</button>
+      <button class="pill" id="btn-cercle" type="button" data-i18n="ad.cercle">⃝ Logo en cercle</button>
     </div>
 
     <div class="label-stage">
       <div id="label-preview"></div>
       <div style="display:grid;gap:.7rem;align-content:start">
-        <button class="btn" id="btn-print-label">🖨 Imprimer cette étiquette (85×55 mm)</button>
-        <button class="btn ghost" id="btn-print-board">📄 Planche A4 · toutes les recettes (par 10, traits de coupe)</button>
-        <p style="font-size:.82rem;color:var(--ink-soft);max-width:36ch;margin:0">Astuce : dans la boîte d'impression, choisissez « PDF › Enregistrer » pour obtenir le fichier prêt à imprimer.</p>
+        <button class="btn" id="btn-print-label" data-i18n="ad.print1">🖨 Imprimer cette étiquette (85×55 mm)</button>
+        <button class="btn ghost" id="btn-print-board" data-i18n="ad.print2">📄 Planche A4 · toutes les recettes (par 10, traits de coupe)</button>
+        <p style="font-size:.82rem;color:var(--ink-soft);max-width:36ch;margin:0" data-i18n="ad.tip">Astuce : dans la boîte d'impression, choisissez « PDF › Enregistrer » pour obtenir le fichier prêt à imprimer.</p>
       </div>
     </div>
   </section>
 
   <!-- ============ LE SITE PUBLIC ============ -->
   <section class="panel" id="panel-site" aria-label="Le site public">
-    <p class="eyebrow">Personnalisation du site vitrine · tout est modifiable</p>
-    <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Textes, titres, chiffres, coordonnées : <em class="ital">la vitrine à votre main</em></h2>
+    <p class="eyebrow" data-i18n="ad.siteEyebrow">Personnalisation du site vitrine · tout est modifiable</p>
+    <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)" data-i18n-html="ad.siteH2">Textes, titres, chiffres, coordonnées : <em class="ital">la vitrine à votre main</em></h2>
     <p style="color:var(--ink-soft);max-width:76ch">Le gris dans un champ, c'est la <b>valeur validée actuelle</b> du site : laissez le champ vide pour la conserver. Remplissez-le pour remplacer. Les chiffres (21 recettes, 5h, 100 %, 1 an) et l'adresse se règlent plus bas. <b>Au retour sur le site, la page se recharge toute seule</b> — aucun rechargement manuel nécessaire.</p>
     <details id="content-details" style="margin-top:1.2rem" open>
-      <summary style="cursor:pointer;font-weight:800;color:var(--terra-deep)">✍️ Tous les textes de la vitrine (titres, paragraphes, boutons, mentions)</summary>
+      <summary style="cursor:pointer;font-weight:800;color:var(--terra-deep)" data-i18n="ad.contentSum">✍️ Tous les textes de la vitrine (titres, paragraphes, boutons, mentions)</summary>
       <div id="content-fields" style="margin-top:1rem"></div>
-      <button class="icon-btn" id="btn-content-reset" type="button" style="margin-top:.8rem">↺ Remettre tous les textes par défaut</button>
+      <button class="icon-btn" id="btn-content-reset" type="button" style="margin-top:.8rem" data-i18n="ad.resetTexts">↺ Remettre tous les textes par défaut</button>
     </details>
 
     <div class="field-row" style="margin-top:1.2rem">
-      <div class="field"><label for="cf-s1v">Chiffre 1 — valeur</label><input type="text" id="cf-s1v" placeholder="21"></div>
-      <div class="field"><label for="cf-s1s">Chiffre 1 — suffixe (optionnel)</label><input type="text" id="cf-s1s" placeholder="ex. h, %, an"></div>
+      <div class="field"><label for="cf-s1v" data-i18n="ad.c1v">Chiffre 1 — valeur</label><input type="text" id="cf-s1v" placeholder="21"></div>
+      <div class="field"><label for="cf-s1s" data-i18n="ad.c1s">Chiffre 1 — suffixe (optionnel)</label><input type="text" id="cf-s1s" placeholder="ex. h, %, an"></div>
     </div>
-    <div class="field"><label for="cf-s1l">Chiffre 1 — texte affiché</label><input type="text" id="cf-s1l" placeholder="recettes à la carte"></div>
+    <div class="field"><label for="cf-s1l" data-i18n="ad.c1l">Chiffre 1 — texte affiché</label><input type="text" id="cf-s1l" placeholder="recettes à la carte"></div>
     <div class="field-row">
-      <div class="field"><label for="cf-s2v">Chiffre 2 — valeur</label><input type="text" id="cf-s2v" placeholder="5"></div>
-      <div class="field"><label for="cf-s2s">Chiffre 2 — suffixe</label><input type="text" id="cf-s2s" placeholder="h"></div>
+      <div class="field"><label for="cf-s2v" data-i18n="ad.c2v">Chiffre 2 — valeur</label><input type="text" id="cf-s2v" placeholder="5"></div>
+      <div class="field"><label for="cf-s2s" data-i18n="ad.c2s">Chiffre 2 — suffixe</label><input type="text" id="cf-s2s" placeholder="h"></div>
     </div>
-    <div class="field"><label for="cf-s2l">Chiffre 2 — texte</label><input type="text" id="cf-s2l" placeholder="du matin, le four s'allume"></div>
+    <div class="field"><label for="cf-s2l" data-i18n="ad.c2l">Chiffre 2 — texte</label><input type="text" id="cf-s2l" placeholder="du matin, le four s'allume"></div>
     <div class="field-row">
-      <div class="field"><label for="cf-s3v">Chiffre 3 — valeur</label><input type="text" id="cf-s3v" placeholder="100"></div>
-      <div class="field"><label for="cf-s3s">Chiffre 3 — suffixe</label><input type="text" id="cf-s3s" placeholder="%"></div>
+      <div class="field"><label for="cf-s3v" data-i18n="ad.c3v">Chiffre 3 — valeur</label><input type="text" id="cf-s3v" placeholder="100"></div>
+      <div class="field"><label for="cf-s3s" data-i18n="ad.c3s">Chiffre 3 — suffixe</label><input type="text" id="cf-s3s" placeholder="%"></div>
     </div>
-    <div class="field"><label for="cf-s3l">Chiffre 3 — texte</label><input type="text" id="cf-s3l" placeholder="maison, du praliné à la pâte"></div>
+    <div class="field"><label for="cf-s3l" data-i18n="ad.c3l">Chiffre 3 — texte</label><input type="text" id="cf-s3l" placeholder="maison, du praliné à la pâte"></div>
     <div class="field-row">
-      <div class="field"><label for="cf-s4v">Chiffre 4 — valeur</label><input type="text" id="cf-s4v" placeholder="1"></div>
-      <div class="field"><label for="cf-s4s">Chiffre 4 — suffixe</label><input type="text" id="cf-s4s" placeholder="an"></div>
+      <div class="field"><label for="cf-s4v" data-i18n="ad.c4v">Chiffre 4 — valeur</label><input type="text" id="cf-s4v" placeholder="1"></div>
+      <div class="field"><label for="cf-s4s" data-i18n="ad.c4s">Chiffre 4 — suffixe</label><input type="text" id="cf-s4s" placeholder="an"></div>
     </div>
-    <div class="field"><label for="cf-s4l">Chiffre 4 — texte</label><input type="text" id="cf-s4l" placeholder="déjà — merci d'être là"></div>
+    <div class="field"><label for="cf-s4l" data-i18n="ad.c4l">Chiffre 4 — texte</label><input type="text" id="cf-s4l" placeholder="déjà — merci d'être là"></div>
 
     <div class="field-row">
-      <div class="field"><label for="cf-addr1">Adresse — ligne 1</label><input type="text" id="cf-addr1" placeholder="8 rue d'Alembert"></div>
-      <div class="field"><label for="cf-addr2">Adresse — ligne 2</label><input type="text" id="cf-addr2" placeholder="93100 Montreuil"></div>
+      <div class="field"><label for="cf-addr1" data-i18n="ad.addr1">Adresse — ligne 1</label><input type="text" id="cf-addr1" placeholder="8 rue d'Alembert"></div>
+      <div class="field"><label for="cf-addr2" data-i18n="ad.addr2">Adresse — ligne 2</label><input type="text" id="cf-addr2" placeholder="93100 Montreuil"></div>
     </div>
     <div class="field-row">
-      <div class="field"><label for="cf-phone">Téléphone (affiché)</label><input type="text" id="cf-phone" placeholder="09 86 17 29 01"></div>
-      <div class="field"><label for="cf-maps">Lien Google Maps (facultatif)</label><input type="text" id="cf-maps" placeholder="https://…"></div>
+      <div class="field"><label for="cf-phone" data-i18n="ad.phone">Téléphone (affiché)</label><input type="text" id="cf-phone" placeholder="09 86 17 29 01"></div>
+      <div class="field"><label for="cf-maps" data-i18n="ad.maps">Lien Google Maps (facultatif)</label><input type="text" id="cf-maps" placeholder="https://…"></div>
     </div>
     <div class="field-row">
-      <div class="field"><label for="cf-email">E-mail (facultatif)</label><input type="text" id="cf-email" placeholder="bonjour@…"></div>
-      <div class="field"><label for="cf-wa">WhatsApp (numéro)</label><input type="text" id="cf-wa" placeholder="+336…"></div>
+      <div class="field"><label for="cf-email" data-i18n="ad.email">E-mail (facultatif)</label><input type="text" id="cf-email" placeholder="bonjour@…"></div>
+      <div class="field"><label for="cf-wa" data-i18n="ad.wa">WhatsApp (numéro)</label><input type="text" id="cf-wa" placeholder="+336…"></div>
     </div>
     <div class="field-row">
-      <div class="field"><label for="cf-ig">Instagram (URL)</label><input type="text" id="cf-ig" placeholder="https://www.instagram.com/…"></div>
-      <div class="field"><label for="cf-fb">Facebook (URL)</label><input type="text" id="cf-fb" placeholder="https://www.facebook.com/…"></div>
+      <div class="field"><label for="cf-ig" data-i18n="ad.ig">Instagram (URL)</label><input type="text" id="cf-ig" placeholder="https://www.instagram.com/…"></div>
+      <div class="field"><label for="cf-fb" data-i18n="ad.fb">Facebook (URL)</label><input type="text" id="cf-fb" placeholder="https://www.facebook.com/…"></div>
     </div>
-    <button class="btn" id="cf-save">Enregistrer le site ✓</button>
+    <button class="btn" id="cf-save" data-i18n="ad.save">Enregistrer le site ✓</button>
   </section>
 
   <!-- ============ PHOTOS & AVIS ============ -->
   <section class="panel" id="panel-media" aria-label="Photos et avis">
-    <p class="eyebrow">Photos perso &amp; avis Google</p>
-    <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Vos images, vos <em class="ital">avis</em></h2>
+    <p class="eyebrow" data-i18n="ad.medEyebrow">Photos perso &amp; avis Google</p>
+    <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)" data-i18n-html="ad.medH2">Vos images, vos <em class="ital">avis</em></h2>
     <p style="color:var(--ink-soft);max-width:74ch">Jusqu'à <b>3 photos</b> qui remplacent les images de la section « La maison » de l'accueil : <b>🖼 Galerie</b> pour choisir parmi les photos du repo (survol = agrandit, clic gauche = case cochée, molette ou doigt = fait défiler, OK = valide) ou <b>📁</b> pour uploader un fichier (redimensionnement automatique). En dessous, la gestion des 6 avis Google affichés, photos clients comprises (3 max, réduites).</p>
 
     <div class="ph-row">
@@ -168,10 +169,10 @@
 
     <div style="margin-top:1.8rem">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
-        <h3 style="margin:0">Les avis affichés sur l'accueil</h3>
+        <h3 style="margin:0" data-i18n="ad.reviewsH3">Les avis affichés sur l'accueil</h3>
         <div style="display:flex;gap:.5rem">
-          <button class="btn small" id="rev-add">+ Ajouter un avis</button>
-          <button class="icon-btn" id="rev-seed">↺ Restaurer les avis Google</button>
+          <button class="btn small" id="rev-add" data-i18n="ad.revAdd">+ Ajouter un avis</button>
+          <button class="icon-btn" id="rev-seed" data-i18n="ad.revRestore">↺ Restaurer les avis Google</button>
         </div>
       </div>
       <div id="rev-admin-list" style="margin-top:1rem;display:grid;gap:.7rem"></div>
@@ -184,19 +185,19 @@
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="form-title">
   <div class="veil"></div>
   <div class="sheet">
-    <h2 id="form-title" style="font-size:1.6rem;margin-top:.4rem">Ajouter une recette</h2>
+    <h2 id="form-title" style="font-size:1.6rem;margin-top:.4rem" data-i18n="dr.titleNew">Ajouter une recette</h2>
     <input type="hidden" id="f-id">
 
-    <div class="field"><label for="f-name">Nom de la recette</label><input type="text" id="f-name" placeholder="Ex. TARTE CITRON MERINGUE"></div>
+    <div class="field"><label for="f-name" data-i18n="dr.name">Nom de la recette</label><input type="text" id="f-name" placeholder="Ex. TARTE CITRON MERINGUE"></div>
 
     <div class="field-row">
-      <div class="field"><label for="f-cat">Catégorie</label><select id="f-cat"></select></div>
-      <div class="field"><label for="f-price">Prix (format français, virgule)</label><input type="text" id="f-price" placeholder="6,40 € · 8 € les 100 g"></div>
+      <div class="field"><label for="f-cat" data-i18n="dr.cat">Catégorie</label><select id="f-cat"></select></div>
+      <div class="field"><label for="f-price" data-i18n="dr.price">Prix (format français, virgule)</label><input type="text" id="f-price" placeholder="6,40 € · 8 € les 100 g"></div>
     </div>
 
-    <div class="field"><label for="f-ing">Ingrédients / composition</label><textarea id="f-ing" placeholder="Biscuit…, croustillant…, mousse…"></textarea></div>
+    <div class="field"><label for="f-ing" data-i18n="dr.ing">Ingrédients / composition</label><textarea id="f-ing" placeholder="Biscuit…, croustillant…, mousse…"></textarea></div>
 
-    <div class="field"><label>Allergènes</label>
+    <div class="field"><label data-i18n="dr.allerg">Allergènes</label>
       <div class="checks" id="f-allerg">
         <label><input type="checkbox" value="gluten">gluten</label>
         <label><input type="checkbox" value="œuf">œuf</label>
@@ -209,11 +210,11 @@
       </div>
     </div>
 
-    <div class="field"><label for="f-badge">Signal sur la fiche</label><select id="f-badge"></select></div>
+    <div class="field"><label for="f-badge" data-i18n="dr.badge">Signal sur la fiche</label><select id="f-badge"></select></div>
 
     <div style="display:flex;gap:.7rem;margin-top:1.6rem">
-      <button class="btn" id="form-save">Enregistrer ✓</button>
-      <button class="btn ghost" id="form-cancel">Annuler</button>
+      <button class="btn" id="form-save" data-i18n="dr.save">Enregistrer ✓</button>
+      <button class="btn ghost" id="form-cancel" data-i18n="dr.cancel">Annuler</button>
     </div>
   </div>
 </div>
@@ -222,15 +223,15 @@
 <div class="drawer" id="rev-drawer" role="dialog" aria-modal="true" aria-labelledby="rev-title">
   <div class="veil"></div>
   <div class="sheet">
-    <h2 id="rev-title" style="font-size:1.6rem;margin-top:.4rem">Avis</h2>
+    <h2 id="rev-title" style="font-size:1.6rem;margin-top:.4rem" data-i18n="rv.title">Avis</h2>
     <input type="hidden" id="rv-id">
     <div class="field-row">
-      <div class="field"><label for="rv-name">Nom du client</label><input type="text" id="rv-name"></div>
-      <div class="field"><label for="rv-date">Date</label><input type="text" id="rv-date" placeholder="13/10/2025"></div>
+      <div class="field"><label for="rv-name" data-i18n="rv.name">Nom du client</label><input type="text" id="rv-name"></div>
+      <div class="field"><label for="rv-date" data-i18n="rv.date">Date</label><input type="text" id="rv-date" placeholder="13/10/2025"></div>
     </div>
-    <div class="field"><label for="rv-stars">Étoiles</label><select id="rv-stars"><option value="5">★★★★★ (5)</option><option value="4">★★★★ (4)</option><option value="3">★★★ (3)</option><option value="2">★★ (2)</option><option value="1">★ (1)</option></select></div>
-    <div class="field"><label for="rv-text">Texte de l'avis</label><textarea id="rv-text"></textarea></div>
-    <div class="field"><label>Photos client (3 max, redimensionnées automatiquement)</label>
+    <div class="field"><label for="rv-stars" data-i18n="rv.stars">Étoiles</label><select id="rv-stars"><option value="5">★★★★★ (5)</option><option value="4">★★★★ (4)</option><option value="3">★★★ (3)</option><option value="2">★★ (2)</option><option value="1">★ (1)</option></select></div>
+    <div class="field"><label for="rv-text" data-i18n="rv.text">Texte de l'avis</label><textarea id="rv-text"></textarea></div>
+    <div class="field"><label data-i18n="rv.photos">Photos client (3 max, redimensionnées automatiquement)</label>
       <div style="display:flex;gap:.6rem">
         <label class="icon-btn" style="padding:.4rem"><img id="rv-ph-0" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;display:none"><span>+ 1</span><input type="file" id="rv-in-0" accept="image/*" hidden></label>
         <label class="icon-btn" style="padding:.4rem"><img id="rv-ph-1" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;display:none"><span>+ 2</span><input type="file" id="rv-in-1" accept="image/*" hidden></label>
@@ -238,8 +239,8 @@
       </div>
     </div>
     <div style="display:flex;gap:.7rem;margin-top:1.6rem">
-      <button class="btn" id="rev-save">Enregistrer ✓</button>
-      <button class="btn ghost" id="rev-cancel">Annuler</button>
+      <button class="btn" id="rev-save" data-i18n="rv.save">Enregistrer ✓</button>
+      <button class="btn ghost" id="rev-cancel" data-i18n="rv.cancel">Annuler</button>
     </div>
   </div>
 </div>
@@ -249,15 +250,15 @@
   <div class="gal-veil" id="gal-veil"></div>
   <div class="gal-box">
     <header>
-      <h3>Galerie — L'Atelier M</h3>
+      <h3 data-i18n="gal.title">Galerie — L'Atelier M</h3>
       <span id="gal-count" class="gal-count">0 sélectionnée(s)</span>
       <button class="icon-btn" id="gal-close" type="button" aria-label="Fermer">✕</button>
     </header>
-    <p class="gal-hint">Survol : agrandit · clic gauche : coche la case · molette ou doigt : fait défiler · 3 maximum · OK valide.</p>
+    <p class="gal-hint" data-i18n="gal.hint">Survol : agrandit · clic gauche : coche la case · molette ou doigt : fait défiler · 3 maximum · OK valide.</p>
     <div class="gal-grid" id="gal-grid"></div>
     <footer>
-      <button class="btn ghost" id="gal-cancel" type="button">Annuler</button>
-      <button class="btn" id="gal-ok" type="button">OK — valider la sélection</button>
+      <button class="btn ghost" id="gal-cancel" type="button" data-i18n="dr.cancel">Annuler</button>
+      <button class="btn" id="gal-ok" type="button" data-i18n="gal.ok">OK — valider la sélection</button>
     </footer>
   </div>
 </div>
@@ -273,6 +274,7 @@
 </footer>
 
 <script src="assets/js/data.js?v=2"></script>
+<script src="assets/js/i18n.js?v=2"></script>
 <script src="assets/js/store.js?v=2"></script>
 <script src="assets/js/main.js?v=2"></script>
 <script src="media/photos/manifest.js?v=2"></script>

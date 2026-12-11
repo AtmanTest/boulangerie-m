@@ -50,16 +50,17 @@
   <div class="head-in">
     <a class="wordmark" href="index.html" aria-label="L'Atelier M, accueil">
       <b class="wm-top">L'atelier</b><b class="wm-m">M</b>
-      <span class="wm-sub">Boulangerie &amp; Pâtisserie</span>
+      <span class="wm-sub" data-i18n="brand.sub">Boulangerie &amp; Pâtisserie</span>
     </a>
     <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <button id="lang-sw" class="lang-sw" type="button" aria-label="Langue / Language">EN</button>
     <nav class="nav" aria-label="Navigation principale">
-      <a href="#histoire">Notre histoire</a>
-      <a href="#fournées">Fournées</a>
-      <a href="#equipe">La maison</a>
-      <a href="carte.html">La carte</a>
-      <a href="#contact">Nous trouver</a>
-      <a class="btn small ghost" href="admin.html">Espace admin</a>
+      <a href="#histoire" data-i18n="nav.story">Notre histoire</a>
+      <a href="#fournées" data-i18n="nav.bakes">Fournées</a>
+      <a href="#equipe" data-i18n="nav.house">La maison</a>
+      <a href="carte.html" data-i18n="nav.menu">La carte</a>
+      <a href="#contact" data-i18n="nav.find">Nous trouver</a>
+      <a class="btn small ghost" href="admin.html" data-i18n="nav.admin">Espace admin</a>
     </nav>
   </div>
 </header>
@@ -72,7 +73,7 @@
       <div>
         <div class="hero-badge-row" data-reveal>
           <span class="eyebrow" data-edit="h-eyebrow">Montreuil (93) — ouverte depuis décembre 2025</span>
-          <span class="sticker" aria-label="Déjà un an"><b>1&nbsp;an</b>déjà&nbsp;!★</span>
+          <span class="sticker" aria-label="Déjà un an" data-i18n-html="hero.sticker"><b>1&nbsp;an</b>déjà&nbsp;!★</span>
         </div>
         <h1 data-reveal data-edit="h-title">L'atelier<br><span class="m-letter">M</span>, le four qui <em class="ital">n'a jamais dormi.</em></h1>
         <p class="lede" data-reveal data-edit="h-lead">Pain au levain, viennoiseries pur beurre et entremets dessinés comme des bijoux :
@@ -84,8 +85,8 @@
       </div>
       <figure class="hero-photo" data-reveal>
         <div class="frame"><img src="assets/img/hero-vitrine.jpg" alt="Vitrine de pâtisseries : tartes aux fraises et gâteaux au chocolat"></div>
-        <span class="float-tag ft-1"><span class="dot"></span><span>Fournée de 6h30<small>croissants &amp; pains sortis du four</small></span></span>
-        <span class="float-tag ft-2"><span class="dot" style="background:var(--berry)"></span><span>Fraises fraîches<small>arrivage du vendredi matin</small></span></span>
+        <span class="float-tag ft-1" data-i18n-html="hero.ft1"><span class="dot"></span><span>Fournée de 6h30<small>croissants &amp; pains sortis du four</small></span></span>
+        <span class="float-tag ft-2" data-i18n-html="hero.ft2"><span class="dot" style="background:var(--berry)"></span><span>Fraises fraîches<small>arrivage du vendredi matin</small></span></span>
       </figure>
     </div>
   </section>
@@ -94,10 +95,10 @@
   <section aria-label="Chiffres clés" style="padding-top:0">
     <div class="wrap">
       <div class="stats" data-reveal>
-        <div class="stat"><b id="s1v" data-count="21">0</b><span id="s1l">recettes à la carte</span></div>
-        <div class="stat"><b id="s2v" data-count="5" data-suffix="h">0</b><span id="s2l">du matin, le four s'allume</span></div>
-        <div class="stat"><b id="s3v" data-count="100" data-suffix=" %">0</b><span id="s3l">maison, du praliné à la pâte</span></div>
-        <div class="stat"><b id="s4v" data-count="1" data-suffix=" an">0</b><span id="s4l">déjà — merci d'être là</span></div>
+        <div class="stat"><b id="s1v" data-count="21">0</b><span id="s1l" data-i18n="stats.l1">recettes à la carte</span></div>
+        <div class="stat"><b id="s2v" data-count="5" data-suffix="h">0</b><span id="s2l" data-i18n="stats.l2">du matin, le four s'allume</span></div>
+        <div class="stat"><b id="s3v" data-count="100" data-suffix=" %">0</b><span id="s3l" data-i18n="stats.l3">maison, du praliné à la pâte</span></div>
+        <div class="stat"><b id="s4v" data-count="1" data-suffix=" an">0</b><span id="s4l" data-i18n="stats.l4">déjà — merci d'être là</span></div>
       </div>
     </div>
   </section>
@@ -111,7 +112,7 @@
         <strong id="mystery-name">…</strong>
         <div class="m-meta" id="mystery-meta"></div>
       </div>
-      <a class="btn small" href="carte.html">Voir toute la carte →</a>
+      <a class="btn small" href="carte.html" data-i18n="my.cta">Voir toute la carte →</a>
     </div>
   </div>
 </section>
@@ -122,7 +123,7 @@
       <p class="eyebrow" data-reveal data-edit="st-eyebrow">La vitrine du moment</p>
       <h2 data-reveal data-edit="st-title">Nos <em class="ital">indiscrétions</em></h2>
       <div class="grid-products" id="stars-grid"></div>
-      <p style="text-align:center;margin-top:2.4rem" data-reveal><a class="btn" href="carte.html">Toute la carte, recette par recette →</a></p>
+      <p style="text-align:center;margin-top:2.4rem" data-reveal><a class="btn" href="carte.html" data-i18n="st.cta">Toute la carte, recette par recette →</a></p>
     </div>
   </section>
 
@@ -146,10 +147,10 @@
         <p data-reveal data-edit="hi-para">Ouverte en décembre 2025, la maison a grandi au rythme des saisons et des levées de pâte.
           Un an après, la carte compte 21 recettes — chacune étiquetée à la main, comme dans un atelier qui assume ses crayons.</p>
         <ul class="timeline">
-          <li data-reveal><b>Décembre 2025</b>Ouverture du fournil. Première fournée de croissants pur beurre à 6h30, devant sept voisins curieux.</li>
-          <li data-reveal><b>Printemps 2026</b>L'arrivée des premières fraises change tout : le Fraisier et le Jardin Gourmand entrent à la carte — pour ne plus jamais en sortir.</li>
-          <li data-reveal><b>Été 2026</b>Le praliné pistache devient maison. Puis le pécan. Puis le cacahuète. La file d'attente, elle, s'allonge.</li>
-          <li data-reveal><b>Decembre 2026</b>Un an déjà. Les gâteaux 25 cm se réservent à l'avance et la bûche fait déjà parler d'elle.</li>
+          <li data-reveal><b>Décembre 2025</b><span data-i18n="tl.1p">Ouverture du fournil. Première fournée de croissants pur beurre à 6h30, devant sept voisins curieux.</span></li>
+          <li data-reveal><b>Printemps 2026</b><span data-i18n="tl.2p">L'arrivée des premières fraises change tout : le Fraisier et le Jardin Gourmand entrent à la carte — pour ne plus jamais en sortir.</span></li>
+          <li data-reveal><b>Été 2026</b><span data-i18n="tl.3p">Le praliné pistache devient maison. Puis le pécan. Puis le cacahuète. La file d'attente, elle, s'allonge.</span></li>
+          <li data-reveal><b>Decembre 2026</b><span data-i18n="tl.4p">Un an déjà. Les gâteaux 25 cm se réservent à l'avance et la bûche fait déjà parler d'elle.</span></li>
         </ul>
       </div>
     </div>
@@ -163,18 +164,18 @@
       <div class="bakes">
         <article class="bake-card" data-reveal>
           <span class="bake-time">6h30</span>
-          <h3>Fournée du matin</h3>
-          <p>Pains au levain, baguettes et viennoiseries pur beurre sortent du four. Le premier plateau part avant 7h.</p>
+          <h3 data-i18n="bk.t1">Fournée du matin</h3>
+          <p data-i18n="bk.p1">Pains au levain, baguettes et viennoiseries pur beurre sortent du four. Le premier plateau part avant 7h.</p>
         </article>
         <article class="bake-card" data-reveal>
           <span class="bake-time">Toute la journée</span>
-          <h3>Vitrine pâtissière</h3>
-          <p>Entremets, tartes et douceurs montés le matin, gardés au frais. Arrivez avant 16h, les best-sellers partent vite.</p>
+          <h3 data-i18n="bk.t2">Vitrine pâtissière</h3>
+          <p data-i18n="bk.p2">Entremets, tartes et douceurs montés le matin, gardés au frais. Arrivez avant 16h, les best-sellers partent vite.</p>
         </article>
         <article class="bake-card" data-reveal>
           <span class="bake-time">15h30</span>
-          <h3>Fournée du goûter</h3>
-          <p>Croissants et chaussons chauds pour l'école. C'est l'heure de pointe des enfants — et notre préférée.</p>
+          <h3 data-i18n="bk.t3">Fournée du goûter</h3>
+          <p data-i18n="bk.p3">Croissants et chaussons chauds pour l'école. C'est l'heure de pointe des enfants — et notre préférée.</p>
         </article>
       </div>
     </div>
@@ -186,9 +187,9 @@
       <p class="eyebrow" data-reveal data-edit="ma-eyebrow">Le comptoir, de près</p>
       <h2 data-reveal data-edit="ma-title">Des visages, des <em class="ital">sourires</em></h2>
       <div class="grid-photos three">
-        <figure class="photo-tile" data-reveal><img loading="lazy" src="assets/img/boulangere-1.jpg" alt="La caissière au fournil dans la lumière du matin"><figcaption>La caissière du matin — toujours un mot gentil</figcaption></figure>
-        <figure class="photo-tile" data-reveal><img loading="lazy" src="assets/img/boulangere-2.jpg" alt="Clients heureux patientant dans la file d'attente d'une boulangerie artisanale"><figcaption>La file du matin — ça en vaut la peine</figcaption></figure>
-        <figure class="photo-tile" data-reveal><img loading="lazy" src="assets/img/boulangere-3.jpg" alt="Clientes installées à une table avec un cappuccino, prises électriques disponibles"><figcaption>Cappuccino &amp; prises dispo — on s'installe</figcaption></figure>
+        <figure class="photo-tile" data-reveal><img loading="lazy" src="assets/img/boulangere-1.jpg" alt="La caissière au fournil dans la lumière du matin"><figcaption data-i18n="ho.c1">La caissière du matin — toujours un mot gentil</figcaption></figure>
+        <figure class="photo-tile" data-reveal><img loading="lazy" src="assets/img/boulangere-2.jpg" alt="Clients heureux patientant dans la file d'attente d'une boulangerie artisanale"><figcaption data-i18n="ho.c2">La file du matin — ça en vaut la peine</figcaption></figure>
+        <figure class="photo-tile" data-reveal><img loading="lazy" src="assets/img/boulangere-3.jpg" alt="Clientes installées à une table avec un cappuccino, prises électriques disponibles"><figcaption data-i18n="ho.c3">Cappuccino &amp; prises dispo — on s'installe</figcaption></figure>
       </div>
     </div>
   </section>
@@ -199,12 +200,12 @@
       <p class="eyebrow" data-reveal data-edit="ga-eyebrow">La maison en images</p>
       <h2 data-reveal data-edit="ga-title">Derrière le <em class="ital">comptoir</em></h2>
       <div class="grid-photos">
-        <figure class="photo-tile wide" data-reveal><img loading="lazy" src="assets/img/vitrine-viennoiseries.jpg" alt="Pyramide de croissants dorés"><figcaption>Viennoiseries pur beurre, sortie de four</figcaption></figure>
-        <figure class="photo-tile" data-reveal><img loading="lazy" src="assets/img/macarons.jpg" alt="Macarons colorés empilés sur fond pastel"><figcaption>La note macaron</figcaption></figure>
-        <figure class="photo-tile" data-reveal><img loading="lazy" src="assets/img/croissants-grille.jpg" alt="Rangs de croissants sur les grilles de refroidissement"><figcaption>La tournée des grilles, 6h05</figcaption></figure>
-        <figure class="photo-tile" data-reveal><img loading="lazy" src="assets/img/tarte-fruits-rouges.jpg" alt="Part de tarte aux fruits rouges"><figcaption>Fruits rouges du marché</figcaption></figure>
-        <figure class="photo-tile wide" data-reveal><img loading="lazy" src="assets/img/entremets-assortis.jpg" alt="Assiette d'entremets et macarons dressée avec soin"><figcaption>L'envoi des entremets, façon atelier</figcaption></figure>
-        <figure class="photo-tile" data-reveal><img loading="lazy" src="assets/img/croissant-amande.jpg" alt="Croissants aux amandes sur plaque"><figcaption>Croissants amande, fournée de 15h30</figcaption></figure>
+        <figure class="photo-tile wide" data-reveal><img loading="lazy" src="assets/img/vitrine-viennoiseries.jpg" alt="Pyramide de croissants dorés"><figcaption data-i18n="gl.c1">Viennoiseries pur beurre, sortie de four</figcaption></figure>
+        <figure class="photo-tile" data-reveal><img loading="lazy" src="assets/img/macarons.jpg" alt="Macarons colorés empilés sur fond pastel"><figcaption data-i18n="gl.c2">La note macaron</figcaption></figure>
+        <figure class="photo-tile" data-reveal><img loading="lazy" src="assets/img/croissants-grille.jpg" alt="Rangs de croissants sur les grilles de refroidissement"><figcaption data-i18n="gl.c3">La tournée des grilles, 6h05</figcaption></figure>
+        <figure class="photo-tile" data-reveal><img loading="lazy" src="assets/img/tarte-fruits-rouges.jpg" alt="Part de tarte aux fruits rouges"><figcaption data-i18n="gl.c4">Fruits rouges du marché</figcaption></figure>
+        <figure class="photo-tile wide" data-reveal><img loading="lazy" src="assets/img/entremets-assortis.jpg" alt="Assiette d'entremets et macarons dressée avec soin"><figcaption data-i18n="gl.c5">L'envoi des entremets, façon atelier</figcaption></figure>
+        <figure class="photo-tile" data-reveal><img loading="lazy" src="assets/img/croissant-amande.jpg" alt="Croissants aux amandes sur plaque"><figcaption data-i18n="gl.c6">Croissants amande, fournée de 15h30</figcaption></figure>
       </div>
     </div>
   </section>
@@ -216,8 +217,8 @@
       <h2 data-reveal data-edit="fi-title">Revenez — on <em class="ital">s'en souvient</em></h2>
       <div class="loyal-grid">
         <article class="loyal-card" data-reveal>
-          <h3>La carte à tampons</h3>
-          <p style="color:var(--ink-soft);font-size:.95rem">1 tampon par viennoiserie, entremets ou pain spécial — le 10ᵉ est offert. Votre carte démarre avec 2 tampons cadeaux : il n'en manque plus que 8.</p>
+          <h3 data-i18n="lo.h3">La carte à tampons</h3>
+          <p style="color:var(--ink-soft);font-size:.95rem"><span data-i18n="lo.intro">1 tampon par viennoiserie, entremets ou pain spécial — le 10ᵉ est offert. Votre carte démarre avec 2 tampons cadeaux : il n'en manque plus que 8.</span></p>
           <div class="stamps" aria-hidden="true">
             <span class="stamp on">★</span><span class="stamp on">★</span>
             <span class="stamp">3</span><span class="stamp">4</span><span class="stamp">5</span>
@@ -225,18 +226,18 @@
             <span class="stamp free">offert</span>
           </div>
           <ul class="loyal-list">
-            <li><b>Parrainage</b> : votre ami et vous, un éclairs chacun à la première visite.</li>
-            <li><b>Anniversaire</b> : un entremets offert le mois de votre anniversaire.</li>
-            <li><b>Consigne</b> : rapportez votre boîte à pain au logo, +2 tampons.</li>
+            <li data-i18n-html="lo.b1"><b>Parrainage</b> : votre ami et vous, un éclairs chacun à la première visite.</li>
+            <li data-i18n-html="lo.b2"><b>Anniversaire</b> : un entremets offert le mois de votre anniversaire.</li>
+            <li data-i18n-html="lo.b3"><b>Consigne</b> : rapportez votre boîte à pain au logo, +2 tampons.</li>
           </ul>
-          <a class="btn" href="tel:+33986172901">Retirer la carte au comptoir →</a>
+          <a class="btn" href="tel:+33986172901" data-i18n="lo.cta">Retirer la carte au comptoir →</a>
         </article>
         <div>
-          <a class="google-note" href="https://www.google.com/maps/search/?api=1&query=L%27Atelier+M%2C+8+rue+d%27Alembert%2C+93100+Montreuil" rel="noopener" target="_blank" data-reveal>★ 4,7/5 · 235 avis Google — lire tout →</a>
+          <a class="google-note" href="https://www.google.com/maps/search/?api=1&query=L%27Atelier+M%2C+8+rue+d%27Alembert%2C+93100+Montreuil" rel="noopener" target="_blank" data-reveal><span data-i18n="lo.google">★ 4,7/5 · 235 avis Google — lire tout →</span></a>
           <div style="margin-top:1.2rem" data-reveal>
-            <button class="btn ghost" id="btn-partage" type="button">📣 Parler de la maison autour de moi</button>
+            <button class="btn ghost" id="btn-partage" type="button" data-i18n="lo.share">📣 Parler de la maison autour de moi</button>
           </div>
-          <p style="color:var(--ink-soft);font-size:.88rem;margin-top:1.2rem" data-reveal>En dessous, les premiers avis Google 5★ de la maison. Tout est modifiable dans l'espace admin (texte, photo client).</p>
+          <p style="color:var(--ink-soft);font-size:.88rem;margin-top:1.2rem" data-reveal><span data-i18n="lo.note">En dessous, les premiers avis Google 5★ de la maison. Tout est modifiable dans l'espace admin (texte, photo client).</span></p>
         </div>
       </div>
       <div class="review-grid" id="review-grid" style="margin-top:1.6rem"></div>
@@ -252,23 +253,23 @@
         <article class="info-card" data-reveal>
           <h3>L'Atelier M</h3>
           <p><a id="c-maps" href="https://www.google.com/maps/search/?api=1&query=L%27Atelier+M%2C+8+rue+d%27Alembert%2C+93100+Montreuil" rel="noopener" target="_blank"><span id="c-addr1">8 rue d'Alembert</span><br><span id="c-addr2">93100 Montreuil</span></a><br>
-             <a href="https://www.google.com/maps/dir/?api=1&destination=48.8553639,2.4171788" rel="noopener" target="_blank">Itinéraire →</a></p>
+             <a href="https://www.google.com/maps/dir/?api=1&destination=48.8553639,2.4171788" rel="noopener" target="_blank"><span data-i18n="common.route">Itinéraire →</span></a></p>
           <p><a id="c-phone" href="tel:+33986172901">09 86 17 29 01</a><br>
              <a id="c-email" href="mailto:bonjour@latelierm.fr" style="display:none">bonjour@latelierm.fr</a></p>
           <p id="c-socials" style="display:flex;gap:.5rem;margin:.2rem 0 0"></p>
           <div class="comfort"><span data-edit="cf1">☕ à emporter ou sur place</span><span data-edit="cf2">🔌 prises électriques — télétravail bienvenu</span><span data-edit="cf3">🪑 sièges intérieur &amp; extérieur</span></div>
         </article>
         <article class="info-card" data-reveal>
-          <h3>Horaires</h3>
-          <div class="hours-row"><span>Tous les jours</span><b>7h00 → 20h30</b></div>
-          <div class="hours-row"><span>Fournée du matin</span><b>dès 6h00</b></div>
-          <div class="hours-row"><span>Fournée du goûter</span><b>15h30</b></div>
-          <div class="hours-row"><span>Avis Google</span><b>4,7 ★ · 235 avis</b></div>
+          <h3 data-i18n="co.hours">Horaires</h3>
+          <div class="hours-row"><span data-i18n="co.row1">Tous les jours</span><b>7h00 → 20h30</b></div>
+          <div class="hours-row"><span data-i18n="co.row2">Fournée du matin</span><b>dès 6h00</b></div>
+          <div class="hours-row"><span data-i18n="co.row3">Fournée du goûter</span><b>15h30</b></div>
+          <div class="hours-row"><span data-i18n="co.row4">Avis Google</span><b>4,7 ★ · 235 avis</b></div>
         </article>
         <article class="info-card" data-reveal>
-          <h3>Gâteaux 25 cm</h3>
-          <p>Fraisier, Framboisier ou Chocolat : commandez <strong>48 h à l'avance</strong>, on vous les garde au frais et on dresse l'étiquette à votre nom.</p>
-          <p><a class="btn small" href="tel:+3310000000">Appeler pour réserver</a></p>
+          <h3 data-i18n="co.cakes">Gâteaux 25 cm</h3>
+          <p data-i18n-html="co.cakesText">Fraisier, Framboisier ou Chocolat : commandez <strong>48 h à l'avance</strong>, on vous les garde au frais et on dresse l'étiquette à votre nom.</p>
+          <p><a class="btn small" href="tel:+33986172901" data-i18n="co.cakesCta">Appeler pour réserver</a></p>
         </article>
       </div>
     </div>
@@ -284,41 +285,42 @@
         <p data-edit="ft-baseline">Boulangerie &amp; pâtisserie artisanale ouverte en décembre 2025. Tout est fait maison, chaque jour.</p>
       </div>
       <div>
-        <h4>Le site</h4>
+        <h4 data-i18n="f.site">Le site</h4>
         <ul>
-          <li><a href="carte.html">La carte (21 recettes)</a></li>
-          <li><a href="#histoire">Notre histoire</a></li>
-          <li><a href="#fournées">Les fournées</a></li>
-          <li><a href="admin.html">Espace admin</a></li>
+          <li><a href="carte.html" data-i18n="f.menu">La carte (21 recettes)</a></li>
+          <li><a href="#histoire" data-i18n="nav.story">Notre histoire</a></li>
+          <li><a href="#fournées" data-i18n="f.bakes">Les fournées</a></li>
+          <li><a href="admin.html" data-i18n="f.admin">Espace admin</a></li>
         </ul>
       </div>
       <div>
-        <h4>Légal</h4>
+        <h4 data-i18n="f.legal">Légal</h4>
         <ul>
-          <li><a href="mentions-legales.html">Mentions légales</a></li>
-          <li><a href="mentions-legales.html#allergenes">Allergènes</a></li>
+          <li><a href="mentions-legales.html" data-i18n="f.mentions">Mentions légales</a></li>
+          <li><a href="mentions-legales.html#allergenes" data-i18n="f.allerg">Allergènes</a></li>
         </ul>
       </div>
       <div>
-        <h4>Crédits</h4>
-        <p style="font-size:.85rem">Photos libres de droit : <a href="https://unsplash.com" rel="noopener" target="_blank">Unsplash</a> &amp; <a href="https://www.pexels.com" rel="noopener" target="_blank">Pexels</a>. Portraits d'équipe générés par IA (<a href="https://pollinations.ai" rel="noopener" target="_blank">Pollinations.ai</a>).
+        <h4 data-i18n="f.credits">Crédits</h4>
+        <p style="font-size:.85rem" data-i18n-html="f.creditHtml">Photos libres de droit : <a href="https://unsplash.com" rel="noopener" target="_blank">Unsplash</a> &amp; <a href="https://www.pexels.com" rel="noopener" target="_blank">Pexels</a>. Portraits d'équipe générés par IA (<a href="https://pollinations.ai" rel="noopener" target="_blank">Pollinations.ai</a>).
         Étiquettes &amp; recettes issues des gabarits d'étiquettes 85×55 mm.</p>
       </div>
     </div>
     <div class="foot-bottom">
       <span>© <span data-year>2026</span> L'Atelier M — Fait maison, fait minute.</span>
-      <span>Déjà un an. Merci. 🥐</span>
+      <span data-i18n="f.bottom2">Déjà un an. Merci. 🥐</span>
     </div>
   </div>
 </footer>
 
 <div class="sticky-cta" role="navigation" aria-label="Actions rapides">
-  <a href="tel:+33986172901">☎ Appeler</a>
-  <a href="https://www.google.com/maps/dir/?api=1&destination=48.8553639,2.4171788" rel="noopener" target="_blank">📍 Itinéraire</a>
-  <a href="carte.html">🥐 La carte</a>
+  <a href="tel:+33986172901" data-i18n="sc.call">☎ Appeler</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=48.8553639,2.4171788" rel="noopener" target="_blank" data-i18n="sc.route">📍 Itinéraire</a>
+  <a href="carte.html" data-i18n="sc.menu">🥐 La carte</a>
 </div>
 
 <script src="assets/js/data.js?v=2"></script>
+<script src="assets/js/i18n.js?v=2"></script>
 <script src="assets/js/store.js?v=2"></script>
 <script src="assets/js/main.js?v=2"></script>
 </body>

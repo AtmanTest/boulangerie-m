@@ -18,13 +18,14 @@
   <div class="head-in">
     <a class="wordmark" href="index.html" aria-label="L'Atelier M, accueil">
       <b class="wm-top">L'atelier</b><b class="wm-m">M</b>
-      <span class="wm-sub">Boulangerie &amp; Pâtisserie</span>
+      <span class="wm-sub" data-i18n="brand.sub">Boulangerie &amp; Pâtisserie</span>
     </a>
     <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <button id="lang-sw" class="lang-sw" type="button" aria-label="Langue / Language">EN</button>
     <nav class="nav" aria-label="Navigation principale">
-      <a href="index.html">Accueil</a>
-      <a href="carte.html">La carte</a>
-      <a class="btn small ghost" href="admin.html">Espace admin</a>
+      <a href="index.html" data-i18n="nav.home">Accueil</a>
+      <a href="carte.html" data-i18n="nav.menu">La carte</a>
+      <a class="btn small ghost" href="admin.html" data-i18n="nav.admin">Espace admin</a>
     </nav>
   </div>
 </header>
@@ -32,42 +33,43 @@
 <main id="main" style="min-height:60vh">
   <section class="page-head">
     <div class="wrap" style="max-width:820px">
-      <p class="eyebrow">Informations légales</p>
-      <h1>Mentions <em class="ital">légales</em></h1>
+      <p class="eyebrow" data-i18n="me.eyebrow">Informations légales</p>
+      <h1 data-i18n-html="me.h1">Mentions <em class="ital">légales</em></h1>
 
-      <h3>Éditeur du site</h3>
-      <p>L'Atelier M — boulangerie &amp; pâtisserie artisanale, 8 rue d'Alembert, 93100 Montreuil. Tél. : <a href="tel:+33986172901">09 86 17 29 01</a>. Site de démonstration à valider par l'exploitant avant mise en ligne.</p>
+      <h3 data-i18n="me.k1">Éditeur du site</h3>
+      <p data-i18n="me.p1">L'Atelier M — boulangerie &amp; pâtisserie artisanale, 8 rue d'Alembert, 93100 Montreuil. Tél. : <a href="tel:+33986172901">09 86 17 29 01</a>. Site de démonstration à valider par l'exploitant avant mise en ligne.</p>
 
-      <h3 id="allergenes">Allergènes</h3>
-      <p>La liste des allergènes affichée sur chaque fiche recette est reprise des étiquettes 85×55 mm fournies par l'atelier. Elle a été déduite des ingrédients déclarés ; la responsabilité réglementaire de cette déclaration (règlement INCO n° 1169/2011) reste au commerçant. Trois recettes portent encore la mention « à compléter » : COOKIES, LE FRAMBOISIER 25 CM et LE CHOCOLAT 25 CM.</p>
+      <h3 id="allergenes" data-i18n="me.k2">Allergènes</h3>
+      <p data-i18n="me.p2">La liste des allergènes affichée sur chaque fiche recette est reprise des étiquettes 85×55 mm fournies par l'atelier. Elle a été déduite des ingrédients déclarés ; la responsabilité réglementaire de cette déclaration (règlement INCO n° 1169/2011) reste au commerçant. Trois recettes portent encore la mention « à compléter » : COOKIES, LE FRAMBOISIER 25 CM et LE CHOCOLAT 25 CM.</p>
 
-      <h3>Prix</h3>
-      <p>Tous les prix sont indiqués en euros toutes taxes comprises (TVA française applicable), tels que portés sur les étiquettes. Le prix du JARDIN GOURMAND version chocolat reste à compléter par l'exploitant.</p>
+      <h3 data-i18n="me.k3">Prix</h3>
+      <p data-i18n="me.p3">Tous les prix sont indiqués en euros toutes taxes comprises (TVA française applicable), tels que portés sur les étiquettes. Le prix du JARDIN GOURMAND version chocolat reste à compléter par l'exploitant.</p>
 
-      <h3>Photos</h3>
+      <h3 data-i18n="me.k4">Photos</h3>
       <p>Photographies d'illustration libres de droit proviennent de <a href="https://unsplash.com" rel="noopener" target="_blank">Unsplash</a> et <a href="https://www.pexels.com" rel="noopener" target="_blank">Pexels</a>, utilisées conformément à leurs licences respectives. Les portraits d'équipe de la page d'accueil sont <strong>générés par IA</strong> (modèle Flux via <a href="https://pollinations.ai" rel="noopener" target="_blank">Pollinations.ai</a>) : ils illustrent la maison sans représenter des personnes réelles.</p>
 
-      <h3>Données personnelles</h3>
+      <h3 data-i18n="me.k5">Données personnelles</h3>
       <p>Ce site ne dépose aucun cookie de suivi et n'utilise aucun traceur publicitaire. Les modifications effectuées dans l'espace admin sont enregistrées localement dans le navigateur (localStorage) et ne transitent par aucun serveur. Pensez à exporter vos données (JSON) avant de changer d'appareil.</p>
 
-      <h3>Hébergement</h3>
+      <h3 data-i18n="me.k6">Hébergement</h3>
       <p>Site statique, sans serveur ni base de données : il peut être hébergé sur n'importe quel service statique (ou ouvert directement depuis une clé USB).</p>
 
-      <p style="margin-top:2.5rem"><a class="btn ghost" href="index.html">← Retour à l'accueil</a></p>
+      <p style="margin-top:2.5rem"><a class="btn ghost" href="index.html" data-i18n="me.back">← Retour à l'accueil</a></p>
     </div>
   </section>
 </main>
 
-<a class="home-fab" href="index.html" aria-label="Retour à l'accueil">M<span class="tip">Retour accueil</span></a>
+<a class="home-fab" href="index.html" aria-label="Retour à l'accueil">M<span class="tip" data-i18n="fab.tip">Retour accueil</span></a>
 
 <footer class="site-foot">
   <div class="wrap"><div class="foot-bottom" style="border:0;margin:0;padding:0">
     <span>© <span data-year>2026</span> L'Atelier M</span>
-    <span><a href="carte.html">La carte</a> · <a href="admin.html">Espace admin</a></span>
+    <span><a href="carte.html" data-i18n="nav.menu">La carte</a> · <a href="admin.html">Espace admin</a></span>
   </div></div>
 </footer>
 
 <script src="assets/js/data.js?v=2"></script>
+<script src="assets/js/i18n.js?v=2"></script>
 <script src="assets/js/store.js?v=2"></script>
 <script src="assets/js/main.js?v=2"></script>
 </body>

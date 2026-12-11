@@ -64,16 +64,55 @@
       return seed();
     },
 
+    /* Sauvegarde COMPLÈTE (v2) : produits + config (contenus, stats,
+       coordonnées) + photos + avis + langue. L'import v1 (produits seuls)
+       reste accepté pour la rétro-compatibilité. */
     exportJSON: function () {
-      return JSON.stringify({ app: "atelier-m", version: 1, produits: load() }, null, 2);
+      function rd(k, fb) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? fb : v; } catch (e) { return fb; } }
+      return JSON.stringify({
+        app: "atelier-m",
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        lang: (function () { try { return localStorage.getItem("atelier-m:lang"); } catch (e) { return null; } })(),
+        produits: load(),
+        config: rd("atelier-m:config:v1", null),
+        photos: rd("atelier-m:photos:v1", []),
+        reviews: rd("atelier-m:reviews:v1", null)
+      }, null, 2);
     },
 
     importJSON: function (text) {
       var parsed = JSON.parse(text);
       var list = Array.isArray(parsed) ? parsed : parsed.produits;
       if (!Array.isArray(list)) throw new Error("Format non reconnu");
+      list = list.filter(function (p) { return p && p.name; }).map(function (p) {
+        return {
+          id: p.id || Store.slugify(p.name, []),
+          name: String(p.name), cat: p.cat || "entremets",
+          ing: p.ing || "Ingrédients à compléter.", price: p.price || "à compléter",
+          allerg: Array.isArray(p.allerg) ? p.allerg : [], badge: p.badge || null
+        };
+      });
+      if (!list.length) throw new Error("aucune recette valide");
       save(list);
-      return list;
+      var summary = { produits: list.length, config: false, photos: 0, reviews: 0 };
+      // v2 : restaure TOUTES les personnalisations du site
+      if (parsed && parsed.app === "atelier-m" && parsed.version >= 2) {
+        if (parsed.config && typeof parsed.config === "object") {
+          try { localStorage.setItem("atelier-m:config:v1", JSON.stringify(parsed.config)); summary.config = true; } catch (e) {}
+        }
+        if (Array.isArray(parsed.photos)) {
+          try { localStorage.setItem("atelier-m:photos:v1", JSON.stringify(parsed.photos)); summary.photos = parsed.photos.filter(Boolean).length; } catch (e) {}
+        }
+        if (Array.isArray(parsed.reviews)) {
+          try { localStorage.setItem("atelier-m:reviews:v1", JSON.stringify(parsed.reviews)); summary.reviews = parsed.reviews.length; } catch (e) {}
+        }
+        if (parsed.lang === "en" || parsed.lang === "fr") {
+          try { localStorage.setItem("atelier-m:lang", parsed.lang); } catch (e) {}
+        }
+      }
+      document.dispatchEvent(new CustomEvent("atelier:changed", { detail: list }));
+      return summary;
     },
 
     slugify: function (name, taken) {

@@ -576,3 +576,8 @@ table.prods .psub { color: var(--ink-soft); font-size: .8rem; max-width: 34ch; d
 .gal-item.sel img { filter: saturate(1.1); }
 .gal-box footer { display: flex; justify-content: flex-end; gap: .6rem; margin-top: 1rem; }
 @media (max-width: 640px) { .gal-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); } }
+
+/* ---------- sélecteur de langue FR/EN ---------- */
+.lang-sw { border: 2px solid var(--line); background: transparent; border-radius: 999px; padding: .35rem .85rem;
+           font: 800 .78rem var(--fb); color: var(--ink); cursor: pointer; transition: .2s; letter-spacing: .06em; }
+.lang-sw:hover { border-color: var(--terra); color: var(--terra-deep); transform: translateY(-1px); }
