@@ -43,6 +43,8 @@ assets/js/store.js     magasin partagé localStorage (site ⇄ admin)
 assets/js/main.js      animations au scroll, compteurs, recherche/filtres, cartes produit
 assets/js/admin.js     CRUD, aperçu & impression des étiquettes, import/export JSON
 assets/img/            logo extrait des PDF + photos libres Unsplash/Pexels
+media/photos/         25 photos web optimisées + manifest.js (picker « 🖼 Galerie » de l'admin)
+media/videos/         clip d'accueil compressé 720p (l'original 4K 337 Mo reste hors repo : limite GitHub 100 Mo)
 ```
 
 ## Tests
