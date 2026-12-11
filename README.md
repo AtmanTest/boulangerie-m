@@ -21,7 +21,7 @@ python3 -m http.server 8080   # puis http://localhost:8080 (recommandé)
 |---|---|
 | `index.html` | accueil : hero « déjà 1 an », stats animées, stars du moment, histoire & frise, fournées, galerie, contact |
 | `carte.html` | les 21 recettes : recherche instantanée + filtres par catégorie, allergènes affichés |
-| `admin.html` | **espace admin** (code démo : `1234`) |
+| `admin.html` | **espace admin** (code communiqué séparément) |
 | `mentions-legales.html` | mentions légales + paragraphe allergènes INCO |
 
 `STRATEGIE-MARKETING.md` — stratégie d'attraction & fidélisation (7 livres de marketing + enquêtes sectorielles) : STEPPS de Jonah Berger, Made to Stick, Purple Cow, pic-fin de Kahneman, hospitalité de Danny Meyer, marketing sensoriel de Lindstrom, recadrage de Sutherland — avec carte à tampons, parrainage, plan 90 jours et KPIs.
