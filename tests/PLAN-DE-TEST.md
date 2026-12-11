@@ -160,7 +160,22 @@ test.describe('Page d\'accueil', () => {
 | **mentions-legales.html** | 3 | 0 | 0 | 0 | **3** |
 | **Étiquettes** | 0 | 15 | 0 | 2 | **17** |
 | **Store (API)** | 0 | 0 | 4 | 12 | **16** |
-| **TOTAL** | **47** | **38** | **16** | **25** | **126** |
+| **Logos (régression)** | 0 | 4 | 0 | 0 | **4** |
+| **TOTAL** | **47** | **42** | **16** | **25** | **130** |
+
+### 3bis. Régression « logos » (ajoutée après incident déc. 2026)
+
+Le `xmlns` de `assets/img/logo.svg` avait été corrompu → XML invalide → **logos invisibles** sur la vitrine
+(footer), l'admin (écran de verrou) et les étiquettes. Quatre cas verrouillent désormais le problème :
+
+| ID | Vérification |
+|---|---|
+| LOGO-01 | `logo.svg` se parse en XML SVG valide (namespace exact) et se décode (`naturalWidth > 0`) |
+| LOGO-02 | vitrine : le logo du footer est décodé **et** a une largeur rendue > 40 px |
+| LOGO-03 | admin : le logo d'étiquette est décodé et mesure 10 mm (≈ 37,8 px) — simple comme encercle (10,6 mm) |
+| LOGO-04 | admin : le logo de l'écran de verrou est décodé |
+
+Où : harness (`tests/harness.html`, groupe « Logos ») + Playwright (`tests/e2e/logo.spec.js`).
 
 ---
 

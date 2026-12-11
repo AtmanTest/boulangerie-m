@@ -382,6 +382,47 @@
         q("admin.html", '.pill[data-model="m1"]').click();
       } },
 
+    /* ===== LOGOS (régression : xmlns corrompu = logos invisibles) ===== */
+    { id: "LOGO-01", group: "Logos", title: "logo.svg : namespace SVG valide + décodage", run: async function () {
+        var txt = await (await fetch("../assets/img/logo.svg?v=2")).text();
+        var d = new DOMParser().parseFromString(txt, "image/svg+xml");
+        assert(!d.querySelector("parsererror"), "XML du SVG invalide");
+        assertEq(d.documentElement.namespaceURI, "http://www.w3.org/2000/svg", "namespace SVG");
+        var w = await new Promise(function (r) {
+          var img = new Image();
+          img.onload = function () { r(img.naturalWidth); };
+          img.onerror = function () { r(0); };
+          img.src = "../assets/img/logo.svg?v=2";
+        });
+        assert(w > 0, "SVG non décodé par le navigateur");
+      } },
+    { id: "LOGO-02", group: "Logos", title: "Vitrine : logo du footer rendu et visible", run: async function () {
+        await loadPage("index.html");
+        var img = q("index.html", ".foot-logo");
+        assert(img && /logo\.svg/.test(img.getAttribute("src")), "src du logo footer");
+        assert(img.complete && img.naturalWidth > 0, "logo footer non décodé");
+        assert(img.getBoundingClientRect().width > 40, "logo footer invisible (largeur nulle)");
+      } },
+    { id: "LOGO-03", group: "Logos", title: "Admin : logo d'étiquette rendu (simple + cercle)", run: async function () {
+        await unlockAdmin();
+        var modes = [false, true];
+        for (var i = 0; i < modes.length; i++) {
+          if (modes[i]) { q("admin.html", "#btn-cercle").click(); await wait(80); }
+          var img = q("admin.html", "#label-preview .l-head img");
+          assert(img, "pas d'image de logo dans l'étiquette");
+          assert(img.complete && img.naturalWidth > 0, "logo d'étiquette non décodé");
+          var target = (modes[i] ? 10.6 : 10) * 96 / 25.4;
+          var h = img.getBoundingClientRect().height;
+          assert(Math.abs(h - target) < 4, "hauteur logo " + Math.round(h) + "px ≠ " + Math.round(target) + "px");
+        }
+      } },
+    { id: "LOGO-04", group: "Logos", title: "Admin : logo du verrou décodé", run: async function () {
+        await loadPage("admin.html");
+        var img = q("admin.html", "#lock img");
+        assert(img && /logo\.svg/.test(img.getAttribute("src")), "src du logo du verrou");
+        assert(img.complete && img.naturalWidth > 0, "logo du verrou non décodé");
+      } },
+
     /* ===== API (Store / localStorage) ===== */
     { id: "API-01", group: "API", title: "Store.all() : schéma des produits", run: async function () {
         var list = window.Store.all();
