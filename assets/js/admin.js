@@ -271,6 +271,42 @@
     window.Store.reset(); refreshAll(); toast("Données d'origine restaurées ✓");
   }
 
+  /* ---------- champs « tous les textes » (valeur validée en gris) ---------- */
+  function genContentFields() {
+    var box = document.getElementById("content-fields");
+    if (!box) return;
+    var html = "", group = "";
+    var defs = window.CONTENT_DEFAULTS || {};
+    Object.keys(defs).forEach(function (k) {
+      var d = defs[k];
+      if (d.group !== group) {
+        group = d.group;
+        html += '<h3 style="margin:1.3rem 0 .2rem;font-size:1.02rem;color:var(--terra-deep)">' + esc(group) + "</h3>";
+      }
+      html += '<div class="field"><label for="cf-' + k + '">' + esc(d.label) +
+              '<span class="def" title="Valeur validée actuelle">défaut : ' + esc(d.def) + "</span></label>" +
+              '<input type="text" id="cf-' + k + '" data-ckey="' + k + '" placeholder="' + esc(d.def) + '"></div>';
+    });
+    box.innerHTML = html;
+  }
+
+  function fillContentFields(cfg) {
+    var content = (cfg && cfg.content) || {};
+    document.querySelectorAll("#content-fields [data-ckey]").forEach(function (input) {
+      var k = input.getAttribute("data-ckey");
+      input.value = content[k] != null ? content[k] : "";
+    });
+  }
+
+  function collectContent() {
+    var content = {};
+    document.querySelectorAll("#content-fields [data-ckey]").forEach(function (input) {
+      var v = input.value.trim();
+      if (v) content[input.getAttribute("data-ckey")] = v;
+    });
+    return content;
+  }
+
   /* ---------- config du site public ---------- */
   function fillConfigForm() {
     var cfg = readLS(K_CFG, {});
@@ -290,6 +326,7 @@
     document.getElementById("cf-fb").value = c.facebook || "";
     document.getElementById("cf-wa").value = c.whatsapp || "";
     document.getElementById("cf-maps").value = c.maps || "";
+    fillContentFields(cfg);
   }
 
   function saveConfig() {
@@ -313,6 +350,9 @@
       whatsapp: document.getElementById("cf-wa").value.trim(),
       maps: document.getElementById("cf-maps").value.trim()
     };
+    var content = collectContent();
+    if (Object.keys(content).length) cfg.content = content; else delete cfg.content;
+    cfg.updatedAt = Date.now();   // déclenche le refresh auto de la vitrine
     writeLS(K_CFG, cfg);
     toast("Site public enregistré ✓ (rechargez l'accueil pour voir)");
   }
@@ -504,7 +544,14 @@
     document.getElementById("file-import").addEventListener("change", function (e) { if (e.target.files[0]) importJSON(e.target.files[0]); e.target.value = ""; });
 
     // site public
+    genContentFields();
+    fillConfigForm();
     document.getElementById("cf-save").addEventListener("click", saveConfig);
+    document.getElementById("btn-content-reset").addEventListener("click", function () {
+      document.querySelectorAll("#content-fields [data-ckey]").forEach(function (i) { i.value = ""; });
+      saveConfig();
+      toast("Textes remis aux valeurs par défaut ✓");
+    });
 
     // photos & avis
     bindPhotoSlots();

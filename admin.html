@@ -31,10 +31,12 @@
 
 <!-- ============ EN-TÊTE ============ -->
 <header class="admin-head">
-  <div class="wrap" style="position:relative">
-    <p class="eyebrow" style="color:var(--gold)">L'Atelier M · back-office</p>
-    <h1>La carte, la main sur le <em style="font-style:normal;color:#fff">four.</em></h1>
-    <p>Ajoutez, modifiez, supprimez : le site public se met à jour instantanément. Les étiquettes suivent les gabarits PDF 85×55 mm.</p>
+  <div class="wrap ah-flex">
+    <div class="ah-left">
+      <p class="eyebrow" style="color:var(--gold)">L'Atelier M · back-office</p>
+      <h1>La carte, la main sur le <em style="font-style:normal;color:#fff">four.</em></h1>
+      <p>Ajoutez, modifiez, supprimez : le site public se met à jour instantanément. Les étiquettes suivent les gabarits PDF 85×55 mm.</p>
+    </div>
     <div class="admin-actions-top">
       <button class="btn small ghost" style="color:var(--cream);border-color:rgba(250,243,231,.4)" id="btn-export">⬇ Exporter</button>
       <label class="btn small ghost" style="color:var(--cream);border-color:rgba(250,243,231,.4);cursor:pointer">⬆ Importer<input type="file" id="file-import" accept=".json,application/json" hidden></label>
@@ -103,9 +105,14 @@
 
   <!-- ============ LE SITE PUBLIC ============ -->
   <section class="panel" id="panel-site" aria-label="Le site public">
-    <p class="eyebrow">Le site public · chiffres &amp; coordonnées</p>
-    <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Les chiffres et l'adresse, <em class="ital">à votre main</em></h2>
-    <p style="color:var(--ink-soft);max-width:70ch">Ces valeurs s'affichent sur la page d'accueil. Modifiez-les, enregistrez : la vitrine se met à jour (pensez à recharger l'onglet du site).</p>
+    <p class="eyebrow">Personnalisation du site vitrine · tout est modifiable</p>
+    <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Textes, titres, chiffres, coordonnées : <em class="ital">la vitrine à votre main</em></h2>
+    <p style="color:var(--ink-soft);max-width:76ch">Le gris dans un champ, c'est la <b>valeur validée actuelle</b> du site : laissez le champ vide pour la conserver. Remplissez-le pour remplacer. Les chiffres (21 recettes, 5h, 100 %, 1 an) et l'adresse se règlent plus bas. <b>Au retour sur le site, la page se recharge toute seule</b> — aucun rechargement manuel nécessaire.</p>
+    <details id="content-details" style="margin-top:1.2rem" open>
+      <summary style="cursor:pointer;font-weight:800;color:var(--terra-deep)">✍️ Tous les textes de la vitrine (titres, paragraphes, boutons, mentions)</summary>
+      <div id="content-fields" style="margin-top:1rem"></div>
+      <button class="icon-btn" id="btn-content-reset" type="button" style="margin-top:.8rem">↺ Remettre tous les textes par défaut</button>
+    </details>
 
     <div class="field-row" style="margin-top:1.2rem">
       <div class="field"><label for="cf-s1v">Chiffre 1 — valeur</label><input type="text" id="cf-s1v" placeholder="21"></div>

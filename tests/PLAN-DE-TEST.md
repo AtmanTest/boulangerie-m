@@ -161,7 +161,8 @@ test.describe('Page d\'accueil', () => {
 | **Étiquettes** | 0 | 15 | 0 | 2 | **17** |
 | **Store (API)** | 0 | 0 | 4 | 12 | **16** |
 | **Logos (régression)** | 0 | 4 | 0 | 0 | **4** |
-| **TOTAL** | **47** | **42** | **16** | **25** | **130** |
+| **Contenu & stress** | 3 | 3 | 3 | 0 | **9** |
+| **TOTAL** | **50** | **45** | **19** | **25** | **139** |
 
 ### 3bis. Régression « logos » (ajoutée après incident déc. 2026)
 
@@ -176,6 +177,19 @@ Le `xmlns` de `assets/img/logo.svg` avait été corrompu → XML invalide → **
 | LOGO-04 | admin : le logo de l'écran de verrou est décodé |
 
 Où : harness (`tests/harness.html`, groupe « Logos ») + Playwright (`tests/e2e/logo.spec.js`).
+
+### 3ter. Contenu & stress (config admin ⇄ vitrine)
+
+L'admin permet d'écraser **tous les textes de la vitrine** (27 champs `[data-edit]`, valeurs
+validées affichées en gris). Trois familles de cas :
+
+| ID | Vérification |
+|---|---|
+| CONTENT-01 | un override s'affiche **caractère par caractère** (balises échappées, jamais exécutées), sans débordement de boîte ni de page |
+| CONTENT-02 | **stress intégral** : les 27 champs recevant `«<>"'&🥐 éèê ç—/\%s…` + 80 espaces → chaque élément applique la valeur, aucun débordement ; puis nettoyage → défauts restaurés |
+| CONTENT-03 | **refresh auto** : modification de la config → au retour/visibilité sur la vitrine, `ATELIER_REFRESH.check()` détecte et recharge la page avec les nouveaux textes |
+
+Où : harness (groupe « Contenu & stress ») + Playwright (`tests/e2e/content.spec.js`).
 
 ---
 

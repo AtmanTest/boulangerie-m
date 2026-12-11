@@ -36,6 +36,39 @@ window.REVIEWS_SEED = [
     text: "Excellente boulangerie, tout était très bon : les pains au chocolat, la salade César et les sandwichs. Mention spéciale au petit pain aux lardons et au tiramisu, on s'est régalé ! Merci aussi pour l'accueil très agréable.", photos: [] }
 ];
 
+/* Texte par défaut de la vitrine — chaque clé correspond à un [data-edit]
+   de index.html. L'admin peut écraser n'importe quelle valeur ;
+   champ vide en admin = valeur par défaut (affichée en gris). */
+window.CONTENT_DEFAULTS = {
+  "h-eyebrow": { group: "Héros", label: "Sous-titre au-dessus du titre", def: "Montreuil (93) — ouverte depuis décembre 2025" },
+  "h-title":   { group: "Héros", label: "Grand titre (le texte remplace la mise en forme stylée)", def: "L'atelier M, le four qui n'a jamais dormi." },
+  "h-lead":    { group: "Héros", label: "Paragraphe d'accroche", def: "Pain au levain, viennoiseries pur beurre et entremets dessinés comme des bijoux : depuis un an, la maison tourne à l'heure du matin. Tout est fait ici, chaque jour — et ça se voit dans la vitrine." },
+  "h-cta1":    { group: "Héros", label: "Bouton principal", def: "Voir les 21 recettes →" },
+  "h-cta2":    { group: "Héros", label: "Bouton secondaire", def: "Réserver un gâteau 25 cm" },
+  "my-label":  { group: "Bandeaux", label: "Petit titre de la pièce du jour", def: "La pièce du comptoir — aujourd'hui" },
+  "r-line":    { group: "Bandeaux", label: "Ruban défilant n°1", def: "🥐 Déjà 1 an de fournées  ✦  Croissants pur beurre tous les matins  ✦  Praliné 100 % maison  ✦  Fraises fraîches le vendredi  ✦  Gâteaux 25 cm sur commande  ✦" },
+  "r-names":   { group: "Bandeaux", label: "Ruban défilant n°2 (noms de produits)", def: "L'EXOTIQUE · VELOURS ÉMERAUDE · LA CACAHUÈTE · PARIS BREST PISTACHE · FLAN PÉCAN · LE FRAMBOISIER 25 CM ·" },
+  "st-eyebrow": { group: "Sections", label: "Sur-titre — Nos stars", def: "La vitrine du moment" },
+  "st-title":  { group: "Sections", label: "Titre — Nos stars", def: "Nos indiscrétions" },
+  "hi-eyebrow": { group: "Sections", label: "Sur-titre — Histoire", def: "Notre histoire" },
+  "hi-title":  { group: "Sections", label: "Titre — Histoire", def: "Déjà un an de fournées" },
+  "hi-para":   { group: "Sections", label: "Paragraphe — Histoire", def: "Ouverte en décembre 2025, la maison a grandi au rythme des saisons et des levées de pâte. Un an après, la carte compte 21 recettes — chacune étiquetée à la main, comme dans un atelier qui assume ses crayons." },
+  "fo-eyebrow": { group: "Sections", label: "Sur-titre — Fournées", def: "Rythme de la maison" },
+  "fo-title":  { group: "Sections", label: "Titre — Fournées", def: "Les heures chaudes" },
+  "ma-eyebrow": { group: "Sections", label: "Sur-titre — La maison", def: "Le comptoir, de près" },
+  "ma-title":  { group: "Sections", label: "Titre — La maison", def: "Des visages, des sourires" },
+  "ga-eyebrow": { group: "Sections", label: "Sur-titre — Galerie", def: "La maison en images" },
+  "ga-title":  { group: "Sections", label: "Titre — Galerie", def: "Derrière le comptoir" },
+  "fi-eyebrow": { group: "Sections", label: "Sur-titre — Fidélité", def: "Carte des fidèles & mur des gourmands" },
+  "fi-title":  { group: "Sections", label: "Titre — Fidélité", def: "Revenez — on s'en souvient" },
+  "co-eyebrow": { group: "Sections", label: "Sur-titre — Contact", def: "Nous trouver · commander" },
+  "co-title":  { group: "Sections", label: "Titre — Contact", def: "Passez au comptoir" },
+  "cf1": { group: "Confort & pied de page", label: "Mention confort 1", def: "☕ à emporter ou sur place" },
+  "cf2": { group: "Confort & pied de page", label: "Mention confort 2", def: "🔌 prises électriques — télétravail bienvenu" },
+  "cf3": { group: "Confort & pied de page", label: "Mention confort 3", def: "🪑 sièges intérieur & extérieur" },
+  "ft-baseline": { group: "Confort & pied de page", label: "Phrase du pied de page", def: "Boulangerie & pâtisserie artisanale ouverte en décembre 2025. Tout est fait maison, chaque jour." }
+};
+
 window.ALLERGENS = [
   "gluten", "œuf", "lait", "fruits à coque", "arachide",
   "soja", "sésame", "moutarde", "poisson", "fruits à coque (pistache)",

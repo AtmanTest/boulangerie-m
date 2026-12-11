@@ -9,6 +9,8 @@ construit à partir des **gabarits d'étiquettes PDF** du dossier ATMAN (déc. 2
 
 ## Ouvrir le site
 
+Site public en ligne : **https://atmantest.github.io/boulangerie-m/** (GitHub Pages, déployé automatiquement à chaque push sur `main`).
+
 Aucun serveur nécessaire : ouvrez `index.html` dans un navigateur.
 
 ```bash

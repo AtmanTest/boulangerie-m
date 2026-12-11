@@ -382,6 +382,57 @@
         q("admin.html", '.pill[data-model="m1"]').click();
       } },
 
+    /* ===== CONTENU & STRESS (config ⇄ vitrine, caractères spéciaux, débordements) ===== */
+    { id: "CONTENT-01", group: "Contenu & stress", title: "Override appliqué tel quel (HTML échappé), zéro débordement", run: async function () {
+        var cfg = JSON.parse(localStorage.getItem("atelier-m:config:v1") || "{}");
+        cfg.content = Object.assign(cfg.content || {}, { "h-title": "TITRE <b>test</b> ✓ «»", "st-title": "SUIVI SPÉCIAL" });
+        cfg.updatedAt = Date.now();
+        localStorage.setItem("atelier-m:config:v1", JSON.stringify(cfg));
+        await loadPage("index.html");
+        var h1 = q("index.html", "h1[data-edit]");
+        assertEq(h1.textContent, "TITRE <b>test</b> ✓ «»", "titre non appliqué caractère par caractère (échappement attendu)");
+        assertEq(q("index.html", '[data-edit="st-title"]').textContent, "SUIVI SPÉCIAL", "titre de section non appliqué");
+        assert(h1.scrollWidth <= h1.clientWidth + 2, "le titre déborde de sa boîte");
+        assert(doc("index.html").documentElement.scrollWidth <= win("index.html").innerWidth + 1, "débordement horizontal global");
+      } },
+    { id: "CONTENT-02", group: "Contenu & stress", title: "Stress : 27 champs avec caractères spéciaux, puis retour aux défauts", run: async function () {
+        var keys = Object.keys(window.CONTENT_DEFAULTS || {});
+        assert(keys.length >= 27, "CONTENT_DEFAULTS incomplet : " + keys.length + " clés");
+        var bad = '«<>"\'&🥐 éèê ç—/\\%s☕🔌🪑' + " ".repeat(80);
+        var cfg = JSON.parse(localStorage.getItem("atelier-m:config:v1") || "{}");
+        cfg.content = {};
+        keys.forEach(function (k) { cfg.content[k] = bad; });
+        cfg.updatedAt = Date.now() + 1;
+        localStorage.setItem("atelier-m:config:v1", JSON.stringify(cfg));
+        await loadPage("index.html");
+        keys.forEach(function (k) {
+          var el = q("index.html", '[data-edit="' + k + '"]');
+          assert(el, "élément [data-edit] manquant : " + k);
+          assert(el.textContent.indexOf("«<>") === 0, k + " : valeur non appliquée");
+          assert(el.scrollWidth <= el.clientWidth + 4, k + " : débordement de texte");
+        });
+        assert(doc("index.html").documentElement.scrollWidth <= win("index.html").innerWidth + 1, "débordement global en stress");
+        cfg.content = {};
+        cfg.updatedAt = Date.now() + 2;
+        localStorage.setItem("atelier-m:config:v1", JSON.stringify(cfg));
+        await loadPage("index.html");
+        assert(/four qui/.test(q("index.html", "h1[data-edit]").textContent), "défauts non restaurés après nettoyage");
+      } },
+    { id: "CONTENT-03", group: "Contenu & stress", title: "Refresh auto au retour sur la vitrine", run: async function () {
+        await loadPage("index.html");
+        var cfg = JSON.parse(localStorage.getItem("atelier-m:config:v1") || "{}");
+        cfg.content = Object.assign(cfg.content || {}, { "co-title": "TITRE AUTO-REFRESH" });
+        cfg.updatedAt = (cfg.updatedAt || 0) + 7;
+        localStorage.setItem("atelier-m:config:v1", JSON.stringify(cfg));
+        var detected = win("index.html").ATELIER_REFRESH.check();
+        assert(detected === true, "check() n'a pas détecté le changement de config");
+        await wait(1200);
+        assert(/TITRE AUTO-REFRESH/.test(q("index.html", '[data-edit="co-title"]').textContent), "la page ne s'est pas rechargée avec le nouveau titre");
+        cfg.content = {};
+        cfg.updatedAt = Date.now() + 8;
+        localStorage.setItem("atelier-m:config:v1", JSON.stringify(cfg));
+      } },
+
     /* ===== LOGOS (régression : xmlns corrompu = logos invisibles) ===== */
     { id: "LOGO-01", group: "Logos", title: "logo.svg : namespace SVG valide + décodage", run: async function () {
         var txt = await (await fetch("../assets/img/logo.svg?v=2")).text();

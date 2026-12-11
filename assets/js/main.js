@@ -257,6 +257,32 @@
     onScroll();
   }
 
+  /* ---------- contenu éditable + refresh auto au retour ---------- */
+  function initContent() {
+    var cfg = readLS("atelier-m:config:v1", {});
+    var content = cfg.content || {};
+    document.querySelectorAll("[data-edit]").forEach(function (el) {
+      var k = el.getAttribute("data-edit");
+      if (content[k] != null && content[k] !== "") el.textContent = content[k];
+    });
+    window.ATELIER_REFRESH = {
+      applied: cfg.updatedAt || 0,
+      check: function () {
+        var c = readLS("atelier-m:config:v1", {});
+        var s = c.updatedAt || 0;
+        if (s && s !== window.ATELIER_REFRESH.applied) { location.reload(); return true; }
+        return false;
+      }
+    };
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) window.ATELIER_REFRESH.check();
+    });
+    window.addEventListener("pageshow", function () { window.ATELIER_REFRESH.check(); });
+    window.addEventListener("storage", function (e) {
+      if (e.key === "atelier-m:config:v1") window.ATELIER_REFRESH.check();
+    });
+  }
+
   /* ---------- pied de page : année ---------- */
   function initYear() {
     document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
@@ -264,6 +290,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     initMenu();
+    initContent();
     initStats();
     initHome();
     initContact();
