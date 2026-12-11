@@ -43,6 +43,17 @@ assets/js/admin.js     CRUD, aperçu & impression des étiquettes, import/export
 assets/img/            logo extrait des PDF + photos libres Unsplash/Pexels
 ```
 
+## Tests
+
+Deux runners, un seul plan de test : [tests/PLAN-DE-TEST.md](tests/PLAN-DE-TEST.md).
+
+| Runner | Quand | Comment lancer |
+|---|---|---|
+| **Harness sans dépendance** (défaut) | maintenant, zéro installation | ouvrir **http://localhost:8123/tests/harness.html** → « ▶ Lancer tous les tests » |
+| **Playwright** (E2E multi-navigateurs + rapport HTML) | après `brew install node` | `npm install && npx playwright install` puis `npm test`, `npm run test:ui`, `npm run report` |
+
+Le harness exécute ~35 cas automatisés (accueil, carte, admin, étiquettes, API Store, intégrations localStorage ⇄ pages) + 2 cas manuels ; les cas **destructifs** (reset, config) sont derrière l'interrupteur « mode destructif ». Rapport exportable en Markdown. Playwright couvre chromium / firefox / webkit / mobile.
+
 ## À personnaliser avant mise en ligne
 
 - ~~adresse & horaires~~ : **à jour** — 227 rue Étienne Marcel, 93100 Montreuil (Croix de Chavaux), 09 86 17 29 01, tous les jours 7h–20h30, Instagram @latelierm_boulangerie ;

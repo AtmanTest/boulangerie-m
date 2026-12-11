@@ -217,7 +217,7 @@ jobs:
 
 ## 6. Recommandations
 
-1. **Démarrer avec le harness** : pas d'installation,反馈 immédiat, parfait pour valider les corrections quick & dirty.
+1. **Démarrer avec le harness** : pas d'installation,retour immédiat, parfait pour valider les corrections quick & dirty.
 2. **Passer à Playwright** dès que le site est stabilisé : rapports modernes, capture vidéo, rejeu automatique.
 3. **Tester sur Safari + Chrome + Firefox** : les étiquettes 85×55 mm ont des comportements d'impression différents.
 4. **Vérifier les médias queries** : les tests harness doivent tourner en desktop ET mobile (simulateur d'appareil dans les DevTools).
