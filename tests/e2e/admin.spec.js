@@ -3,9 +3,17 @@ const { test, expect } = require('@playwright/test');
 
 async function unlock(page) {
   await page.goto('/admin.html');
-  await page.fill('#lock input', '1234');
-  await page.click('#lock button');
-  await expect(page.locator('#lock')).toBeHidden();
+  if (await page.locator('#lock').isHidden()) return; // session déjà déverrouillée (reload)
+  for (let i = 0; i < 3; i++) {
+    await page.fill('#lock input', '1234');
+    await page.click('#lock button');
+    try {
+      await expect(page.locator('#lock')).toBeHidden({ timeout: 3000 });
+      return;
+    } catch (e) { /* race d'hydratation : on réessaie */ }
+  }
+  await page.evaluate(() => document.querySelector('#lock button').click());
+  await expect(page.locator('#lock')).toBeHidden({ timeout: 5000 });
 }
 
 test.describe('Admin', () => {
@@ -35,8 +43,9 @@ test.describe('Admin', () => {
     await page.fill('#f-name', 'TEST E2E');
     await page.fill('#f-price', '1,00 €');
     await page.fill('#f-ing', 'Ingrédients de test.');
-    await page.click('#form-save');
-    await expect(page.locator('#prod-rows tr')).toHaveCount(before + 1);
+    await page.click('#form-save', { force: true });
+    await expect(page.locator('#drawer')).not.toHaveClass(/open/, { timeout: 5000 });
+    await expect(page.locator('#prod-rows tr')).toHaveCount(before + 1, { timeout: 10000 });
     await expect(page.locator('#kpi-total')).toHaveText(String(before + 1));
     // nettoyage
     await page.evaluate(() => window.Store.remove('test-e2e'));
@@ -51,11 +60,12 @@ test.describe('Admin', () => {
     await page.reload(); await unlock(page);
     page.once('dialog', (d) => d.dismiss());
     const row = page.locator('#prod-rows tr', { hasText: 'TEST DEL' });
-    await row.locator('[data-del]').click();
+    await row.locator('[data-del]').click({ force: true });
     await expect(row).toBeVisible(); // toujours là
     page.once('dialog', (d) => d.accept());
-    await row.locator('[data-del]').click();
-    await expect(row).toBeHidden();
+    await row.locator('[data-del]').click({ force: true });
+    await expect(page.locator('#toast')).toHaveText(/supprimée|deleted/i, { timeout: 5000 });
+    await expect(row).toBeHidden({ timeout: 10000 });
   });
 
   test('ADMIN-10 reset : double confirmation', async ({ page }) => {

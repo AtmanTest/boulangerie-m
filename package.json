@@ -4,10 +4,10 @@
   "private": true,
   "description": "Site vitrine + espace admin de L'Atelier M (boulangerie-pâtisserie, Montreuil) — statique, sans build.",
   "scripts": {
-    "serve": "python3 -m http.server 8123",
-    "test": "npx playwright test --config tests/playwright.config.js",
-    "test:ui": "npx playwright test --ui --config tests/playwright.config.js",
-    "test:headed": "npx playwright test --headed --config tests/playwright.config.js",
+    "serve": "python3 scripts/serve.py 8123 .",
+    "test": "npx playwright test",
+    "test:ui": "npx playwright test --ui",
+    "test:headed": "npx playwright test --headed",
     "report": "npx playwright show-report"
   },
   "devDependencies": {

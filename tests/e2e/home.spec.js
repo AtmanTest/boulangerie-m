@@ -30,9 +30,9 @@ test.describe('Accueil', () => {
     const imgs = page.locator('#maison .photo-tile img');
     await expect(imgs).toHaveCount(3);
     for (const img of await imgs.all()) {
+      await img.scrollIntoViewIfNeeded();
       await expect(img).toBeVisible();
-      const ok = await img.evaluate((el) => el.complete && el.naturalWidth > 0);
-      expect(ok).toBe(true);
+      await expect.poll(async () => img.evaluate((el) => el.complete && el.naturalWidth > 0), { timeout: 8000 }).toBe(true);
     }
   });
 

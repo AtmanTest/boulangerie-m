@@ -5,9 +5,17 @@ const MM = 96 / 25.4; // px par mm
 
 async function unlock(page) {
   await page.goto('/admin.html');
-  await page.fill('#lock input', '1234');
-  await page.click('#lock button');
-  await expect(page.locator('#lock')).toBeHidden();
+  if (await page.locator('#lock').isHidden()) return; // session déjà déverrouillée (reload)
+  for (let i = 0; i < 3; i++) {
+    await page.fill('#lock input', '1234');
+    await page.click('#lock button');
+    try {
+      await expect(page.locator('#lock')).toBeHidden({ timeout: 3000 });
+      return;
+    } catch (e) { /* race d'hydratation : on réessaie */ }
+  }
+  await page.evaluate(() => document.querySelector('#lock button').click());
+  await expect(page.locator('#lock')).toBeHidden({ timeout: 5000 });
 }
 
 test.describe('Étiquettes', () => {
@@ -48,7 +56,7 @@ test.describe('Étiquettes', () => {
       await expect(page.locator('#label-preview .l-all')).toContainText(/^Allergènes/);
     }
     await page.click('.pill[data-model="m2"]');
-    expect(await page.locator('#label-preview .l-name').evaluate((e) => getComputedStyle(e).textAlign)).toBe('left');
+    expect(['left', 'start']).toContain(await page.locator('#label-preview .l-name').evaluate((e) => getComputedStyle(e).textAlign));
   });
 
   test('LABEL-05 zone d\'impression construite (pas de page blanche)', async ({ page }) => {

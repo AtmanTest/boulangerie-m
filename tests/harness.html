@@ -476,6 +476,130 @@
         assert(q("admin.html", "#gal-modal").hidden, "annulation ne ferme pas la modale");
       } },
 
+    /* ===== i18n · CHAMPS · SAUVEGARDE COMPLÈTE ===== */
+    { id: "I18N-01", group: "i18n & champs", title: "Bascule EN : nav, hero, produits, sticky traduits ; retour FR", run: async function () {
+        localStorage.setItem("atelier-m:lang", "en");
+        await loadPage("index.html");
+        assert(/Our story/.test(q("index.html", 'a[data-i18n="nav.story"]').textContent), "nav non traduite");
+        var h1 = q("index.html", "h1[data-edit]").textContent;
+        assert(/oven that never sleeps/.test(h1), "hero EN absent : " + h1);
+        var stars = q("index.html", "#stars-grid").textContent;
+        assert(/PISTACHIO TARTLET|EMERALD VELVET/.test(stars), "produits EN absents de la vitrine");
+        assert(/☎ Call/.test(q("index.html", ".sticky-cta").textContent), "sticky bar EN absente");
+        localStorage.setItem("atelier-m:lang", "fr");
+        await loadPage("index.html");
+        assert(/Notre histoire/.test(q("index.html", 'a[data-i18n="nav.story"]').textContent), "retour FR cassé");
+      } },
+    { id: "I18N-02", group: "i18n & champs", title: "Back-office EN : verrou, KPI, en-têtes de table", run: async function () {
+        localStorage.setItem("atelier-m:lang", "en");
+        await loadPage("admin.html");
+        assertEq(q("admin.html", "#lock h1").textContent, "Admin area");
+        await unlockAdmin();
+        assert(/recipes online/.test(q("admin.html", "#kpi-total").parentElement.textContent), "KPI EN absent");
+        assertEq(q("admin.html", "th[data-i18n='ad.th1']").textContent, "Recipe");
+        localStorage.setItem("atelier-m:lang", "fr");
+      } },
+    { id: "FIELD-STATS-01", group: "i18n & champs", title: "Chiffres éditables : valeur + suffixe + texte se répercutent", run: async function () {
+        await loadPage("admin.html"); await unlockAdmin();
+        q("admin.html", "#cf-s1v").value = "99";
+        q("admin.html", "#cf-s1s").value = "x";
+        q("admin.html", "#cf-s1l").value = "marques de test";
+        q("admin.html", "#cf-save").click(); await wait(200);
+        await loadPage("index.html");
+        assertEq(q("index.html", "#s1v").textContent, "99x", "valeur+suffixe");
+        assertEq(q("index.html", "#s1l").textContent, "marques de test", "label");
+        await loadPage("admin.html"); await unlockAdmin();
+        q("admin.html", "#cf-s1v").value = ""; q("admin.html", "#cf-s1s").value = ""; q("admin.html", "#cf-s1l").value = "";
+        q("admin.html", "#cf-save").click(); await wait(150);
+      } },
+    { id: "FIELD-CONTACT-01", group: "i18n & champs", title: "Coordonnées + réseaux : carte contact mise à jour, icônes présentes", run: async function () {
+        await loadPage("admin.html"); await unlockAdmin();
+        q("admin.html", "#cf-phone").value = "06 11 22 33 44";
+        q("admin.html", "#cf-email").value = "test@exemple.fr";
+        q("admin.html", "#cf-addr1").value = "1 rue des Tests";
+        q("admin.html", "#cf-addr2").value = "75000 Paris";
+        q("admin.html", "#cf-ig").value = "https://instagram.com/exemple";
+        q("admin.html", "#cf-fb").value = "https://facebook.com/exemple";
+        q("admin.html", "#cf-wa").value = "+33611223344";
+        q("admin.html", "#cf-save").click(); await wait(200);
+        await loadPage("index.html");
+        assertEq(q("index.html", "#c-phone").textContent, "06 11 22 33 44");
+        var em = q("index.html", "#c-email");
+        assert(em && em.style.display !== "none" && /test@exemple\.fr/.test(em.textContent), "e-mail non affiché");
+        assertEq(q("index.html", "#c-addr1").textContent, "1 rue des Tests");
+        assertEq(qa("index.html", "#c-socials .social-ic").length, 3, "icônes réseaux (insta+fb+wa)");
+        await loadPage("admin.html"); await unlockAdmin();
+        ["cf-phone", "cf-email", "cf-addr1", "cf-addr2", "cf-ig", "cf-fb", "cf-wa"].forEach(function (id) { q("admin.html", "#" + id).value = ""; });
+        q("admin.html", "#cf-save").click(); await wait(150);
+      } },
+    { id: "FIELD-PROD-01", group: "i18n & champs", title: "Formulaire recette : chaque champ se reflète dans le tableau", run: async function () {
+        await loadPage("admin.html"); await unlockAdmin();
+        q("admin.html", "#btn-add").click(); await wait(150);
+        q("admin.html", "#f-name").value = "FIELD TEST";
+        q("admin.html", "#f-cat").value = "tartes";
+        q("admin.html", "#f-price").value = "3,33 €";
+        q("admin.html", "#f-ing").value = "ingrédient de test";
+        qa("admin.html", "#f-allerg input")[0].checked = true;
+        q("admin.html", "#f-badge").value = "best";
+        q("admin.html", "#form-save").click(); await wait(250);
+        var row = qa("admin.html", "#prod-rows tr").filter(function (r) { return /FIELD TEST/.test(r.textContent); })[0];
+        assert(row, "ligne introuvable");
+        assert(/3,33 €/.test(row.textContent), "prix non reflété");
+        assert(/Tartes & flans/.test(row.textContent), "catégorie non reflétée");
+        assert(/Best-seller/.test(row.textContent), "badge non reflété");
+        win("admin.html").confirm = function () { return true; };
+        row.querySelector("[data-del]").click(); await wait(200);
+        assert(!/FIELD TEST/.test(q("admin.html", "#prod-rows").textContent), "suppression échouée");
+      } },
+    { id: "FIELD-REV-01", group: "i18n & champs", title: "Avis : ajout, reflet sur l'accueil (étoiles + texte), suppression", run: async function () {
+        await loadPage("admin.html"); await unlockAdmin();
+        q("admin.html", "#rev-add").click(); await wait(150);
+        q("admin.html", "#rv-name").value = "FIELD REV";
+        q("admin.html", "#rv-date").value = "01/01/2026";
+        q("admin.html", "#rv-stars").value = "4";
+        q("admin.html", "#rv-text").value = "Avis de test très ".repeat(30);
+        q("admin.html", "#rev-save").click(); await wait(200);
+        assert(/FIELD REV/.test(q("admin.html", "#rev-admin-list").textContent), "avis non listé");
+        await loadPage("index.html");
+        var card = qa("index.html", ".review-card").filter(function (c) { return /FIELD REV/.test(c.textContent); })[0];
+        assert(card, "avis absent de l'accueil");
+        assert(/★★★★/.test(card.textContent) && !/★★★★★/.test(card.textContent.replace("★★★★ ", "")), "4 étoiles non rendues");
+        await loadPage("admin.html"); await unlockAdmin();
+        win("admin.html").confirm = function () { return true; };
+        var row = qa("admin.html", "#rev-admin-list > div").filter(function (r) { return /FIELD REV/.test(r.textContent); })[0];
+        row.querySelector("[data-revdel]").click(); await wait(200);
+        assert(!/FIELD REV/.test(q("admin.html", "#rev-admin-list").textContent), "suppression avis échouée");
+      } },
+    { id: "EXP-01", group: "i18n & champs", title: "Export/import v2 : TOUTES les personnalisations survivent", run: async function () {
+        window.Store.upsert({ id: "exp-mark", name: "EXP MARK", cat: "entremets", ing: "x", price: "1 €", allerg: [], badge: null });
+        var cfg = JSON.parse(localStorage.getItem("atelier-m:config:v1") || "{}");
+        cfg.content = { "h-title": "TITRE EXP" }; cfg.updatedAt = 123;
+        localStorage.setItem("atelier-m:config:v1", JSON.stringify(cfg));
+        localStorage.setItem("atelier-m:photos:v1", JSON.stringify(["data:image/jpeg;base64,AAAA"]));
+        localStorage.setItem("atelier-m:reviews:v1", JSON.stringify([{ id: "x9", name: "EXP REV", date: "01/01/2026", stars: 5, text: "y", photos: [] }]));
+        var json = window.Store.exportJSON();
+        var parsed = JSON.parse(json);
+        assertEq(parsed.version, 2, "version export");
+        assertEq(parsed.config.content["h-title"], "TITRE EXP", "config dans l'export");
+        assertEq(parsed.produits.filter(function (p) { return p.id === "exp-mark"; }).length, 1, "produit dans l'export");
+        assertEq(parsed.reviews.length, 1, "avis dans l'export");
+        ["atelier-m:produits:v1", "atelier-m:config:v1", "atelier-m:photos:v1", "atelier-m:reviews:v1"].forEach(function (k) { localStorage.removeItem(k); });
+        window.Store.importJSON(json);
+        assertEq(window.Store.all().filter(function (p) { return p.id === "exp-mark"; }).length, 1, "produit restauré");
+        assertEq(JSON.parse(localStorage.getItem("atelier-m:config:v1")).content["h-title"], "TITRE EXP", "config restaurée");
+        assertEq(JSON.parse(localStorage.getItem("atelier-m:photos:v1")).length, 1, "photos restaurées");
+        assertEq(JSON.parse(localStorage.getItem("atelier-m:reviews:v1")).length, 1, "avis restaurés");
+        window.Store.remove("exp-mark");
+        ["atelier-m:config:v1", "atelier-m:photos:v1", "atelier-m:reviews:v1"].forEach(function (k) { localStorage.removeItem(k); });
+      } },
+    { id: "EXP-02", group: "i18n & champs", title: "Rétro-compatibilité : import v1 (produits seuls) accepté", run: async function () {
+        var sum = window.Store.importJSON('{"produits":[{"name":"V1 ONLY"}]}');
+        assertEq(sum.produits, 1, "nb importé v1");
+        assertEq(window.Store.all().length, 1, "catalogue v1");
+        window.Store.reset();
+        assertEq(window.Store.all().length, 21, "reset après v1");
+      } },
+
     /* ===== LOGOS (régression : xmlns corrompu = logos invisibles) ===== */
     { id: "LOGO-01", group: "Logos", title: "logo.svg : namespace SVG valide + décodage", run: async function () {
         var txt = await (await fetch("../assets/img/logo.svg?v=2")).text();
@@ -533,7 +657,7 @@
     { id: "API-03", group: "API", title: "exportJSON : schéma {app, version, produits}", run: async function () {
         var data = JSON.parse(window.Store.exportJSON());
         assertEq(data.app, "atelier-m", "app");
-        assertEq(data.version, 1, "version");
+        assertEq(data.version, 2, "version");
         assertEq(data.produits.length, window.Store.all().length, "produits");
       } },
     { id: "API-04", group: "API", title: "importJSON : refus du garbage", run: async function () {

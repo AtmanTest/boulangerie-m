@@ -334,7 +334,9 @@ h3 { font-size: 1.3rem; }
 .admin-head p { margin: .3rem 0 0; opacity: .75; }
 .admin-head .wrap.ah-flex { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1.2rem; }
 .ah-left { flex: 1 1 420px; min-width: 0; }
-.admin-actions-top { display: flex; gap: .6rem; flex-wrap: wrap; flex: none; align-items: center; }
+.admin-actions-top { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center;
+                      flex: 0 1 auto; min-width: 0; max-width: 100%; }
+@media (max-width: 560px) { .ah-flex { flex-direction: column; align-items: stretch; } }
 
 /* champs de contenu (admin) : valeur validée en gris via placeholder */
 #content-fields .field label { display: flex; justify-content: space-between; gap: .8rem; align-items: baseline; }
@@ -561,11 +563,13 @@ table.prods .psub { color: var(--ink-soft); font-size: .8rem; max-width: 34ch; d
 .gal-count { font: 800 .78rem var(--fb); color: var(--terra-deep); background: rgba(184,112,80,.12); border-radius: 999px; padding: .3rem .8rem; }
 .gal-hint { margin: .5rem 0 .8rem; font-size: .8rem; color: var(--soft, #6B4A3A); }
 .gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .6rem;
-            overflow-y: auto; overscroll-behavior: contain; max-height: 56vh; padding: .2rem; border-radius: var(--r-md);
-            background: var(--cream); scrollbar-width: thin; }
+            overflow-y: auto; overscroll-behavior: contain; flex: 0 0 auto; height: 56vh;
+            padding: .2rem;
+            border-radius: var(--r-md); background: var(--cream); scrollbar-width: thin; }
 .gal-item { position: relative; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 12px; overflow: hidden;
-            transition: transform .25s ease, box-shadow .25s ease; }
-.gal-item img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+            transition: transform .25s ease, box-shadow .25s ease; min-height: 120px; }
+.gal-item img { width: 100%; aspect-ratio: 1 / 1; min-height: 120px; object-fit: cover; display: block;
+                transition: transform .35s cubic-bezier(.2,.7,.2,1); background: var(--sand); }
 .gal-item:hover { transform: scale(1.06); box-shadow: var(--shadow-2); z-index: 2; }
 .gal-item:hover img { transform: scale(1.14); }
 .gal-item .check { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%;
@@ -581,3 +585,23 @@ table.prods .psub { color: var(--ink-soft); font-size: .8rem; max-width: 34ch; d
 .lang-sw { border: 2px solid var(--line); background: transparent; border-radius: 999px; padding: .35rem .85rem;
            font: 800 .78rem var(--fb); color: var(--ink); cursor: pointer; transition: .2s; letter-spacing: .06em; }
 .lang-sw:hover { border-color: var(--terra); color: var(--terra-deep); transform: translateY(-1px); }
+
+/* ---------- responsive : petits écrans (objectif 3) ---------- */
+@media (max-width: 560px) {
+  .foot-grid { grid-template-columns: 1fr; }
+  .float-tag { display: none; }
+  .hero-badge-row { flex-direction: column; align-items: flex-start; gap: .9rem; }
+  .sticker { width: 104px; height: 104px; font-size: .7rem; }
+  .field-row { grid-template-columns: 1fr; }
+  .kpi b { font-size: 1.6rem; }
+  .gal-box { padding: 1rem; }
+  .gal-box footer { flex-wrap: wrap; }
+  .admin-head { padding-bottom: 4.6rem; }
+  .panel { padding: 1.1rem; }
+  .label-stage { gap: 1rem; }
+}
+@media (max-width: 400px) {
+  .head-in { padding: 0 12px; }
+  .wm-m { font-size: 1.7rem; }
+  .btn { padding: .7rem 1.1rem; font-size: .88rem; }
+}

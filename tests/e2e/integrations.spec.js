@@ -3,6 +3,8 @@ const { test, expect } = require('@playwright/test');
 
 test.describe('Intégrations & API', () => {
   test('INTEG-01 ajout admin ⇄ carte publique', async ({ page }) => {
+    await page.goto('/index.html');
+    await page.waitForFunction(() => window.Store && typeof window.Store.upsert === 'function', { timeout: 10000 });
     const n = await page.evaluate(() => {
       window.Store.upsert({ id: 'integ-1', name: 'TEST INTEG', cat: 'entremets', ing: 'x', price: '1 €', allerg: [], badge: null });
       return window.Store.all().length;
@@ -55,7 +57,7 @@ test.describe('Intégrations & API', () => {
       const list = window.Store.all();
       const schemaOk = list.every((p) => p.id && p.name && p.cat && typeof p.price === 'string' && Array.isArray(p.allerg));
       const data = JSON.parse(window.Store.exportJSON());
-      const exportOk = data.app === 'atelier-m' && data.version === 1 && Array.isArray(data.produits);
+      const exportOk = data.app === 'atelier-m' && data.version >= 2 && Array.isArray(data.produits);
       let threw = 0;
       try { window.Store.importJSON('{corrompu'); } catch (e) { threw++; }
       try { window.Store.importJSON('{"produits":[]}'); } catch (e) { threw++; }

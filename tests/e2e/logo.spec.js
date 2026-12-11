@@ -27,7 +27,7 @@ test.describe('Logos', () => {
   test('LOGO-02 vitrine : logo du footer rendu', async ({ page }) => {
     await page.goto('/index.html');
     const img = page.locator('.foot-logo');
-    await expect(img).toHaveAttribute('src', /logo\.svg$/);
+    await expect(img).toHaveAttribute('src', /logo\.svg(\?.*)?$/);
     const box = await img.boundingBox();
     expect(box.width).toBeGreaterThan(40);
     const ok = await img.evaluate((el) => el.complete && el.naturalWidth > 0);
@@ -53,7 +53,7 @@ test.describe('Logos', () => {
   test('LOGO-04 admin : logo du verrou rendu', async ({ page }) => {
     await page.goto('/admin.html');
     const img = page.locator('#lock img');
-    await expect(img).toHaveAttribute('src', /logo\.svg$/);
+    await expect(img).toHaveAttribute('src', /logo\.svg(\?.*)?$/);
     const ok = await img.evaluate((el) => el.complete && el.naturalWidth > 0);
     expect(ok).toBe(true);
   });

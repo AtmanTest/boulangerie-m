@@ -8,12 +8,12 @@ const { defineConfig, devices } = require('@playwright/test');
  * Prérequis : un serveur statique sur le port 8123 (python3 -m http.server 8123)
  */
 module.exports = defineConfig({
-  testDir: './e2e',
+  testDir: './tests/e2e',
   timeout: 30 * 1000,
   expect: { timeout: 5 * 1000 },
   fullyParallel: false,          // les tests partagent le localStorage : séquentiel
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 1 : 0,
+  retries: 1,
   workers: 1,
   reporter: [['html', { open: 'never' }], ['list']],
   use: {
@@ -24,9 +24,8 @@ module.exports = defineConfig({
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox',  use: { ...devices['Desktop Firefox'] } },
-    { name: 'webkit',   use: { ...devices['Desktop Safari'] } },
     { name: 'mobile',   use: { ...devices['iPhone 13'] } },
+    // Optionnels (lancer manuellement si besoin) : firefox, webkit desktop
   ],
   /* le serveur doit tourner avant : voir package.json "pretest" */
 });

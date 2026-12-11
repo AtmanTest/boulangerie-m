@@ -209,6 +209,8 @@
   function initStats() {
     var stats = readLS("atelier-m:config:v1", {}).stats;
     if (!Array.isArray(stats)) return;
+    var empty = stats.every(function (s) { return !s || (!String(s.value || "").trim() && !String(s.label || "").trim()); });
+    if (empty) return; // tout vide = on garde les défauts du site
     stats.slice(0, 4).forEach(function (s, i) {
       var v = document.getElementById("s" + (i + 1) + "v");
       var l = document.getElementById("s" + (i + 1) + "l");

@@ -3,9 +3,17 @@ const { test, expect } = require('@playwright/test');
 
 async function unlock(page) {
   await page.goto('/admin.html');
-  await page.fill('#lock input', '1234');
-  await page.click('#lock button');
-  await expect(page.locator('#lock')).toBeHidden();
+  if (await page.locator('#lock').isHidden()) return; // session déjà déverrouillée (reload)
+  for (let i = 0; i < 3; i++) {
+    await page.fill('#lock input', '1234');
+    await page.click('#lock button');
+    try {
+      await expect(page.locator('#lock')).toBeHidden({ timeout: 3000 });
+      return;
+    } catch (e) { /* race d'hydratation : on réessaie */ }
+  }
+  await page.evaluate(() => document.querySelector('#lock button').click());
+  await expect(page.locator('#lock')).toBeHidden({ timeout: 5000 });
 }
 
 test.describe('Galerie (picker admin)', () => {

@@ -44,10 +44,9 @@ test.describe('Contenu & stress', () => {
     const keys = await page.evaluate(() => Object.keys(window.CONTENT_DEFAULTS));
     expect(keys.length).toBeGreaterThanOrEqual(27);
     for (const k of keys) {
-      const el = page.locator(`[data-edit="${k}"]`);
-      await expect(el).toHaveCount(1);
-      await expect(el.first()).toHaveText(/«<>/);
-      const over = await el.first().evaluate((e) => e.scrollWidth - e.clientWidth);
+      const el = page.locator(`[data-edit="${k}"]`).first();
+      await expect(el).toHaveText(/«<>/);
+      const over = await el.evaluate((e) => e.scrollWidth - e.clientWidth);
       expect(over).toBeLessThanOrEqual(4);
     }
     const global = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

@@ -163,7 +163,9 @@ test.describe('Page d\'accueil', () => {
 | **Logos (régression)** | 0 | 4 | 0 | 0 | **4** |
 | **Contenu & stress** | 3 | 3 | 3 | 0 | **9** |
 | **Galerie (picker admin)** | 2 | 2 | 2 | 0 | **6** |
-| **TOTAL** | **52** | **47** | **21** | **25** | **145** |
+| **i18n · champs · sauvegarde** | 8 | 4 | 4 | 4 | **20** |
+| **Responsive (objectif 3)** | 3 | 0 | 3 | 0 | **6** |
+| **TOTAL** | **63** | **51** | **28** | **29** | **171** |
 
 ### 3bis. Régression « logos » (ajoutée après incident déc. 2026)
 
@@ -203,6 +205,32 @@ Le bouton « 🖼 Galerie » de l'admin ouvre une modale alimentée par `media/p
 | GALLERY-02 | la grille défile (molette native + doigt via overflow-y), plafond de 3 sélections respecté avec toast, « Annuler » ferme sans écrire |
 
 Où : harness (groupe « Galerie ») + Playwright (`tests/e2e/gallery.spec.js`).
+
+### 3quinquies. i18n FR/EN, champs par champ, sauvegarde complète
+
+| ID | Vérification |
+|---|---|
+| I18N-01 | bascule EN : nav, hero (contenus EN), produits EN, sticky bar ; retour FR intact |
+| I18N-02 | back-office EN : verrou, KPI, en-têtes de table traduits |
+| FIELD-STATS-01 | valeur + suffixe + texte d'un chiffre se répercutent sur l'accueil |
+| FIELD-CONTACT-01 | téléphone, e-mail (rendu conditionnel), adresse, 3 icônes réseaux |
+| FIELD-PROD-01 | chaque champ du formulaire recette se reflète dans le tableau (prix, catégorie, badge) |
+| FIELD-REV-01 | ajout d'avis → reflet accueil (4 étoiles rendues) → suppression |
+| EXP-01 | export v2 contient produits+config+photos+avis ; import après purge : tout revient |
+| EXP-02 | import v1 (produits seuls) toujours accepté, puis reset |
+
+### 3sexies. Responsive (objectif 3)
+
+| ID | Vérification |
+|---|---|
+| RESP-01 | 375 px et 768 px : aucun débordement horizontal sur index / carte / mentions |
+| RESP-02 | 375 px : tableau admin scrollable horizontalement, modale galerie ≤ largeur écran |
+| RESP-03 | 375 px : sticky-cta, burger et sélecteur de langue visibles et cliquables |
+
+### Journal des exécutions
+
+Chaque run global alimente [`tests/RAPPORT.md`](RAPPORT.md) : date, runner, résultats par groupe,
+échecs détaillés. Le cahier reste la référence vivante du projet.
 
 ---
 
