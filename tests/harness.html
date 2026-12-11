@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hub de tests — L'Atelier M</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  :root { --cream:#FAF3E7; --paper:#FFFBF4; --ink:#2A1712; --soft:#6B4A3A; --terra:#B87050; --terra-d:#96522F;
+          --ok:#3E7C4F; --ko:#C03A4B; --skip:#B08D2E; --line:rgba(42,23,18,.12);
+          --fd:"Fraunces",Georgia,serif; --fb:Manrope,-apple-system,system-ui,sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:var(--fb); background:var(--cream); color:var(--ink); }
+  header { background:var(--ink); color:var(--cream); padding:1.6rem clamp(1rem,4vw,2.5rem); }
+  header h1 { font-family:var(--fd); margin:0; font-size:clamp(1.4rem,3vw,2.1rem); }
+  header h1 b { color:var(--terra); }
+  header p { margin:.3rem 0 0; opacity:.7; font-size:.9rem; }
+  .bar { position:sticky; top:0; z-index:50; background:var(--paper); border-bottom:1px solid var(--line);
+         padding:.8rem clamp(1rem,4vw,2.5rem); display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; }
+  .btn { border:0; border-radius:999px; padding:.55rem 1.1rem; font:800 .85rem var(--fb); cursor:pointer;
+         background:var(--terra); color:#fff; transition:.2s; }
+  .btn:hover { background:var(--terra-d); }
+  .btn.ghost { background:transparent; color:var(--ink); border:2px solid var(--line); }
+  .btn.ghost:hover { border-color:var(--terra); color:var(--terra-d); background:transparent; }
+  .btn.danger { background:var(--ko); }
+  .chips { display:flex; gap:.4rem; flex-wrap:wrap; margin-left:auto; }
+  .fchip { border:2px solid var(--line); background:transparent; color:var(--soft); border-radius:999px;
+           padding:.35rem .8rem; font:800 .75rem var(--fb); cursor:pointer; }
+  .fchip.active { background:var(--ink); color:var(--cream); border-color:var(--ink); }
+  .progress { height:8px; background:var(--line); border-radius:99px; overflow:hidden; margin:0 clamp(1rem,4vw,2.5rem); margin-top:.8rem; }
+  .progress > div { height:100%; width:0; background:linear-gradient(90deg,var(--terra),var(--ok)); transition:width .3s; }
+  .kpis { display:flex; gap:.6rem; flex-wrap:wrap; padding:.8rem clamp(1rem,4vw,2.5rem) 0; }
+  .kpi { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:.5rem 1rem; font:800 .8rem var(--fb); }
+  .kpi b { font-size:1.15rem; margin-right:.35rem; }
+  .kpi.ok b { color:var(--ok); } .kpi.ko b { color:var(--ko); } .kpi.sk b { color:var(--skip); }
+  main { padding:1rem clamp(1rem,4vw,2.5rem) 4rem; max-width:1100px; margin:0 auto; }
+  .group { margin-top:1.6rem; }
+  .group h2 { font-family:var(--fd); font-size:1.15rem; margin:0 0 .6rem; display:flex; align-items:center; gap:.6rem; }
+  .group h2::before { content:""; width:26px; height:3px; background:var(--terra); border-radius:2px; }
+  .case { background:var(--paper); border:1px solid var(--line); border-radius:14px; margin-bottom:.55rem; overflow:hidden; }
+  .case-head { display:flex; gap:.7rem; align-items:center; padding:.7rem .9rem; cursor:pointer; }
+  .case-head:hover { background:rgba(184,112,80,.06); }
+  .dot { width:12px; height:12px; border-radius:50%; background:var(--line); flex:none; }
+  .case.pass .dot { background:var(--ok); } .case.fail .dot { background:var(--ko); }
+  .case.skip .dot { background:var(--skip); } .case.running .dot { background:var(--terra); animation:pulse 1s infinite; }
+  @keyframes pulse { 50% { transform:scale(1.35); } }
+  .case-id { font:800 .72rem ui-monospace,monospace; color:var(--terra-d); background:rgba(184,112,80,.12);
+             border-radius:6px; padding:.15rem .45rem; flex:none; }
+  .case-title { flex:1; font-weight:700; font-size:.92rem; }
+  .case-time { font:700 .72rem ui-monospace,monospace; color:var(--soft); flex:none; }
+  .case-body { display:none; padding:0 .9rem .9rem 2.8rem; font-size:.85rem; color:var(--soft); }
+  .case.open .case-body { display:block; }
+  .case-body pre { background:var(--ink); color:#F5D9C9; padding:.8rem 1rem; border-radius:10px; overflow-x:auto;
+                   font-size:.78rem; line-height:1.5; white-space:pre-wrap; }
+  .case-body .manual-actions { display:flex; gap:.5rem; margin-top:.5rem; }
+  footer { text-align:center; color:var(--soft); font-size:.8rem; padding:2rem; }
+  #stage { position:absolute; left:-20000px; top:0; width:1280px; height:900px; border:0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🥐 Hub de tests — <b>L'Atelier M</b></h1>
+  <p>Tous les cas fonctionnels, composants, intégrations et API — sans aucune dépendance. Ouvrez ce hub depuis le serveur du site (même origine).</p>
+</header>
+
+<div class="bar">
+  <button class="btn" id="run-all">▶ Lancer tous les tests</button>
+  <button class="btn ghost" id="run-failed">↻ Rejouer les échecs</button>
+  <button class="btn ghost" id="reset-ui">⟲ Réinitialiser</button>
+  <button class="btn ghost" id="export-md">⬇ Rapport Markdown</button>
+  <label style="display:flex;align-items:center;gap:.4rem;font:700 .8rem var(--fb);color:var(--soft)">
+    <input type="checkbox" id="destructive"> mode destructif (reset, config…)
+  </label>
+  <div class="chips" id="filters"></div>
+</div>
+<div class="progress"><div id="prog"></div></div>
+<div class="kpis">
+  <span class="kpi"><b id="k-total">0</b>cas</span>
+  <span class="kpi ok"><b id="k-pass">0</b>réussis</span>
+  <span class="kpi ko"><b id="k-fail">0</b>échoués</span>
+  <span class="kpi sk"><b id="k-skip">0</b>ignorés</span>
+</div>
+
+<main id="cases"></main>
+<footer>Harness v1 — décembre 2026 · plan détaillé : <code>tests/PLAN-DE-TEST.md</code> · E2E Playwright : <code>tests/e2e/</code></footer>
+
+<iframe id="stage" aria-hidden="true" tabindex="-1"></iframe>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/store.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- utilitaires ---------- */
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var stage = document.getElementById("stage");
+
+  function loadPage(name) {
+    return new Promise(function (resolve, reject) {
+      var url = "../" + name + "?_=" + Date.now();
+      stage.onload = function () {
+        stage.onload = null;
+        setTimeout(function () { resolve(stage); }, 350);
+      };
+      stage.onerror = function () { reject(new Error("chargement impossible : " + name)); };
+      stage.src = url;
+    });
+  }
+
+  function doc(name) { return stage.contentDocument; }
+  function win(name) { return stage.contentWindow; }
+  function q(name, sel) { return doc(name).querySelector(sel); }
+  function qa(name, sel) { return Array.prototype.slice.call(doc(name).querySelectorAll(sel)); }
+  function txt(name, sel) { var e = q(name, sel); return e ? e.textContent.trim() : null; }
+
+  function unlockAdmin() {
+    var lock = q("admin.html", "#lock");
+    if (!lock || lock.hidden) return Promise.resolve();
+    lock.querySelector("input").value = "1234";
+    lock.querySelector("button").click();
+    return wait(400);
+  }
+
+  function assert(cond, msg) { if (!cond) throw new Error(msg || "assertion échouée"); }
+  function assertEq(a, b, msg) { if (a !== b) throw new Error((msg || "valeur inattendue") + " : reçu « " + a + " », attendu « " + b + " »"); }
+
+  /* ---------- registre des cas ---------- */
+  var CASES = [
+    /* ===== INDEX ===== */
+    { id: "HOME-01", group: "Accueil", title: "La page charge et titre correct", run: async function () {
+        await loadPage("index.html");
+        assert(/L'Atelier M/.test(doc("index.html").title), "titre de page");
+        assert(q("index.html", "h1"), "h1 absent");
+      } },
+    { id: "HOME-02", group: "Accueil", title: "Les 4 chiffres s'animent avec des valeurs", run: async function () {
+        await wait(1600);
+        ["s1v", "s2v", "s3v", "s4v"].forEach(function (id) {
+          var t = txt("index.html", "#" + id);
+          assert(t && /[0-9]/.test(t), id + " sans valeur numérique (« " + t + " »)");
+        });
+      } },
+    { id: "HOME-03", group: "Accueil", title: "La pièce du jour est tirée au sort", run: async function () {
+        var t = txt("index.html", "#mystery-name");
+        assert(t && t !== "…" && t.length > 2, "pièce du jour non renseignée");
+      } },
+    { id: "HOME-04", group: "Accueil", title: "6 cartes produit dans « Nos stars »", run: async function () {
+        assertEq(qa("index.html", "#stars-grid .pcard").length, 6, "nb de stars");
+      } },
+    { id: "HOME-05", group: "Accueil", title: "Section « La maison » : 3 images chargées", run: async function () {
+        var imgs = qa("index.html", "#maison .photo-tile img");
+        assertEq(imgs.length, 3, "nb d'images");
+        for (var i = 0; i < imgs.length; i++) {
+          if (!imgs[i].complete || imgs[i].naturalWidth === 0) throw new Error("image " + (i + 1) + " non chargée");
+        }
+      } },
+    { id: "HOME-06", group: "Accueil", title: "6 avis Google affichés", run: async function () {
+        assertEq(qa("index.html", "#review-grid .review-card").length, 6, "nb d'avis");
+        assert(qa("index.html", "#review-grid .stars").every(function (s) { return /★/.test(s.textContent); }), "étoiles manquantes");
+      } },
+    { id: "HOME-07", group: "Accueil", title: "« Lire la suite » ouvre et referme", run: async function () {
+        var btn = q("index.html", ".review-more");
+        if (!btn) throw new Error("aucun avis long : bouton absent (données modifiées ?)");
+        var p = doc("index.html").getElementById(btn.getAttribute("data-t"));
+        btn.click(); await wait(60);
+        assert(p.classList.contains("open"), "non ouvert après clic");
+        btn.click(); await wait(60);
+        assert(!p.classList.contains("open"), "non refermé au 2e clic");
+      } },
+    { id: "HOME-08", group: "Accueil", title: "Carte à tampons : 10 tampons, 10e offert", run: async function () {
+        var st = qa("index.html", ".stamp");
+        assertEq(st.length, 10, "nb de tampons");
+        assert(st[9].classList.contains("free"), "le 10e n'est pas marqué « offert »");
+      } },
+    { id: "HOME-09", group: "Accueil", title: "Contact : téléphone cliquable + adresse", run: async function () {
+        var ph = q("index.html", "#c-phone");
+        assert(/^tel:/.test(ph.getAttribute("href")), "href téléphone");
+        assert((txt("index.html", "#c-addr1") || "").length > 5, "adresse ligne 1 vide");
+      } },
+    { id: "HOME-10", group: "Accueil", title: "Confort : ≥ 3 mentions (cappuccino, prises, sièges)", run: async function () {
+        assert(qa("index.html", ".comfort span").length >= 3, "mentions confort manquantes");
+      } },
+
+    /* ===== CARTE ===== */
+    { id: "CARTE-01", group: "Carte", title: "Toutes les recettes affichées", run: async function () {
+        await loadPage("carte.html");
+        var n = qa("carte.html", "#carte-grid .pcard").length;
+        assertEq(n, window.Store.all().length, "nb de cartes vs Store");
+      } },
+    { id: "CARTE-02", group: "Carte", title: "La recherche filtre en direct", run: async function () {
+        var input = q("carte.html", "#q");
+        input.value = "fraise";
+        input.dispatchEvent(new win("carte.html").Event("input", { bubbles: true }));
+        await wait(150);
+        var cards = qa("carte.html", "#carte-grid .pcard");
+        assert(cards.length > 0 && cards.length < window.Store.all().length, "filtre trop large ou vide");
+        cards.forEach(function (c) {
+          assert(/fraise/i.test(c.textContent), "carte hors filtre : " + c.querySelector("h3").textContent);
+        });
+        input.value = ""; input.dispatchEvent(new win("carte.html").Event("input", { bubbles: true }));
+      } },
+    { id: "CARTE-03", group: "Carte", title: "Les pills de catégorie filtrent", run: async function () {
+        var expected = window.Store.all().filter(function (p) { return p.cat === "partager"; }).length;
+        q("carte.html", '.pill[data-cat="partager"]').click();
+        await wait(120);
+        assertEq(qa("carte.html", "#carte-grid .pcard").length, expected, "nb après filtre « À partager »");
+        q("carte.html", '.pill[data-cat="all"]').click();
+      } },
+    { id: "CARTE-04", group: "Carte", title: "Le compteur de résultats se met à jour", run: async function () {
+        var note = txt("carte.html", "#count-note");
+        assert(/[0-9]+ recette/.test(note || ""), "compteur absent : « " + note + " »");
+      } },
+    { id: "CARTE-05", group: "Carte", title: "Chaque fiche porte ses allergènes", run: async function () {
+        var first = q("carte.html", "#carte-grid .pcard");
+        assert(first.querySelector(".chips"), "pas de puces allergènes");
+      } },
+
+    /* ===== ADMIN ===== */
+    { id: "ADMIN-01", group: "Admin", title: "Verrou : mauvais code refusé, 1234 ouvre", run: async function () {
+        await loadPage("admin.html");
+        var lock = q("admin.html", "#lock");
+        assert(lock && !lock.hidden, "verrou non affiché");
+        lock.querySelector("input").value = "0000";
+        lock.querySelector("button").click(); await wait(150);
+        assert(!lock.hidden, "mauvais code accepté !");
+        assert(/incorrect/i.test(lock.querySelector(".err").textContent), "message d'erreur absent");
+        lock.querySelector("input").value = "1234";
+        lock.querySelector("button").click(); await wait(400);
+        assert(lock.hidden, "bon code refusé !");
+      } },
+    { id: "ADMIN-02", group: "Admin", title: "Tableau et KPI alignés sur le Store", run: async function () {
+        await unlockAdmin();
+        var rows = qa("admin.html", "#prod-rows tr").length;
+        var kpi = parseInt(txt("admin.html", "#kpi-total"), 10);
+        assertEq(rows, window.Store.all().length, "lignes vs Store");
+        assertEq(kpi, window.Store.all().length, "KPI vs Store");
+      } },
+    { id: "ADMIN-03", group: "Admin", title: "Ajouter une recette : formulaire → tableau → KPI", run: async function () {
+        await unlockAdmin();
+        var before = window.Store.all().length;
+        q("admin.html", "#btn-add").click(); await wait(150);
+        q("admin.html", "#f-name").value = "TEST HARNESS";
+        q("admin.html", "#f-price").value = "1,00 €";
+        q("admin.html", "#f-ing").value = "Ingrédients de test.";
+        q("admin.html", "#form-save").click(); await wait(250);
+        assertEq(window.Store.all().length, before + 1, "Store inchangé après ajout");
+        assertEq(qa("admin.html", "#prod-rows tr").length, before + 1, "tableau inchangé");
+        assertEq(parseInt(txt("admin.html", "#kpi-total"), 10), before + 1, "KPI inchangé");
+        // nettoyage
+        var row = qa("admin.html", "#prod-rows tr").filter(function (r) { return /TEST HARNESS/.test(r.textContent); })[0];
+        row.querySelector("[data-del]").click();
+        await wait(200);
+        assertEq(window.Store.all().length, before, "nettoyage échoué");
+      } },
+    { id: "ADMIN-04", group: "Admin", title: "Modifier une recette se répercute", run: async function () {
+        await unlockAdmin();
+        window.Store.upsert({ id: "test-edit", name: "TEST EDIT", cat: "entremets", ing: "x", price: "1,00 €", allerg: [], badge: null });
+        await wait(150);
+        var row = qa("admin.html", "#prod-rows tr").filter(function (r) { return /TEST EDIT/.test(r.textContent); })[0];
+        row.querySelector("[data-edit]").click(); await wait(150);
+        q("admin.html", "#f-price").value = "2,50 €";
+        q("admin.html", "#form-save").click(); await wait(200);
+        assertEq(window.Store.byId("test-edit").price, "2,50 €", "prix non mis à jour");
+        window.Store.remove("test-edit");
+      } },
+    { id: "ADMIN-05", group: "Admin", title: "Suppression : annuler la confirmation ne supprime pas", run: async function () {
+        await unlockAdmin();
+        var before = window.Store.all().length;
+        window.Store.upsert({ id: "test-del", name: "TEST DEL", cat: "entremets", ing: "x", price: "1 €", allerg: [], badge: null });
+        await wait(150);
+        win("admin.html").confirm = function () { return false; };
+        var row = qa("admin.html", "#prod-rows tr").filter(function (r) { return /TEST DEL/.test(r.textContent); })[0];
+        row.querySelector("[data-del]").click(); await wait(150);
+        assertEq(window.Store.all().length, before + 1, "suppression quand même effectuée !");
+        win("admin.html").confirm = function () { return true; };
+        row.querySelector("[data-del]").click(); await wait(150);
+        assertEq(window.Store.all().length, before, "confirmation ignorée");
+      } },
+    { id: "ADMIN-06", group: "Admin · Étiquettes", title: "Aperçu 85×55 mm + 3 modèles", run: async function () {
+        await unlockAdmin();
+        var label = q("admin.html", "#label-preview .label");
+        assert(label, "aucun aperçu d'étiquette");
+        var w = label.getBoundingClientRect().width;
+        assert(Math.abs(w - 321) <= 4, "largeur " + Math.round(w) + " px ≠ 85 mm (~321 px)");
+        var h = label.getBoundingClientRect().height;
+        assert(Math.abs(h - 208) <= 4, "hauteur " + Math.round(h) + " px ≠ 55 mm (~208 px)");
+        ["m1", "m2", "m3"].forEach(function (m) {
+          q("admin.html", '.pill[data-model="' + m + '"]').click();
+          assert(q("admin.html", "#label-preview .label").classList.contains(m), "classe modèle " + m + " absente");
+        });
+        q("admin.html", '.pill[data-model="m1"]').click();
+      } },
+    { id: "ADMIN-07", group: "Admin · Étiquettes", title: "Bascule « logo en cercle »", run: async function () {
+        await unlockAdmin();
+        q("admin.html", "#btn-cercle").click(); await wait(80);
+        assert(q("admin.html", "#label-preview .l-head.cercle"), "cercle absent après clic");
+        q("admin.html", "#btn-cercle").click(); await wait(80);
+        assert(!q("admin.html", "#label-preview .l-head.cercle"), "cercle présent après 2e clic");
+      } },
+    { id: "ADMIN-08", group: "Admin · Étiquettes", title: "Position du logo selon les modèles (pas de chevauchement)", run: async function () {
+        await unlockAdmin();
+        function geo(model) {
+          q("admin.html", '.pill[data-model="' + model + '"]').click();
+          var head = q("admin.html", "#label-preview .l-head").getBoundingClientRect();
+          var lab = q("admin.html", "#label-preview .label").getBoundingClientRect();
+          var name = q("admin.html", "#label-preview .l-name").getBoundingClientRect();
+          return { head: head, lab: lab, name: name };
+        }
+        var g1 = geo("m1");
+        assert(g1.head.top - g1.lab.top < 20 && g1.head.right > g1.lab.right - 30, "m1 : logo pas en haut à droite");
+        var g2 = geo("m2");
+        assert(g2.head.bottom > g2.lab.bottom - 25, "m2 : logo pas en bas");
+        var g3 = geo("m3");
+        assert(g3.head.bottom > g3.lab.bottom - 25, "m3 : logo pas en bas");
+        // le nom ne doit jamais sortir de l'étiquette
+        ["m1", "m2", "m3"].forEach(function (m) {
+          var g = geo(m);
+          assert(g.name.right <= g.lab.right + 1, m + " : nom qui déborde");
+        });
+        q("admin.html", '.pill[data-model="m1"]').click();
+      } },
+    { id: "ADMIN-09", group: "Admin", title: "Gestion des avis : liste + édition", run: async function () {
+        await unlockAdmin();
+        var rows = qa("admin.html", "#rev-admin-list > div").length;
+        assert(rows >= 1, "aucun avis listé");
+        q("admin.html", "#rev-admin-list [data-rev]").click(); await wait(150);
+        var dr = q("admin.html", "#rev-drawer");
+        assert(dr.classList.contains("open"), "tiroir avis non ouvert");
+        assert(q("admin.html", "#rv-name").value.length > 0, "nom non pré-rempli");
+        q("admin.html", "#rev-cancel").click();
+      } },
+    { id: "ADMIN-10", group: "Admin", destructive: true, title: "Reset : double confirmation exigée", run: async function () {
+        await unlockAdmin();
+        var calls = 0;
+        win("admin.html").confirm = function () { calls++; return true; };
+        q("admin.html", "#btn-reset").click(); await wait(250);
+        assertEq(calls, 2, "nombre de confirmations : " + calls + " (attendu 2)");
+        assertEq(window.Store.all().length, 21, "après reset : " + window.Store.all().length + " recettes");
+      } },
+    { id: "ADMIN-11", group: "Admin", manual: true, title: "Upload de 3 photos perso (redimensionnement auto)",
+      steps: "Ouvrir l'admin → panneau « Photos perso & avis » → ajouter 3 images > 1600 px → vérifier aperçu + retour sur l'accueil (section « La maison »)." },
+    { id: "ADMIN-12", group: "Admin", manual: true, title: "Impression PDF étiquette 85×55 mm",
+      steps: "Admin → « 🖨 Imprimer cette étiquette » → destination PDF → vérifier 1 page de 85×55 mm, aucune page blanche." },
+
+    /* ===== COMPOSANTS ===== */
+    { id: "COMP-01", group: "Composants", title: "Carte produit : prix « à compléter » stylé", run: async function () {
+        await loadPage("carte.html");
+        var pending = window.Store.all().filter(function (p) { return /à compléter/i.test(p.price); });
+        if (!pending.length) return; // rien à tester
+        var cards = qa("carte.html", "#carte-grid .pcard");
+        var found = cards.some(function (c) { return c.querySelector(".price.pending"); });
+        assert(found, "aucun badge « prix à venir » visible");
+      } },
+    { id: "COMP-02", group: "Composants", title: "Badges best / saison / nouveau / à compléter", run: async function () {
+        await loadPage("carte.html");
+        var flags = qa("carte.html", ".flag").map(function (f) { return f.className; });
+        ["best", "saison", "nouveau"].forEach(function (b) {
+          if (window.Store.all().some(function (p) { return p.badge === b; })) {
+            assert(flags.some(function (c) { return c.indexOf(b) >= 0; }), "badge " + b + " absent");
+          }
+        });
+      } },
+    { id: "COMP-03", group: "Composants", title: "Étiquette : structure des 3 modèles", run: async function () {
+        await unlockAdmin();
+        function parts(model) {
+          q("admin.html", '.pill[data-model="' + model + '"]').click();
+          var l = q("admin.html", "#label-preview .label");
+          return { name: l.querySelector(".l-name"), rule: l.querySelector(".l-rule"),
+                   ing: l.querySelector(".l-ing"), price: l.querySelector(".l-price"),
+                   all: l.querySelector(".l-all"), head: l.querySelector(".l-head") };
+        }
+        ["m1", "m2", "m3"].forEach(function (m) {
+          var p = parts(m);
+          assert(p.name && p.rule && p.ing && p.price && p.all && p.head, m + " : élément manquant");
+          assert(/^Allergènes/.test(p.all.textContent), m + " : allergènes");
+        });
+        var p2 = parts("m2");
+        assertEq(getComputedStyle(p2.name).textAlign, "left", "m2 : nom pas à gauche");
+        assertEq(getComputedStyle(p2.price).textAlign, "right", "m2 : prix pas à droite");
+        q("admin.html", '.pill[data-model="m1"]').click();
+      } },
+
+    /* ===== API (Store / localStorage) ===== */
+    { id: "API-01", group: "API", title: "Store.all() : schéma des produits", run: async function () {
+        var list = window.Store.all();
+        assert(list.length >= 21, "moins de 21 recettes : " + list.length);
+        list.forEach(function (p) {
+          assert(p.id && p.name && p.cat && typeof p.price === "string", "champ manquant : " + JSON.stringify(p).slice(0, 60));
+          assert(Array.isArray(p.allerg), "allerg non tableau : " + p.name);
+        });
+      } },
+    { id: "API-02", group: "API", title: "slugify : accents, ponctuation, unicité", run: async function () {
+        assertEq(window.Store.slugify("Tarte Fraise !", []), "tarte-fraise", "slug basique");
+        assertEq(window.Store.slugify("Déjà", ["déjà"]), "déjà-2", "unicité");
+      } },
+    { id: "API-03", group: "API", title: "exportJSON : schéma {app, version, produits}", run: async function () {
+        var data = JSON.parse(window.Store.exportJSON());
+        assertEq(data.app, "atelier-m", "app");
+        assertEq(data.version, 1, "version");
+        assertEq(data.produits.length, window.Store.all().length, "produits");
+      } },
+    { id: "API-04", group: "API", title: "importJSON : refus du garbage", run: async function () {
+        var threw = 0;
+        try { window.Store.importJSON("{corrompu"); } catch (e) { threw++; }
+        try { window.Store.importJSON('{"produits":[]}'); } catch (e) { threw++; }
+        assertEq(threw, 2, "les import invalides auraient dû lever une erreur");
+      } },
+    { id: "API-05", group: "API", title: "Catégories et badges libellés", run: async function () {
+        assertEq(window.Store.catLabel("partager"), "À partager · 25 cm", "catLabel");
+        assertEq(window.Store.badgeLabel("best"), "Best-seller", "badgeLabel");
+      } },
+
+    /* ===== INTÉGRATIONS ===== */
+    { id: "INTEG-01", group: "Intégrations", title: "Ajout admin ⇄ carte publique", run: async function () {
+        var n = window.Store.all().length;
+        window.Store.upsert({ id: "integ-1", name: "TEST INTEG", cat: "entremets", ing: "x", price: "1 €", allerg: [], badge: null });
+        await loadPage("carte.html");
+        assertEq(qa("carte.html", "#carte-grid .pcard").length, n + 1, "carte publique pas à jour");
+        window.Store.remove("integ-1");
+        await loadPage("carte.html");
+        assertEq(qa("carte.html", "#carte-grid .pcard").length, n, "nettoyage pas répercuté");
+      } },
+    { id: "INTEG-02", group: "Intégrations", title: "Config stats ⇄ accueil", run: async function () {
+        var cfg = JSON.parse(localStorage.getItem("atelier-m:config:v1") || "{}");
+        var saved = cfg.stats;
+        cfg.stats = [{ value: "77", suffix: "", label: "recettes de test" }, cfg.stats ? cfg.stats[1] : {}, cfg.stats ? cfg.stats[2] : {}, cfg.stats ? cfg.stats[3] : {}];
+        localStorage.setItem("atelier-m:config:v1", JSON.stringify(cfg));
+        await loadPage("index.html");
+        assertEq(txt("index.html", "#s1v"), "77", "stat 1 non mise à jour");
+        assertEq(txt("index.html", "#s1l"), "recettes de test", "label 1 non mis à jour");
+        if (saved) localStorage.setItem("atelier-m:config:v1", JSON.stringify(Object.assign({}, cfg, { stats: saved })));
+        else localStorage.removeItem("atelier-m:config:v1");
+      } },
+    { id: "INTEG-03", group: "Intégrations", title: "Photos perso ⇄ section « La maison »", run: async function () {
+        var px = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwcJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPDs0NDP/wAALCAABAAEBAREA/8QAFAABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8AmgAA//9k=";
+        localStorage.setItem("atelier-m:photos:v1", JSON.stringify([px, px, px]));
+        await loadPage("index.html");
+        var srcs = qa("index.html", "#maison .photo-tile img").map(function (i) { return i.getAttribute("src"); });
+        assertEq(srcs.filter(function (s) { return s.indexOf("data:") === 0; }).length, 3, "photos perso non appliquées");
+        localStorage.removeItem("atelier-m:photos:v1");
+      } },
+    { id: "INTEG-04", group: "Intégrations", title: "Avis personnalisés ⇄ mur des gourmands", run: async function () {
+        localStorage.setItem("atelier-m:reviews:v1", JSON.stringify([
+          { id: "x1", name: "Test Un", date: "01/01/2026", stars: 5, text: "Avis de test un — court.", photos: [] },
+          { id: "x2", name: "Test Deux", date: "02/01/2026", stars: 4, text: "Avis de test deux — " + "très ".repeat(40), photos: [] }
+        ]));
+        await loadPage("index.html");
+        var cards = qa("index.html", "#review-grid .review-card");
+        assertEq(cards.length, 2, "nb d'avis affichés");
+        assert(/Test Un/.test(cards[0].textContent), "nom absent");
+        assert(q("index.html", ".review-more"), "pas de bouton lire la suite sur l'avis long");
+        localStorage.removeItem("atelier-m:reviews:v1");
+      } },
+    { id: "INTEG-05", group: "Intégrations", title: "Page mentions légales charge sans erreur", run: async function () {
+        await loadPage("mentions-legales.html");
+        assert(/Mentions/.test(doc("mentions-legales.html").title), "titre");
+        assert(q("mentions-legales.html", "#allergenes"), "section allergènes absente");
+      } }
+  ];
+
+  /* ---------- moteur ---------- */
+  var results = {};
+  var filterGroup = "all";
+
+  function render() {
+    var main = document.getElementById("cases");
+    var groups = [];
+    CASES.forEach(function (c) { if (groups.indexOf(c.group) < 0) groups.push(c.group); });
+    main.innerHTML = groups.map(function (g) {
+      var rows = CASES.filter(function (c) { return c.group === g && (filterGroup === "all" || c.group === filterGroup); });
+      if (!rows.length) return "";
+      return '<section class="group"><h2>' + g + "</h2>" + rows.map(function (c) {
+        var r = results[c.id] || { status: "idle" };
+        return '<article class="case ' + r.status + '" data-id="' + c.id + '">' +
+          '<div class="case-head"><span class="dot"></span><span class="case-id">' + c.id + "</span>" +
+          '<span class="case-title">' + c.title + (c.manual ? " · manuel" : "") + (c.destructive ? " · destructif" : "") + "</span>" +
+          '<span class="case-time">' + (r.ms ? r.ms + " ms" : "") + "</span></div>" +
+          '<div class="case-body">' +
+            (c.steps ? "<p>" + c.steps + "</p><div class=\"manual-actions\"><button class=\"btn small\" data-man=\"pass\">✅ Marquer réussi</button><button class=\"btn small danger\" data-man=\"fail\">❌ Marquer échoué</button></div>" : "") +
+            (r.error ? "<pre>" + String(r.error).replace(/</g, "&lt;") + "</pre>" : "") +
+            (r.detail ? "<pre>" + String(r.detail).replace(/</g, "&lt;") + "</pre>" : "") +
+          "</div></article>";
+      }).join("") + "</section>";
+    }).join("");
+    updateKpis();
+  }
+
+  function updateKpis() {
+    var t = 0, p = 0, f = 0, s = 0;
+    CASES.forEach(function (c) {
+      var r = results[c.id];
+      if (!r || r.status === "idle") return;
+      t++;
+      if (r.status === "pass") p++;
+      else if (r.status === "fail") f++;
+      else if (r.status === "skip") s++;
+    });
+    document.getElementById("k-total").textContent = t;
+    document.getElementById("k-pass").textContent = p;
+    document.getElementById("k-fail").textContent = f;
+    document.getElementById("k-skip").textContent = s;
+    var done = CASES.filter(function (c) { return results[c.id] && results[c.id].status !== "idle"; }).length;
+    document.getElementById("prog").style.width = (done / CASES.length * 100) + "%";
+  }
+
+  async function runCase(c) {
+    var el = document.querySelector('.case[data-id="' + c.id + '"]');
+    if (c.manual) { results[c.id] = { status: "skip" }; render(); return; }
+    if (c.destructive && !document.getElementById("destructive").checked) {
+      results[c.id] = { status: "skip", detail: "ignoré : activez le « mode destructif » pour l'exécuter." };
+      render(); return;
+    }
+    results[c.id] = { status: "running" };
+    if (el) { el.className = "case running"; }
+    var t0 = performance.now();
+    try {
+      await c.run();
+      results[c.id] = { status: "pass", ms: Math.round(performance.now() - t0) };
+    } catch (e) {
+      results[c.id] = { status: "fail", ms: Math.round(performance.now() - t0), error: (e && e.message) || String(e) };
+    }
+    render();
+  }
+
+  async function runAll(list) {
+    document.getElementById("run-all").disabled = true;
+    for (var i = 0; i < list.length; i++) {
+      await runCase(list[i]);
+    }
+    document.getElementById("run-all").disabled = false;
+  }
+
+  /* ---------- UI ---------- */
+  var groups = [];
+  CASES.forEach(function (c) { if (groups.indexOf(c.group) < 0) groups.push(c.group); });
+  var filtersEl = document.getElementById("filters");
+  filtersEl.innerHTML = ['<button class="fchip active" data-g="all">Tous (' + CASES.length + ')</button>']
+    .concat(groups.map(function (g) {
+      return '<button class="fchip" data-g="' + g + '">' + g + " (" + CASES.filter(function (c) { return c.group === g; }).length + ")</button>";
+    })).join("");
+  filtersEl.addEventListener("click", function (e) {
+    var b = e.target.closest(".fchip"); if (!b) return;
+    filterGroup = b.getAttribute("data-g");
+    filtersEl.querySelectorAll(".fchip").forEach(function (x) { x.classList.toggle("active", x === b); });
+    render();
+  });
+
+  document.getElementById("cases").addEventListener("click", function (e) {
+    var head = e.target.closest(".case-head");
+    if (head) { head.parentElement.classList.toggle("open"); return; }
+    var m = e.target.closest("[data-man]");
+    if (m) {
+      var id = m.closest(".case").getAttribute("data-id");
+      results[id] = { status: m.getAttribute("data-man") === "pass" ? "pass" : "fail", detail: "verdict manuel" };
+      render();
+    }
+  });
+
+  document.getElementById("run-all").addEventListener("click", function () { runAll(CASES); });
+  document.getElementById("run-failed").addEventListener("click", function () {
+    runAll(CASES.filter(function (c) { return results[c.id] && (results[c.id].status === "fail" || results[c.id].status === "skip"); }));
+  });
+  document.getElementById("reset-ui").addEventListener("click", function () { results = {}; render(); });
+
+  document.getElementById("export-md").addEventListener("click", function () {
+    var lines = ["# Rapport de tests — L'Atelier M", "", "| ID | Groupe | Cas | Résultat | Détail |", "|---|---|---|---|---|"];
+    CASES.forEach(function (c) {
+      var r = results[c.id] || { status: "non lancé" };
+      lines.push("| " + c.id + " | " + c.group + " | " + c.title + " | " + r.status + " | " + String(r.error || r.detail || "").replace(/\|/g, "/") + " |");
+    });
+    var blob = new Blob([lines.join("\n")], { type: "text/markdown" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "rapport-tests-atelier-m.md";
+    a.click();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

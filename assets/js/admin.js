@@ -27,14 +27,17 @@
   }
 
   /* ---------- verrouillage ---------- */
+  function sessionGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function sessionSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+
   function initLock(onUnlock) {
     var lock = document.getElementById("lock");
     if (!lock) return onUnlock();
-    if (sessionStorage.getItem("atelier-m:ok") === "1") { lock.hidden = true; return onUnlock(); }
+    if (sessionGet("atelier-m:ok") === "1") { lock.hidden = true; return onUnlock(); }
     var input = lock.querySelector("input"), err = lock.querySelector(".err");
     function tryOpen() {
       if (input.value.trim() === PIN) {
-        sessionStorage.setItem("atelier-m:ok", "1");
+        sessionSet("atelier-m:ok", "1");
         lock.hidden = true; onUnlock();
       } else {
         err.textContent = "Code incorrect — indice : 1234";
@@ -100,7 +103,7 @@
     var tbody = document.getElementById("prod-rows");
     var list = filtered();
     if (!list.length) {
-      tbody.innerHTML = '<tr><td colspan="5" class="empty-note">Aucune recette — ajoutez-en une ou restaurez les données d'origine.</td></tr>';
+      tbody.innerHTML = "<tr><td colspan=\"5\" class=\"empty-note\">Aucune recette — ajoutez-en une ou restaurez les données d'origine.</td></tr>";
       return;
     }
     tbody.innerHTML = list.map(function (p) {

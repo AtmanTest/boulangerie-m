@@ -1,0 +1,16 @@
+{
+  "name": "boulangerie-m",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Site vitrine + espace admin de L'Atelier M (boulangerie-pâtisserie, Montreuil) — statique, sans build.",
+  "scripts": {
+    "serve": "python3 -m http.server 8123",
+    "test": "npx playwright test --config tests/playwright.config.js",
+    "test:ui": "npx playwright test --ui --config tests/playwright.config.js",
+    "test:headed": "npx playwright test --headed --config tests/playwright.config.js",
+    "report": "npx playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}
