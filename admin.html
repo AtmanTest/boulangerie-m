@@ -158,12 +158,12 @@
   <section class="panel" id="panel-media" aria-label="Photos et avis">
     <p class="eyebrow">Photos perso &amp; avis Google</p>
     <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Vos images, vos <em class="ital">avis</em></h2>
-    <p style="color:var(--ink-soft);max-width:74ch">Jusqu'à <b>3 photos perso</b> (redimensionnement automatique) qui remplacent les images de la section « La maison » de l'accueil. En dessous, la gestion des 6 avis Google affichés, photos clients comprises (3 max, réduites).</p>
+    <p style="color:var(--ink-soft);max-width:74ch">Jusqu'à <b>3 photos</b> qui remplacent les images de la section « La maison » de l'accueil : <b>🖼 Galerie</b> pour choisir parmi les photos du repo (survol = agrandit, clic gauche = case cochée, molette ou doigt = fait défiler, OK = valide) ou <b>📁</b> pour uploader un fichier (redimensionnement automatique). En dessous, la gestion des 6 avis Google affichés, photos clients comprises (3 max, réduites).</p>
 
     <div class="ph-row">
-      <div class="ph-slot"><img id="ph-img-0" alt="Photo perso 1"><div class="ph-actions"><label class="icon-btn">+ Photo 1<input type="file" id="ph-in-0" accept="image/*" hidden></label><button class="icon-btn danger" id="ph-del-0">Retirer</button></div></div>
-      <div class="ph-slot"><img id="ph-img-1" alt="Photo perso 2"><div class="ph-actions"><label class="icon-btn">+ Photo 2<input type="file" id="ph-in-1" accept="image/*" hidden></label><button class="icon-btn danger" id="ph-del-1">Retirer</button></div></div>
-      <div class="ph-slot"><img id="ph-img-2" alt="Photo perso 3"><div class="ph-actions"><label class="icon-btn">+ Photo 3<input type="file" id="ph-in-2" accept="image/*" hidden></label><button class="icon-btn danger" id="ph-del-2">Retirer</button></div></div>
+      <div class="ph-slot"><img id="ph-img-0" alt="Photo perso 1"><div class="ph-actions"><button class="icon-btn" id="gal-open-0" type="button" title="Choisir dans la galerie du repo">🖼 Galerie</button><label class="icon-btn" title="Uploader un fichier (redimensionnement auto)">📁<input type="file" id="ph-in-0" accept="image/*" hidden></label><button class="icon-btn danger" id="ph-del-0">Retirer</button></div></div>
+      <div class="ph-slot"><img id="ph-img-1" alt="Photo perso 2"><div class="ph-actions"><button class="icon-btn" id="gal-open-1" type="button" title="Choisir dans la galerie du repo">🖼 Galerie</button><label class="icon-btn" title="Uploader un fichier (redimensionnement auto)">📁<input type="file" id="ph-in-1" accept="image/*" hidden></label><button class="icon-btn danger" id="ph-del-1">Retirer</button></div></div>
+      <div class="ph-slot"><img id="ph-img-2" alt="Photo perso 3"><div class="ph-actions"><button class="icon-btn" id="gal-open-2" type="button" title="Choisir dans la galerie du repo">🖼 Galerie</button><label class="icon-btn" title="Uploader un fichier (redimensionnement auto)">📁<input type="file" id="ph-in-2" accept="image/*" hidden></label><button class="icon-btn danger" id="ph-del-2">Retirer</button></div></div>
     </div>
 
     <div style="margin-top:1.8rem">
@@ -244,6 +244,24 @@
   </div>
 </div>
 
+<!-- modale galerie : picker de photos du repo -->
+<div class="gal-modal" id="gal-modal" hidden role="dialog" aria-modal="true" aria-label="Galerie de photos L'Atelier M">
+  <div class="gal-veil" id="gal-veil"></div>
+  <div class="gal-box">
+    <header>
+      <h3>Galerie — L'Atelier M</h3>
+      <span id="gal-count" class="gal-count">0 sélectionnée(s)</span>
+      <button class="icon-btn" id="gal-close" type="button" aria-label="Fermer">✕</button>
+    </header>
+    <p class="gal-hint">Survol : agrandit · clic gauche : coche la case · molette ou doigt : fait défiler · 3 maximum · OK valide.</p>
+    <div class="gal-grid" id="gal-grid"></div>
+    <footer>
+      <button class="btn ghost" id="gal-cancel" type="button">Annuler</button>
+      <button class="btn" id="gal-ok" type="button">OK — valider la sélection</button>
+    </footer>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status"></div>
 <div id="print-zone" aria-hidden="true"></div>
 
@@ -257,6 +275,7 @@
 <script src="assets/js/data.js?v=2"></script>
 <script src="assets/js/store.js?v=2"></script>
 <script src="assets/js/main.js?v=2"></script>
+<script src="media/photos/manifest.js?v=2"></script>
 <script src="assets/js/admin.js?v=2"></script>
 </body>
 </html>

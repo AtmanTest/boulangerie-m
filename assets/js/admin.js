@@ -393,6 +393,40 @@
     }
   }
 
+  /* ---------- galerie : picker de photos du repo (media/photos) ---------- */
+  var galSel = [];
+
+  function openGal() {
+    var modal = document.getElementById("gal-modal");
+    var grid = document.getElementById("gal-grid");
+    var photos = window.MEDIA_PHOTOS || [];
+    var current = readLS(K_PH, []) || [];
+    galSel = current.filter(function (x) { return String(x).indexOf("media/photos/") === 0; })
+                    .map(function (x) { return String(x).split("/").pop(); });
+    grid.innerHTML = photos.map(function (m) {
+      var sel = galSel.indexOf(m.file) >= 0;
+      return '<button type="button" class="gal-item' + (sel ? " sel" : "") + '" data-file="' + esc(m.file) + '" title="' + esc(m.alt) + '">' +
+        '<img src="media/photos/' + esc(m.file) + '" alt="' + esc(m.alt) + '" loading="lazy">' +
+        '<span class="check" aria-hidden="true">✓</span></button>';
+    }).join("");
+    updateGalCount();
+    modal.hidden = false;
+  }
+
+  function closeGal() { document.getElementById("gal-modal").hidden = true; }
+
+  function updateGalCount() {
+    document.getElementById("gal-count").textContent = galSel.length + " sélectionnée(s)";
+  }
+
+  function galOk() {
+    var picked = galSel.slice(0, 3).map(function (f) { return "media/photos/" + f; });
+    writeLS(K_PH, picked);
+    renderPhSlots();
+    closeGal();
+    toast(picked.length + " photo(s) de la galerie affectée(s) à la vitrine ✓");
+  }
+
   /* ---------- avis Google ---------- */
   var revDraft = [];
 
@@ -555,6 +589,22 @@
 
     // photos & avis
     bindPhotoSlots();
+    document.querySelectorAll("[id^='gal-open-']").forEach(function (b) { b.addEventListener("click", openGal); });
+    document.getElementById("gal-close").addEventListener("click", closeGal);
+    document.getElementById("gal-cancel").addEventListener("click", closeGal);
+    document.getElementById("gal-veil").addEventListener("click", closeGal);
+    document.getElementById("gal-ok").addEventListener("click", galOk);
+    document.getElementById("gal-grid").addEventListener("click", function (e) {
+      var it = e.target.closest(".gal-item"); if (!it) return;
+      var f = it.getAttribute("data-file");
+      var i = galSel.indexOf(f);
+      if (i >= 0) { galSel.splice(i, 1); it.classList.remove("sel"); }
+      else {
+        if (galSel.length >= 3) { toast("3 photos maximum — décochez-en une d'abord"); return; }
+        galSel.push(f); it.classList.add("sel");
+      }
+      updateGalCount();
+    });
     bindReviewDrawer();
     document.getElementById("rev-add").addEventListener("click", function () { openRevDrawer(null); });
     document.getElementById("rev-seed").addEventListener("click", function () {

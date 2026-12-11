@@ -433,6 +433,49 @@
         localStorage.setItem("atelier-m:config:v1", JSON.stringify(cfg));
       } },
 
+    /* ===== GALERIE (picker admin : sélection, scroll, plafond 3) ===== */
+    { id: "GALLERY-01", group: "Galerie", title: "Picker : ouverture, sélection cochée, OK valide", run: async function () {
+        await loadPage("admin.html");
+        await unlockAdmin();
+        q("admin.html", "#gal-open-0").click();
+        await wait(200);
+        var modal = q("admin.html", "#gal-modal");
+        assert(!modal.hidden, "modale non ouverte");
+        var items = qa("admin.html", ".gal-item");
+        assert(items.length >= 25, "galerie vide : " + items.length + " vignettes");
+        items[0].click(); await wait(60);
+        assert(items[0].classList.contains("sel"), "clic gauche ne coche pas la case");
+        items[1].click(); items[2].click(); await wait(60);
+        assertEq(qa("admin.html", ".gal-item.sel").length, 3, "sélection non comptée");
+        q("admin.html", "#gal-ok").click(); await wait(250);
+        var photos = JSON.parse(localStorage.getItem("atelier-m:photos:v1") || "[]");
+        assertEq(photos.length, 3, "OK n'a pas affecté 3 photos");
+        assert(photos.every(function (x) { return x.indexOf("media/photos/") === 0; }), "chemins de galerie attendus");
+        var slot0 = q("admin.html", "#ph-img-0").getAttribute("src");
+        assert(slot0 && slot0.indexOf("media/photos/") === 0, "aperçu du slot 0 non mis à jour");
+        // nettoyage
+        localStorage.removeItem("atelier-m:photos:v1");
+      } },
+    { id: "GALLERY-02", group: "Galerie", title: "Défilement molette/doigt + plafond de 3 photos", run: async function () {
+        await loadPage("admin.html");
+        await unlockAdmin();
+        q("admin.html", "#gal-open-0").click();
+        await wait(200);
+        var grid = q("admin.html", "#gal-grid");
+        assert(grid.scrollHeight > grid.clientHeight, "galerie non défilable (scrollHeight == clientHeight)");
+        grid.scrollTop = 300;
+        await wait(80);
+        assert(grid.scrollTop > 0, "scrollTop ne bouge pas (défilement cassé)");
+        grid.scrollTop = 0;
+        var items = qa("admin.html", ".gal-item");
+        for (var i = 0; i < 4; i++) items[i].click();
+        await wait(60);
+        assertEq(qa("admin.html", ".gal-item.sel").length, 3, "plafond de 3 non appliqué");
+        q("admin.html", "#gal-cancel").click();
+        await wait(80);
+        assert(q("admin.html", "#gal-modal").hidden, "annulation ne ferme pas la modale");
+      } },
+
     /* ===== LOGOS (régression : xmlns corrompu = logos invisibles) ===== */
     { id: "LOGO-01", group: "Logos", title: "logo.svg : namespace SVG valide + décodage", run: async function () {
         var txt = await (await fetch("../assets/img/logo.svg?v=2")).text();

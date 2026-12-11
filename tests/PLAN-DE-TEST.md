@@ -162,7 +162,8 @@ test.describe('Page d\'accueil', () => {
 | **Store (API)** | 0 | 0 | 4 | 12 | **16** |
 | **Logos (régression)** | 0 | 4 | 0 | 0 | **4** |
 | **Contenu & stress** | 3 | 3 | 3 | 0 | **9** |
-| **TOTAL** | **50** | **45** | **19** | **25** | **139** |
+| **Galerie (picker admin)** | 2 | 2 | 2 | 0 | **6** |
+| **TOTAL** | **52** | **47** | **21** | **25** | **145** |
 
 ### 3bis. Régression « logos » (ajoutée après incident déc. 2026)
 
@@ -190,6 +191,18 @@ validées affichées en gris). Trois familles de cas :
 | CONTENT-03 | **refresh auto** : modification de la config → au retour/visibilité sur la vitrine, `ATELIER_REFRESH.check()` détecte et recharge la page avec les nouveaux textes |
 
 Où : harness (groupe « Contenu & stress ») + Playwright (`tests/e2e/content.spec.js`).
+
+### 3quater. Galerie (picker de photos du repo)
+
+Le bouton « 🖼 Galerie » de l'admin ouvre une modale alimentée par `media/photos/manifest.js`
+(25 photos optimisées web). Comportements vérifiés :
+
+| ID | Vérification |
+|---|---|
+| GALLERY-01 | ouverture, ≥ 25 vignettes, clic gauche coche la case (✓ + contour terracotta), « OK » écrit les 3 chemins `media/photos/…` dans le localStorage et met à jour l'aperçu des slots |
+| GALLERY-02 | la grille défile (molette native + doigt via overflow-y), plafond de 3 sélections respecté avec toast, « Annuler » ferme sans écrire |
+
+Où : harness (groupe « Galerie ») + Playwright (`tests/e2e/gallery.spec.js`).
 
 ---
 
