@@ -600,6 +600,41 @@
         assertEq(window.Store.all().length, 21, "reset après v1");
       } },
 
+    { id: "LABEL-06", group: "Admin · Étiquettes", title: "Noms longs : le nom ne touche ni le logo ni le filet", run: async function () {
+        await loadPage("admin.html"); await unlockAdmin();
+        window.Store.upsert({ id: "long-name", name: "LE JARDIN GOURMAND VERSION CHOCOLAT TEST", cat: "entremets", ing: "x", price: "1 €", allerg: [], badge: null });
+        await wait(150);
+        var ids = ["fraisier", "finger-cafe-noisette", "cheesecake-speculoos", "long-name"];
+        var models = ["m1", "m2", "m3"];
+        for (var i = 0; i < ids.length; i++) {
+          var sel = q("admin.html", "#label-product");
+          sel.value = ids[i];
+          sel.dispatchEvent(new win("admin.html").Event("change"));
+          await wait(60);
+          for (var m = 0; m < models.length; m++) {
+            q("admin.html", '.pill[data-model="' + models[m] + '"]').click();
+            await wait(40);
+            var label = q("admin.html", "#label-preview .label");
+            var nameEl = label.querySelector(".l-name");
+            var name = nameEl.getBoundingClientRect();
+            var rng = label.ownerDocument.createRange();
+            rng.selectNodeContents(nameEl);
+            var ink = rng.getBoundingClientRect();
+            var rule = label.querySelector(".l-rule").getBoundingClientRect();
+            assert(name.bottom <= rule.top - 1, ids[i] + " " + models[m] + " : le nom touche le filet");
+            if (models[m] === "m1") {
+              var head = label.querySelector(".l-head").getBoundingClientRect();
+              assert(ink.right <= head.left - 2, ids[i] + " m1 : le nom touche le logo");
+            }
+            if (models[m] === "m2") {
+              var price = label.querySelector(".l-price").getBoundingClientRect();
+              assert(ink.right <= price.left - 2, ids[i] + " m2 : le nom touche le prix");
+            }
+          }
+        }
+        window.Store.remove("long-name");
+      } },
+
     /* ===== HORAIRES & AVIS GOOGLE ===== */
     { id: "HOURS-01", group: "i18n & champs", title: "Horaires : 7 lignes + badge ouvert/fermé + édition admin", run: async function () {
         await loadPage("index.html");

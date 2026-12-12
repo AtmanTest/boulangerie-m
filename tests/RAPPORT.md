@@ -3,6 +3,15 @@
 > Ce fichier est **rempli après chaque run global** (harness + Playwright).
 > Plan de référence : [PLAN-DE-TEST.md](PLAN-DE-TEST.md) — 171 cas.
 
+## Run #3 — 2026-12-12 — ✅ 180/180 (chromium + firefox + mobile)
+
+Correctif « noms de produits trop longs » : paliers de police deterministes selon la longueur du nom
+(m1 : le nom centré doit rester à gauche du logo haut-droite ; m2 : à gauche du prix ; m3 : pleine
+largeur), et au-delà du dernier palier le nom passe sur 2 lignes (classe `wrap2`) avec le filet et les
+ingrédients recalés — plus aucun chevauchement nom/logo/prix/filet. Nouveau cas **LABEL-06**
+(harness + Playwright, mesure de l'encre du texte via `Range`, 4 noms × 3 modèles) ; matrice du plan
+portée à 193 cas.
+
 ## Run #2 — 2026-12-11 — ✅ 177/177 (chromium + firefox + mobile, séquentiel, ~2,5 min)
 
 Ajouts du run #2 : horaires stratégiques (hero + carte + badge ouvert/fermé live, 7 jours éditables

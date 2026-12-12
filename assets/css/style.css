@@ -435,6 +435,14 @@ table.prods .psub { color: var(--ink-soft); font-size: .8rem; max-width: 34ch; d
 .label.m3 .l-all   { left: 5mm; bottom: 8.5mm; max-width: 58mm; }
 .label.m3 .l-head  { bottom: 4mm; right: 5mm; }
 
+/* noms de produits trop longs : le nom peut passer sur 2 lignes et
+   le filet + les ingrédients descendent pour ne jamais être touchés */
+.label.wrap2 .l-name { line-height: 1.15; }
+.label.wrap2.m1 .l-rule, .label.wrap2.m3 .l-rule { top: 17.8mm; }
+.label.wrap2.m1 .l-ing,  .label.wrap2.m3 .l-ing  { top: 20.8mm; }
+.label.wrap2.m2 .l-rule { top: 18.2mm; }
+.label.wrap2.m2 .l-ing  { top: 20.6mm; }
+
 .model-switch { display: flex; gap: .5rem; margin-top: 1.2rem; flex-wrap: wrap; }
 
 /* ---------- zone d'impression ---------- */

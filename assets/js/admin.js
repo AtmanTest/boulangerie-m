@@ -188,16 +188,44 @@
   /* ---------- étiquettes (gabarits PDF 85×55 mm) ---------- */
   var labelModel = "m1", labelCercle = false;
 
+  /* Paliers deterministes : un nom long réduit sa police pour rester
+     hors de la zone du logo (m1 : logo haut-droite, m2 : prix haut-droite) ;
+     au-delà, le nom passe sur 2 lignes (classe wrap2 sur l'étiquette). */
+  function nameTier(model, name) {
+    var n = String(name || "").length;
+    if (model === "m2") {
+      if (n <= 15) return { fs: null };
+      if (n <= 19) return { fs: 4.2 };
+      if (n <= 23) return { fs: 3.4 };
+      return { fs: 3.4, wrap: true };
+    }
+    if (model === "m3") {
+      if (n <= 20) return { fs: null };
+      if (n <= 26) return { fs: 4.2 };
+      if (n <= 32) return { fs: 3.6 };
+      return { fs: 3.4, wrap: true };
+    }
+    // m1 : le nom centré doit rester à gauche du logo (≈ 49 mm de large max)
+    if (n <= 14) return { fs: null };
+    if (n <= 18) return { fs: 4.2 };
+    if (n <= 20) return { fs: 3.8 };
+    if (n <= 23) return { fs: 3.4 };
+    if (n <= 26) return { fs: 3.0 };
+    return { fs: 3.4, wrap: true };
+  }
+
   function buildLabel(p, model, cercle) {
+    var tier = nameTier(model, p.name);
     var head = '<span class="l-head' + (cercle ? " cercle" : "") + '"><img src="assets/img/logo.svg" alt="L\'Atelier M"></span>';
-    var name = '<div class="l-name">' + esc(p.name) + "</div>";
+    var name = '<div class="l-name"' + (tier.fs ? ' style="font-size:' + tier.fs + 'mm"' : "") + ">" + esc(p.name) + "</div>";
     var rule = '<div class="l-rule"></div>';
     var ing = '<div class="l-ing">' + esc(p.ing) + "</div>";
     var price = '<div class="l-price">' + esc(p.price || "à compléter") + "</div>";
     var all = '<div class="l-all">Allergènes : ' + (p.allerg && p.allerg.length ? esc(p.allerg.join(", ")) : "à compléter") + "</div>";
-    if (model === "m2") return '<div class="label m2">' + name + price + rule + ing + head + all + "</div>";
-    if (model === "m3") return '<div class="label m3">' + head + name + rule + ing + price + all + "</div>";
-    return '<div class="label m1">' + head + name + rule + ing + price + all + "</div>";
+    var cls = "label " + model + (tier.wrap ? " wrap2" : "");
+    if (model === "m2") return '<div class="' + cls + '">' + name + price + rule + ing + head + all + "</div>";
+    if (model === "m3") return '<div class="' + cls + '">' + head + name + rule + ing + price + all + "</div>";
+    return '<div class="' + cls + '">' + head + name + rule + ing + price + all + "</div>";
   }
 
   function renderLabelPreview() {

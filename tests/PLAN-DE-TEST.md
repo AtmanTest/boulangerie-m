@@ -165,7 +165,11 @@ test.describe('Page d\'accueil', () => {
 | **Galerie (picker admin)** | 2 | 2 | 2 | 0 | **6** |
 | **i18n · champs · sauvegarde** | 8 | 4 | 4 | 4 | **20** |
 | **Responsive (objectif 3)** | 3 | 0 | 3 | 0 | **6** |
-| **TOTAL** | **63** | **51** | **28** | **29** | **171** |
+| **Tous les champs (FIELD-ALL)** | 4 | 0 | 4 | 0 | **8** |
+| **Navigation (NAV)** | 4 | 0 | 4 | 0 | **8** |
+| **Horaires & avis Google** | 2 | 0 | 2 | 0 | **4** |
+| **Étiquettes — noms longs** | 1 | 1 | 0 | 0 | **2** |
+| **TOTAL** | **74** | **52** | **38** | **29** | **193** |
 
 ### 3bis. Régression « logos » (ajoutée après incident déc. 2026)
 

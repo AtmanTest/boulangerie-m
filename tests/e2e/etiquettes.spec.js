@@ -59,6 +59,33 @@ test.describe('Étiquettes', () => {
     expect(['left', 'start']).toContain(await page.locator('#label-preview .l-name').evaluate((e) => getComputedStyle(e).textAlign));
   });
 
+  test('LABEL-06 noms longs : ni le logo ni le filet ne sont touchés', async ({ page }) => {
+    await unlock(page);
+    await page.evaluate(() => window.Store.upsert({ id: 'long-name', name: 'LE JARDIN GOURMAND VERSION CHOCOLAT TEST', cat: 'entremets', ing: 'x', price: '1 €', allerg: [], badge: null }));
+    await page.reload();
+    await unlock(page);
+    for (const id of ['fraisier', 'finger-cafe-noisette', 'cheesecake-speculoos', 'long-name']) {
+      await page.selectOption('#label-product', id);
+      for (const m of ['m1', 'm2', 'm3']) {
+        await page.click(`.pill[data-model="${m}"]`);
+        const boxes = await page.evaluate(() => {
+          const l = document.querySelector('#label-preview .label');
+          const box = (sel) => { const e = l.querySelector(sel); return e ? e.getBoundingClientRect() : null; };
+          const ink = (sel) => {
+            const e = l.querySelector(sel);
+            const r = document.createRange(); r.selectNodeContents(e);
+            return r.getBoundingClientRect();
+          };
+          return { name: box('.l-name'), nameInk: ink('.l-name'), rule: box('.l-rule'), head: box('.l-head'), price: box('.l-price') };
+        });
+        expect(boxes.name.bottom, id + ' ' + m + ' filet').toBeLessThanOrEqual(boxes.rule.top - 1);
+        if (m === 'm1') expect(boxes.nameInk.right, id + ' m1 logo').toBeLessThanOrEqual(boxes.head.left - 2);
+        if (m === 'm2') expect(boxes.nameInk.right, id + ' m2 prix').toBeLessThanOrEqual(boxes.price.left - 2);
+      }
+    }
+    await page.evaluate(() => window.Store.remove('long-name'));
+  });
+
   test('LABEL-05 zone d\'impression construite (pas de page blanche)', async ({ page }) => {
     // on déclenche la construction sans imprimir : window.print stubbé
     await page.evaluate(() => { window.print = () => { window.__printed = true; }; });
