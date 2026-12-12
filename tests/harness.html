@@ -649,6 +649,26 @@
         await wait(200);
       } },
 
+    { id: "CLOUD-01", group: "i18n & champs", title: "Base cloud : chip « désactivé » en local, config enregistrée, provider supabase activable", run: async function () {
+        await loadPage("admin.html"); await unlockAdmin();
+        var chip = q("admin.html", "#cloud-chip");
+        assert(chip, "chip cloud absente");
+        assert(/désactivé|déactivé/.test(chip.textContent), "chip ≠ désactivé en local : " + chip.textContent);
+        assert(chip.getAttribute("data-state") === "off", "chip data-state ≠ off");
+        q("admin.html", "#cl-prov").value = "supabase";
+        q("admin.html", "#cl-url").value = "https://invalid.test";
+        q("admin.html", "#cl-save").click(); await wait(600);
+        assert(/injoignable|KO|⚠️/.test(chip.textContent), "chip ≠ injoignable après URL invalide : " + chip.textContent);
+        q("admin.html", "#cl-prov").value = "local";
+        q("admin.html", "#cl-save").click(); await wait(200);
+        assert(/désactivé|déactivé/.test(chip.textContent), "chip ≠ désactivé après retour local");
+        var snap = window.Store.snapshot();
+        assert(Array.isArray(snap.produits) && snap.config && Array.isArray(snap.photos) && Array.isArray(snap.reviews), "snapshot incomplet");
+        var before = JSON.stringify(snap);
+        window.Store.hydrate(JSON.parse(before));
+        assertEq(JSON.stringify(window.Store.snapshot()), before, "hydratation non fidèle");
+      } },
+
     /* ===== HORAIRES & AVIS GOOGLE ===== */
     { id: "HOURS-01", group: "i18n & champs", title: "Horaires : 7 lignes + badge ouvert/fermé + édition admin", run: async function () {
         await loadPage("index.html");

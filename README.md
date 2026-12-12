@@ -66,6 +66,12 @@ Le harness exécute ~35 cas automatisés (accueil, carte, admin, étiquettes, AP
 - **Anti-flash** : header plus opaque (plus de scintillement backdrop-filter), grain sous le header, hover galerie accéléré GPU.
 - **i18n FR/EN** complète (vitrine + back-office), **responsive** testé 375/768 px, **galerie** admin (hover agrandit, clic coche, molette/doigt défile, OK valide).
 
+## Base de données cloud
+
+Provider **local** (localStorage, défaut) ou **supabase** (Postgres managé gratuit) : voir
+`GUIDE.md` §3bis et `supabase/schema.sql`. Chip d'état dans l'admin, synchro automatique à
+chaque enregistrement, conflits par version, repli hors ligne.
+
 ## À personnaliser avant mise en ligne
 
 - ~~adresse & horaires~~ : **à jour** — 8 rue d'Alembert, 93100 Montreuil, 09 86 17 29 01, tous les jours 7h–20h30, Instagram @latelierm_boulangerie ;

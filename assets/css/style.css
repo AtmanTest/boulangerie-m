@@ -603,6 +603,13 @@ table.prods .psub { color: var(--ink-soft); font-size: .8rem; max-width: 34ch; d
 .hours-edit-row { display: grid; grid-template-columns: 1fr 100px 100px; gap: .5rem; align-items: center; margin-bottom: .45rem; }
 .hours-edit-row span { font-weight: 700; font-size: .85rem; color: var(--ink-soft); }
 
+/* ---------- chip état cloud (admin) ---------- */
+.cloud-chip { font: 800 .72rem var(--fb); letter-spacing: .06em; border-radius: 999px; padding: .45rem .9rem;
+              border: 1.5px solid rgba(250, 243, 231, .35); color: rgba(250, 243, 231, .85); white-space: nowrap; }
+.cloud-chip[data-state="ok"] { border-color: var(--pistache); color: #cfe3c2; }
+.cloud-chip[data-state="err"] { border-color: var(--berry); color: #f3c6cd; }
+.cloud-chip[data-state="off"] { opacity: .75; }
+
 /* ---------- sélecteur de langue FR/EN ---------- */
 .lang-sw { border: 2px solid var(--line); background: transparent; border-radius: 999px; padding: .35rem .85rem;
            font: 800 .78rem var(--fb); color: var(--ink); cursor: pointer; transition: .2s; letter-spacing: .06em; }

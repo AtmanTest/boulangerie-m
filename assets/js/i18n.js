@@ -473,14 +473,16 @@
     "days.fri": "Vendredi", "days.sat": "Samedi", "days.sun": "Dimanche",
     "hours.today": "aujourd'hui", "hours.line": "Ouvert 7j/7",
     "hours.openNow": "Ouvert maintenant", "hours.closed": "Fermé — à demain",
-    "hours.title": "Horaires"
+    "hours.title": "Horaires",
+    "cloud.title": "Base de données cloud"
   });
   Object.assign(D.en, {
     "days.mon": "Monday", "days.tue": "Tuesday", "days.wed": "Wednesday", "days.thu": "Thursday",
     "days.fri": "Friday", "days.sat": "Saturday", "days.sun": "Sunday",
     "hours.today": "today", "hours.line": "Open 7 days",
     "hours.openNow": "Open now", "hours.closed": "Closed — see you tomorrow",
-    "hours.title": "Opening hours"
+    "hours.title": "Opening hours",
+    "cloud.title": "Cloud database"
   });
 
   function lang() {

@@ -3,6 +3,15 @@
 > Ce fichier est **rempli après chaque run global** (harness + Playwright).
 > Plan de référence : [PLAN-DE-TEST.md](PLAN-DE-TEST.md) — 171 cas.
 
+## Run #5 — 2026-12-12 — ✅ 189/189 (chromium + firefox + mobile)
+
+Couche **base de données cloud** (`assets/js/db.js` + `db-config.js` + `supabase/schema.sql`) :
+provider local (localStorage, défaut) ou supabase (PostgREST) ; chip d'état ☁️ dans l'admin ;
+synchro automatique à chaque enregistrement ; conflits par version monotone avec confirmation ;
+garde de taille > 3,5 Mo (photos exclues du document cloud) ; hydratation cloud au démarrage des
+pages publiques avec garde anti-boucle ; repli hors ligne. Nouveaux cas : **CLOUD-01/02**
+(harness + Playwright) ; matrice du plan portée à 198 cas. Guides mis à jour (GUIDE §3bis, README).
+
 ## Run #4 — 2026-12-12 — ✅ 183/183 (chromium + firefox + mobile)
 
 Correctif sécurité démo : **le verrou admin redemande le code à chaque chargement de page**

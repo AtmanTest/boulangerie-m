@@ -64,6 +64,28 @@ Verrou léger côté navigateur (démo) ; le code n'est plus affiché sur le sit
   Vos modifications sont visibles sur **votre** machine ; pour les porter ailleurs, exportez puis importez.
   La mise en ligne de changements publics relève de l'étape suivante (voir §5).
 
+## 3bis. Base de données cloud (paramètres partagés)
+
+Par défaut (« provider **local** »), les réglages vivent dans le navigateur de chaque visiteur
+(mode démo). Pour des paramètres **publics et partagés** :
+
+1. Créez un projet gratuit sur [supabase.com](https://supabase.com) ;
+2. Ouvrez l'éditeur SQL et exécutez le contenu de `supabase/schema.sql` ;
+3. Récupérez l'**URL du projet** et la **clé anon** (Settings → API) ;
+4. Dans l'admin : panneau « ☁️ Base de données cloud » → provider **supabase**, collez URL + clé,
+   « 💾 Enregistrer la config » puis « 🔌 Tester la connexion » ;
+5. Chaque « Enregistrer » pousse alors automatiquement votre instantané complet
+   (recettes, textes, chiffres, coordonnées, horaires, photos, avis, langue) vers la table `settings` ;
+   le chip d'état en haut de l'admin affiche « ☁️ Syncro vN ».
+
+Gestes disponibles : **⬇️ Tirer du cloud** (recharger la vitrine depuis la base), **⬆️ Pousser**
+(écraser la base avec l'état local), gestion des **conflits** par version monotone (confirmation
+avant écrasement), garde de taille (> 3,5 Mo : les photos restent en local), et repli automatique
+**hors ligne** (le site continue de fonctionner avec le cache local).
+
+La clé anon est publique par design (le site est public) : la sécurité fine se règle côté
+Supabase (RLS) — le schéma fourni ouvre l'accès anon pour la démo.
+
 ## 4. Qualité & maintenance
 
 - **Run global** : `npm test` (177 cas, 3 moteurs) ; interface interactive : `npm run test:ui` ;

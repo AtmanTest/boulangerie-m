@@ -170,7 +170,8 @@ test.describe('Page d\'accueil', () => {
 | **Horaires & avis Google** | 2 | 0 | 2 | 0 | **4** |
 | **Étiquettes — noms longs** | 1 | 1 | 0 | 0 | **2** |
 | **Verrou à chaque chargement** | 1 | 0 | 0 | 0 | **1** |
-| **TOTAL** | **75** | **52** | **38** | **29** | **194** |
+| **Base cloud (CLOUD)** | 2 | 0 | 2 | 0 | **4** |
+| **TOTAL** | **77** | **52** | **40** | **29** | **198** |
 
 ### 3bis. Régression « logos » (ajoutée après incident déc. 2026)
 

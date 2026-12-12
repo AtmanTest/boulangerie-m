@@ -343,6 +343,26 @@
     }
   }
 
+  /* ---------- base cloud : hydratation au démarrage ---------- */
+  function initCloud() {
+    if (!window.CloudDB || !window.CloudDB.enabled()) return;
+    window.CloudDB.load().then(function (doc) {
+      if (!doc || !doc.data) return;
+      var localCfg = readLS("atelier-m:config:v1", {});
+      var localStamp = localCfg.updatedAt || 0;
+      var cloudStamp = (doc.data.updatedAt) || 0;
+      if (cloudStamp <= localStamp) return;
+      window.Store.hydrate(doc.data);
+      var guard = "atelier-m:cloud-reload";
+      var seen = null;
+      try { seen = sessionStorage.getItem(guard); } catch (e) {}
+      if (seen !== String(doc.version)) {
+        try { sessionStorage.setItem(guard, String(doc.version)); } catch (e) {}
+        location.reload();
+      }
+    }).catch(function () { /* hors ligne : on garde le local */ });
+  }
+
   /* ---------- pied de page : année ---------- */
   function initYear() {
     document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
@@ -362,6 +382,7 @@
     initShare();
     initHomeBtn();
     initYear();
+    initCloud();
     watchReveals();
   });
 

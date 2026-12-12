@@ -139,5 +139,31 @@
     }
   };
 
+  /* Pont localStorage ⇄ base cloud : snapshot complet + hydratation */
+  Store.snapshot = function () {
+    function rd(k, fb) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? fb : v; } catch (e) { return fb; } }
+    var cfg = rd("atelier-m:config:v1", {});
+    var lang = null;
+    try { lang = localStorage.getItem("atelier-m:lang"); } catch (e) {}
+    return {
+      produits: rd("atelier-m:produits:v1", []),
+      config: cfg,
+      photos: rd("atelier-m:photos:v1", []),
+      reviews: rd("atelier-m:reviews:v1", []),
+      lang: lang,
+      updatedAt: cfg.updatedAt || Date.now()
+    };
+  };
+
+  Store.hydrate = function (data) {
+    if (!data) return;
+    function wr(k, v) { try { if (v != null) localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    wr("atelier-m:produits:v1", data.produits);
+    wr("atelier-m:config:v1", data.config);
+    wr("atelier-m:photos:v1", data.photos);
+    wr("atelier-m:reviews:v1", data.reviews);
+    try { if (data.lang) localStorage.setItem("atelier-m:lang", data.lang); } catch (e) {}
+  };
+
   window.Store = Store;
 })();

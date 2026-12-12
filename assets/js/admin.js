@@ -570,6 +570,72 @@
     document.querySelector("#rev-drawer .veil").addEventListener("click", closeRevDrawer);
   }
 
+  /* ---------- base cloud : chip, panneau, synchro ---------- */
+  var cloudLastVersion = -1;
+
+  function cloudChip(state, detail) {
+    var el = document.getElementById("cloud-chip");
+    if (!el) return;
+    el.textContent = state + (detail ? " · " + detail : "");
+    el.setAttribute("data-state", state.indexOf("Syncro") === 0 ? "ok" : (state.indexOf("⚠️") === 0 ? "err" : "off"));
+  }
+
+  function refreshCloudChip() {
+    if (!window.CloudDB) return cloudChip("☁️ Cloud indisponible");
+    if (!window.CloudDB.enabled()) return cloudChip("☁️ Cloud désactivé (local)");
+    window.CloudDB.load().then(function (doc) {
+      cloudLastVersion = doc ? doc.version : -1;
+      cloudChip("☁️ Syncro", "v" + cloudLastVersion);
+    }, function (e) {
+      cloudChip("⚠️ Cloud injoignable", String((e && e.message) || e).slice(0, 40));
+    });
+  }
+
+  function fillCloudForm() {
+    var c = window.CloudDB ? window.CloudDB.conf() : { provider: "local", url: "", key: "" };
+    document.getElementById("cl-prov").value = c.provider;
+    document.getElementById("cl-url").value = c.url;
+    document.getElementById("cl-key").value = c.key;
+  }
+
+  function saveCloudConf() {
+    window.CloudDB.saveConf({
+      provider: document.getElementById("cl-prov").value,
+      url: document.getElementById("cl-url").value.trim(),
+      key: document.getElementById("cl-key").value.trim()
+    });
+    refreshCloudChip();
+    toast("Configuration cloud enregistrée ✓");
+  }
+
+  function syncToCloud(force) {
+    if (!window.CloudDB || !window.CloudDB.enabled()) return Promise.resolve(null);
+    var snap = window.Store.snapshot();
+    var probe = JSON.stringify(snap);
+    if (probe.length > 3500000) {
+      snap.photos = [];
+      toast("Document trop volumineux : photos exclues du cloud (restent en local)");
+    }
+    return window.CloudDB.save(snap, cloudLastVersion, force).then(function (res) {
+      if (res && res.conflict) {
+        if (!confirm("Une version plus récente existe dans le cloud (v" + res.remote + ").\nÉcraser avec votre version ?")) {
+          cloudLastVersion = res.remote;
+          return res;
+        }
+        return window.CloudDB.save(snap, res.remote, true).then(function (r2) {
+          cloudLastVersion = res.remote + 1; refreshCloudChip(); return r2;
+        });
+      }
+      cloudLastVersion = (res && res.version) || cloudLastVersion + 1;
+      refreshCloudChip();
+      return res;
+    }, function (e) {
+      cloudChip("⚠️ Cloud injoignable", String((e && e.message) || e).slice(0, 40));
+      toast("Synchro cloud impossible : " + String((e && e.message) || e));
+      return null;
+    });
+  }
+
   /* ---------- câblage ---------- */
   function refreshAll() { renderKpis(); renderTable(); renderLabelPreview(); renderPhSlots(); renderRevAdmin(); }
 
@@ -640,7 +706,33 @@
     genContentFields();
     genHoursFields();
     fillConfigForm();
-    document.getElementById("cf-save").addEventListener("click", saveConfig);
+    document.getElementById("cf-save").addEventListener("click", function () {
+      saveConfig();
+      syncToCloud(false);
+    });
+    // cloud
+    fillCloudForm();
+    refreshCloudChip();
+    document.getElementById("cl-save").addEventListener("click", saveCloudConf);
+    document.getElementById("cl-test").addEventListener("click", function () {
+      saveCloudConf();
+      window.CloudDB.test().then(function (r) {
+        toast(r.ok ? "Connexion cloud OK ✓" : "Connexion cloud KO : " + r.error);
+        refreshCloudChip();
+      });
+    });
+    document.getElementById("cl-pull").addEventListener("click", function () {
+      window.CloudDB.load().then(function (doc) {
+        if (!doc || !doc.data) { toast("Cloud vide"); return; }
+        window.Store.hydrate(doc.data);
+        cloudLastVersion = doc.version;
+        toast("Données cloud chargées — rechargement…");
+        setTimeout(function () { location.reload(); }, 400);
+      }, function (e) { toast("Cloud injoignable : " + String((e && e.message) || e)); });
+    });
+    document.getElementById("cl-push").addEventListener("click", function () {
+      syncToCloud(true).then(function (r) { if (r) toast("Poussé vers le cloud ✓"); });
+    });
     document.getElementById("btn-content-reset").addEventListener("click", function () {
       document.querySelectorAll("#content-fields [data-ckey]").forEach(function (i) { i.value = ""; });
       saveConfig();
