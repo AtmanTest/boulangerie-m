@@ -68,6 +68,17 @@ test.describe('Admin', () => {
     await expect(row).toBeHidden({ timeout: 10000 });
   });
 
+  test('ADMIN-11 le verrou redemande le code à chaque chargement', async ({ page }) => {
+    await page.goto('/admin.html');
+    await expect(page.locator('#lock')).toBeVisible();
+    await page.fill('#lock input', '1234');
+    await page.click('#lock button');
+    await expect(page.locator('#lock')).toBeHidden();
+    await page.reload();
+    await expect(page.locator('#lock')).toBeVisible();
+    await expect(page.locator('#lock input')).toBeVisible();
+  });
+
   test('ADMIN-10 reset : double confirmation', async ({ page }) => {
     await unlock(page);
     let dialogs = 0;

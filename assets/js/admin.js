@@ -38,17 +38,14 @@
   }
 
   /* ---------- verrouillage ---------- */
-  function sessionGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
-  function sessionSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
-
   function initLock(onUnlock) {
     var lock = document.getElementById("lock");
     if (!lock) return onUnlock();
-    if (sessionGet("atelier-m:ok") === "1") { lock.hidden = true; return onUnlock(); }
+    // Le verrou redemande le code À CHAQUE chargement de page :
+    // aucune session ne mémorise le déverrouillage.
     var input = lock.querySelector("input"), err = lock.querySelector(".err");
     function tryOpen() {
       if (input.value.trim() === PIN) {
-        sessionSet("atelier-m:ok", "1");
         lock.hidden = true; onUnlock();
       } else {
         err.textContent = t("ad.err");

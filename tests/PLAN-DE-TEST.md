@@ -169,7 +169,8 @@ test.describe('Page d\'accueil', () => {
 | **Navigation (NAV)** | 4 | 0 | 4 | 0 | **8** |
 | **Horaires & avis Google** | 2 | 0 | 2 | 0 | **4** |
 | **Étiquettes — noms longs** | 1 | 1 | 0 | 0 | **2** |
-| **TOTAL** | **74** | **52** | **38** | **29** | **193** |
+| **Verrou à chaque chargement** | 1 | 0 | 0 | 0 | **1** |
+| **TOTAL** | **75** | **52** | **38** | **29** | **194** |
 
 ### 3bis. Régression « logos » (ajoutée après incident déc. 2026)
 

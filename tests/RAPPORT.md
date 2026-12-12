@@ -3,6 +3,13 @@
 > Ce fichier est **rempli après chaque run global** (harness + Playwright).
 > Plan de référence : [PLAN-DE-TEST.md](PLAN-DE-TEST.md) — 171 cas.
 
+## Run #4 — 2026-12-12 — ✅ 183/183 (chromium + firefox + mobile)
+
+Correctif sécurité démo : **le verrou admin redemande le code à chaque chargement de page**
+(suppression de la mémorisation `sessionStorage` qui permettait de rouvrir l'admin sans code
+dans un onglet déjà déverrouillé). Nouveaux cas : **ADMIN-11** (Playwright) et **LOCK-02** (harness) ;
+matrice du plan portée à 194 cas.
+
 ## Run #3 — 2026-12-12 — ✅ 180/180 (chromium + firefox + mobile)
 
 Correctif « noms de produits trop longs » : paliers de police deterministes selon la longueur du nom

@@ -635,6 +635,20 @@
         window.Store.remove("long-name");
       } },
 
+    { id: "LOCK-02", group: "Admin", title: "Verrou : redemande le code à chaque chargement", run: async function () {
+        await loadPage("admin.html");
+        assert(!q("admin.html", "#lock").hidden, "verrou absent au chargement");
+        q("admin.html", "#lock input").value = "1234";
+        q("admin.html", "#lock button").click();
+        await wait(300);
+        assert(q("admin.html", "#lock").hidden, "verrou non fermé après bon code");
+        await loadPage("admin.html");
+        assert(!q("admin.html", "#lock").hidden, "verrou pas redemandé au rechargement");
+        q("admin.html", "#lock input").value = "1234";
+        q("admin.html", "#lock button").click();
+        await wait(200);
+      } },
+
     /* ===== HORAIRES & AVIS GOOGLE ===== */
     { id: "HOURS-01", group: "i18n & champs", title: "Horaires : 7 lignes + badge ouvert/fermé + édition admin", run: async function () {
         await loadPage("index.html");
