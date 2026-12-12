@@ -19,7 +19,8 @@
     return {
       provider: ls.provider || base.provider || "local",
       url: (ls.url || base.url || "").replace(/\/+$/, ""),
-      key: ls.key || base.anonKey || ""
+      key: ls.key || base.anonKey || "",
+      table: ls.table || base.table || "settings"
     };
   }
 
@@ -50,7 +51,7 @@
   /* ---- provider supabase / PostgREST ---- */
   function load() {
     var c = conf();
-    var url = c.url + "/rest/v1/settings?select=version,data&id=eq.main";
+    var url = c.url + "/rest/v1/" + c.table + "?select=version,data&id=eq.main";
     return fetchTimeout(url, { headers: headers() }, 3500)
       .then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
@@ -67,7 +68,7 @@
 
   function save(data, baseVersion, force) {
     var c = conf();
-    var url = c.url + "/rest/v1/settings";
+    var url = c.url + "/rest/v1/" + c.table;
     function put(v) {
       return fetchTimeout(url, {
         method: "POST",

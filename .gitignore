@@ -1,2 +1,6 @@
 .DS_Store
 *.log
+
+AUDIT-SECRETS.local.md
+test-results/
+playwright-report/
