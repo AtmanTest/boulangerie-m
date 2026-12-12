@@ -9,7 +9,7 @@
    (panneau « Base de données cloud ») : la saisie admin prime.
    ============================================================ */
 window.CLOUD_DB = {
-  provider: "local",
-  url: "",
-  anonKey: ""
+  provider: "local",          // passez à "supabase" dès que la clé anon est saisie (admin ou ici)
+  url: "https://wlxtulibsipesxpwkhyz.supabase.co",
+  anonKey: ""                 // clé ANON publique (jamais la clé service_role !)
 };
