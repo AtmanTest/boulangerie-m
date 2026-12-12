@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette — vérification avant publication · L'Atelier M</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,700;0,900;1,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF3E7; --paper:#FFFBF4; --sand:#F1E4D0; --blush:#F3DCCB;
+    --ink:#2A1712; --ink-soft:#6B4A3A; --terra:#B87050; --terra-deep:#96522F;
+    --berry:#C03A4B; --pistache:#6E8F55; --gold:#D9A441;
+    --line:rgba(42,23,18,.12); --r-md:18px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);
+       font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+       padding:2.2rem 1.2rem 4rem}
+  .wrap{max-width:920px;margin:0 auto}
+  header{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.4rem}
+  .badge{display:inline-flex;align-items:center;gap:.45rem;background:var(--terra);color:#fff;
+         font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+         padding:.42rem .8rem;border-radius:999px}
+  h1{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(1.7rem,4vw,2.6rem);
+     line-height:1.06;margin:.6rem 0 .3rem;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--terra)}
+  .lede{color:var(--ink-soft);max-width:62ch;margin:0 0 1.6rem}
+  .grid-links{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.2rem 0 2rem}
+  .grid-links a{background:var(--paper);border:1px solid var(--line);color:var(--ink);
+                text-decoration:none;font-weight:700;font-size:.9rem;padding:.55rem .9rem;border-radius:999px}
+  .grid-links a:hover{border-color:var(--terra);color:var(--terra-deep)}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);
+          padding:1.1rem 1.2rem;margin:0 0 1rem}
+  section h2{font-family:Fraunces,Georgia,serif;font-size:1.15rem;margin:.1rem 0 .8rem;
+             display:flex;align-items:center;gap:.55rem}
+  section h2 span.n{display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;
+                    background:var(--sand);color:var(--terra-deep);font:700 .8rem Manrope}
+  label.check{display:flex;gap:.7rem;align-items:flex-start;padding:.5rem 0;
+              border-top:1px solid var(--line);cursor:pointer}
+  label.check:first-of-type{border-top:0}
+  input[type=checkbox]{appearance:none;width:22px;height:22px;border:2px solid var(--line);
+    border-radius:7px;background:var(--paper);flex:0 0 auto;margin:.15rem 0 0;cursor:pointer;position:relative}
+  input[type=checkbox]:checked{background:var(--pistache);border-color:var(--pistache)}
+  input[type=checkbox]:checked::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;
+    color:#fff;font-size:.85rem;font-weight:800}
+  label.check input:checked + span{opacity:.55;text-decoration:line-through}
+  label.check span{font-size:.95rem}
+  label.check small{display:block;color:var(--ink-soft);font-size:.82rem;margin-top:.15rem;text-decoration:none}
+  .bar{position:sticky;top:0;z-index:5;background:var(--cream);padding:.7rem 0 1rem;margin:0 0 .4rem}
+  .track{height:10px;background:var(--sand);border-radius:999px;overflow:hidden}
+  .fill{height:100%;width:0;background:linear-gradient(90deg,var(--terra),var(--gold));transition:width .35s ease}
+  .bar-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.5rem;flex-wrap:wrap}
+  .bar-row strong{font-family:Fraunces,Georgia,serif;font-size:1.02rem}
+  .bar-row .pct{font-weight:800;color:var(--terra-deep)}
+  button{font:700 .88rem Manrope,sans-serif;border-radius:999px;padding:.55rem 1rem;cursor:pointer;
+         border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+  button:hover{border-color:var(--terra);color:var(--terra-deep)}
+  button.primary{background:var(--terra);border-color:var(--terra);color:#fff}
+  button.primary:hover{background:var(--terra-deep);border-color:var(--terra-deep);color:#fff}
+  #cloud{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.7rem;margin-top:.9rem}
+  #cloud div{background:var(--sand);border-radius:12px;padding:.65rem .8rem}
+  #cloud b{display:block;font-family:Fraunces,Georgia,serif;font-size:1.25rem;line-height:1.1}
+  #cloud span{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+  .note{border-left:3px solid var(--gold);padding:.1rem 0 .1rem .8rem;color:var(--ink-soft);
+        font-size:.88rem;margin:.9rem 0 0}
+  .verdict{margin-top:1.4rem;padding:1rem 1.2rem;border-radius:var(--r-md);font-weight:700;
+           background:var(--blush);border:1px solid var(--line)}
+  .verdict.ok{background:#E7EFDF;border-color:var(--pistache)}
+  code{background:var(--sand);padding:.1rem .35rem;border-radius:6px;font-size:.86em}
+  footer{margin-top:2rem;color:var(--ink-soft);font-size:.82rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="badge">branche recette · non publié</span>
+  </header>
+  <h1>Vérification avant <em>publication</em></h1>
+  <p class="lede">Cette page teste la version <strong>recette</strong> du site — celle qui contient le correctif de synchronisation Supabase.
+  Rien n'est encore publié : <code>main</code> n'a pas bougé. Coche au fur et à mesure, le verdict se met à jour tout seul.</p>
+
+  <div class="grid-links">
+    <a href="index.html" target="_blank" rel="noopener">🏠 Vitrine</a>
+    <a href="carte.html" target="_blank" rel="noopener">🥐 La carte</a>
+    <a href="admin.html" target="_blank" rel="noopener">🔐 Admin</a>
+    <a href="mentions-legales.html" target="_blank" rel="noopener">⚖️ Mentions</a>
+  </div>
+
+  <div class="bar">
+    <div class="bar-row">
+      <strong>Progression de la recette</strong>
+      <span class="pct" id="pct">0 / 0</span>
+    </div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+  </div>
+
+  <!-- A — le correctif -->
+  <section data-g="A">
+    <h2><span class="n">A</span> Synchronisation de la base — le correctif</h2>
+
+    <label class="check"><input type="checkbox" data-k="a1"><span>
+      Une photo choisie dans l'admin part vers la base
+      <small>Admin → panneau Photos → « Galerie » → cocher une photo → OK. Le chip en haut à droite doit passer de « v2 » à « v3 ».</small>
+    </span></label>
+
+    <label class="check"><input type="checkbox" data-k="a2"><span>
+      La base a réellement enregistré (contrôle direct ci-dessous)
+      <small>Clique « Interroger la base » : la version doit avoir augmenté et le compteur de photos être ≥ 1.</small>
+    </span></label>
+
+    <label class="check"><input type="checkbox" data-k="a3"><span>
+      Un appareil vierge récupère la photo
+      <small>Ouvre la vitrine en navigation privée. Sans rien toucher, la photo doit apparaître dans « La maison » — c'est l'hydratation par version.</small>
+    </span></label>
+
+    <label class="check"><input type="checkbox" data-k="a4"><span>
+      Un texte modifié survit au rechargement
+      <small>Admin → change un titre → « Enregistrer le site » → recharge la vitrine : ton texte reste, et la page se recharge d'elle-même.</small>
+    </span></label>
+
+    <div id="cloud" aria-live="polite"></div>
+    <button id="btn-cloud" class="primary" style="margin-top:.9rem">Interroger la base</button>
+    <p class="note">Lecture seule : cette page ne pousse rien dans la base, elle affiche seulement ce qu'elle contient.</p>
+  </section>
+
+  <!-- E — local vs base -->
+  <section data-g="E">
+    <h2><span class="n">E</span> Ce navigateur et la base : qui détient quoi</h2>
+    <p style="margin:.1rem 0 .9rem;color:var(--ink-soft);font-size:.92rem">
+      Le piège du test sur une seule machine : <code>localStorage</code> garde tout en local, donc la photo
+      s'affiche même si la base n'a rien reçu. Cette comparaison tranche.
+    </p>
+    <div id="diff" aria-live="polite"></div>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem">
+      <button id="btn-diff" class="primary">Comparer local et base</button>
+      <button id="btn-fresh">🧹 Me faire passer pour un appareil neuf</button>
+    </div>
+    <p class="note">« Appareil neuf » efface le stockage de <em>ce navigateur</em> pour ce site, puis recharge :
+    tu verras exactement ce qu'un visiteur voit. Si tu as des modifications non poussées ici, elles sont perdues —
+    exporte-les avant depuis l'admin.</p>
+  </section>
+
+  <!-- B — champs -->
+  <section data-g="B">
+    <h2><span class="n">B</span> Champs, textes et mise en page</h2>
+
+    <label class="check"><input type="checkbox" data-k="b1"><span>
+      Chiffres, coordonnées et horaires modifiables
+      <small>Les 4 chiffres clés, l'adresse, le téléphone, l'e-mail, les réseaux et les 7 jours d'horaires se changent dans l'admin et se reflètent sur la vitrine.</small>
+    </span></label>
+
+    <label class="check"><input type="checkbox" data-k="b2"><span>
+      Aucun débordement à 375 px
+      <small>Réduis la fenêtre au format téléphone : pas de barre horizontale, le tableau de l'admin défile, les boutons restent atteignables.</small>
+    </span></label>
+
+    <label class="check"><input type="checkbox" data-k="b3"><span>
+      FR / EN complet
+      <small>Le sélecteur en haut de page change la navigation, les sections, la carte, les recettes et le pied de page — y compris dans l'admin.</small>
+    </span></label>
+
+    <label class="check"><input type="checkbox" data-k="b4"><span>
+      Avis Google cliquables
+      <small>Six avis, chacun avec nom · date · « Avis Google » qui pointe vers l'avis. Bouton « Lire la suite » sur les textes longs.</small>
+    </span></label>
+  </section>
+
+  <!-- C — étiquettes -->
+  <section data-g="C">
+    <h2><span class="n">C</span> Étiquettes 85 × 55 mm</h2>
+
+    <label class="check"><input type="checkbox" data-k="c1"><span>
+      Trois modèles + variante logo en cercle
+      <small>Modèle 1 (logo en haut à droite), 2 (nom à gauche), 3 (logo en bas à droite), chacun avec ou sans cercle.</small>
+    </span></label>
+
+    <label class="check"><input type="checkbox" data-k="c2"><span>
+      Les noms longs ne touchent plus le logo
+      <small>Teste « CHEESECAKE SPECULOOS » et « FINGER CAFÉ NOISETTE » : le nom rétrécit par paliers et garde une marge nette.</small>
+    </span></label>
+
+    <label class="check"><input type="checkbox" data-k="c3"><span>
+      Impression au bon format
+      <small>Une étiquette = une page 85 × 55, sans page blanche. La planche A4 sort 10 étiquettes avec traits de coupe.</small>
+    </span></label>
+  </section>
+
+  <!-- D — santé -->
+  <section data-g="D">
+    <h2><span class="n">D</span> Santé technique</h2>
+
+    <label class="check"><input type="checkbox" data-k="d1"><span>
+      Aucune erreur JavaScript
+      <small>Si un script casse, une bannière rouge apparaît en haut de page avec le fichier et la ligne. Elle doit rester invisible sur les 4 pages.</small>
+    </span></label>
+
+    <label class="check"><input type="checkbox" data-k="d2"><span>
+      Aucune image cassée
+      <small>Vitrine, carte et galerie : toutes les images se chargent.</small>
+    </span></label>
+
+    <label class="check"><input type="checkbox" data-k="d3"><span>
+      Le verrou admin redemande le code
+      <small>Déverrouille, recharge la page : le code est redemandé à chaque ouverture.</small>
+    </span></label>
+  </section>
+
+  <div class="verdict" id="verdict">0 point coché. Coche les vérifications au fur et à mesure.</div>
+
+  <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem">
+    <button id="btn-report">⬇ Exporter le rapport</button>
+    <button id="btn-reset">↺ Tout décocher</button>
+  </div>
+
+  <footer>
+    Branche <code>recette</code> · correctifs de synchronisation · page de contrôle, non indexée.
+  </footer>
+</div>
+
+<script src="assets/js/db-config.js?v=3"></script>
+<script src="assets/js/db.js?v=3"></script>
+<script>
+(function () {
+  "use strict";
+  var KEY = "atelier-m:recette-checks";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("input[type=checkbox][data-k]"));
+
+  function readState() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+  }
+  function writeState(s) {
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+
+  function refresh() {
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    var total = boxes.length;
+    document.getElementById("pct").textContent = done + " / " + total;
+    document.getElementById("fill").style.width = (total ? (done * 100 / total) : 0) + "%";
+    var v = document.getElementById("verdict");
+    if (!done) {
+      v.className = "verdict";
+      v.textContent = "0 point coché. Coche les vérifications au fur et à mesure.";
+    } else if (done < total) {
+      v.className = "verdict";
+      v.textContent = done + " sur " + total + " validés. Encore " + (total - done) + " point" + (total - done > 1 ? "s" : "") + " à contrôler.";
+    } else {
+      v.className = "verdict ok";
+      v.textContent = "Recette validée : les " + total + " points sont verts. La fusion sur main est sûre.";
+    }
+  }
+
+  var state = readState();
+  boxes.forEach(function (b) {
+    b.checked = !!state[b.getAttribute("data-k")];
+    b.addEventListener("change", function () {
+      var s = readState();
+      s[b.getAttribute("data-k")] = b.checked;
+      writeState(s);
+      refresh();
+    });
+  });
+  refresh();
+
+  /* ---- contrôle direct de la base ---- */
+  var btn = document.getElementById("btn-cloud");
+  var out = document.getElementById("cloud");
+
+  function box(label, value) {
+    var d = document.createElement("div");
+    var b = document.createElement("b");
+    b.textContent = value;
+    var s = document.createElement("span");
+    s.textContent = label;
+    d.appendChild(b); d.appendChild(s);
+    return d;
+  }
+
+  function check() {
+    out.innerHTML = "";
+    if (!window.CloudDB) { out.appendChild(box("état", "db.js absent")); return; }
+    if (!CloudDB.enabled()) { out.appendChild(box("état", "cloud désactivé")); return; }
+    out.appendChild(box("état", "interrogation…"));
+    CloudDB.load().then(function (doc) {
+      out.innerHTML = "";
+      if (!doc) { out.appendChild(box("état", "aucune ligne")); return; }
+      var d = doc.data || {};
+      var photos = (d.photos || []).filter(Boolean).length;
+      var prods = (d.produits || []).length;
+      out.appendChild(box("version", "v" + doc.version));
+      out.appendChild(box("recettes", prods));
+      out.appendChild(box("photos", photos));
+      out.appendChild(box("poids", Math.round(JSON.stringify(d).length / 1024) + " Ko"));
+      if (!prods) out.appendChild(box("alerte", "document vide"));
+    }, function (e) {
+      out.innerHTML = "";
+      out.appendChild(box("erreur", String((e && e.message) || e).slice(0, 24)));
+    });
+  }
+
+  btn.addEventListener("click", check);
+  check();
+
+  /* ---- local vs base ---- */
+  var diffOut = document.getElementById("diff");
+
+  function ls(k, fb) {
+    try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? fb : v; } catch (e) { return fb; }
+  }
+
+  function row(label, local, cloud, same) {
+    var wrap = document.createElement("div");
+    wrap.style.cssText = "display:grid;grid-template-columns:1fr auto auto 22px;gap:.6rem;align-items:center;" +
+      "padding:.5rem 0;border-top:1px solid var(--line);font-size:.9rem";
+    var l = document.createElement("span"); l.textContent = label;
+    var a = document.createElement("span"); a.textContent = "ici : " + local;
+    a.style.cssText = "font-weight:700;color:var(--ink-soft)";
+    var b = document.createElement("span"); b.textContent = "base : " + cloud;
+    b.style.cssText = "font-weight:700;color:var(--terra-deep)";
+    var m = document.createElement("span"); m.textContent = same ? "✓" : "≠";
+    m.style.cssText = "font-weight:800;color:" + (same ? "var(--pistache)" : "var(--berry)");
+    wrap.appendChild(l); wrap.appendChild(a); wrap.appendChild(b); wrap.appendChild(m);
+    return wrap;
+  }
+
+  function compare() {
+    diffOut.innerHTML = "";
+    if (!window.CloudDB || !CloudDB.enabled()) { diffOut.textContent = "Base non configurée."; return; }
+    var localPhotos = (ls("atelier-m:photos:v1", []) || []).filter(Boolean).length;
+    var localProds = (ls("atelier-m:produits:v1", []) || []).length;
+    var localSeen = localStorage.getItem("atelier-m:cloud-seen-version");
+    diffOut.textContent = "Lecture…";
+    CloudDB.load().then(function (doc) {
+      diffOut.innerHTML = "";
+      var d = (doc && doc.data) || {};
+      var cloudPhotos = (d.photos || []).filter(Boolean).length;
+      var cloudProds = (d.produits || []).length;
+      diffOut.appendChild(row("Photos", localPhotos, doc ? cloudPhotos : "—", localPhotos === cloudPhotos));
+      diffOut.appendChild(row("Recettes", localProds, doc ? cloudProds : "—", localProds === cloudProds));
+      diffOut.appendChild(row("Version appliquée ici", localSeen == null ? "—" : "v" + localSeen,
+        doc ? "v" + doc.version : "—", doc && localSeen != null && Number(localSeen) === doc.version));
+
+      var v = document.getElementById("verdict");
+      var msg;
+      if (!doc) msg = "Aucune ligne dans la base : rien n'a jamais été poussé.";
+      else if (localPhotos > cloudPhotos || localProds > cloudProds) {
+        msg = "Ce navigateur est EN AVANCE sur la base : " +
+          (localPhotos - cloudPhotos) + " photo(s) et " + Math.max(0, localProds - cloudProds) +
+          " recette(s) ne sont pas encore poussées. → Admin, puis « Pousser vers le cloud ».";
+      } else if (cloudPhotos > localPhotos || cloudProds > localProds) {
+        msg = "La base est en avance : un autre appareil a publié. Recharge la vitrine, elle va s'hydrater.";
+      } else {
+        msg = "Local et base sont alignés : ce que tu vois est bien enregistré côté serveur.";
+      }
+      diffOut.appendChild(Object.assign(document.createElement("p"), {
+        textContent: msg,
+        style: "margin:.8rem 0 0;font-weight:700;color:var(--terra-deep);font-size:.92rem"
+      }));
+    }, function (e) {
+      diffOut.textContent = "Base injoignable : " + String((e && e.message) || e);
+    });
+  }
+
+  document.getElementById("btn-diff").addEventListener("click", compare);
+
+  document.getElementById("btn-fresh").addEventListener("click", function () {
+    if (!confirm("Effacer le stockage local de ce navigateur pour ce site ?\n\n" +
+                 "Tu verras alors le site exactement comme un nouvel appareil.\n" +
+                 "Les modifications non poussées seront perdues.")) return;
+    ["atelier-m:photos:v1", "atelier-m:produits:v1", "atelier-m:config:v1",
+     "atelier-m:reviews:v1", "atelier-m:cloud-seen-version", "atelier-m:cloud:v1"].forEach(function (k) {
+      try { localStorage.removeItem(k); } catch (e) {}
+    });
+    try { sessionStorage.clear(); } catch (e) {}
+    location.reload();
+  });
+
+  compare();   // premier diagnostic au chargement
+
+  /* ---- rapport ---- */
+  document.getElementById("btn-report").addEventListener("click", function () {
+    var lines = ["Recette L'Atelier M — " + new Date().toLocaleString("fr-FR"), ""];
+    document.querySelectorAll("section[data-g]").forEach(function (sec) {
+      lines.push("[" + sec.querySelector("h2").textContent.trim() + "]");
+      sec.querySelectorAll("label.check").forEach(function (l) {
+        var cb = l.querySelector("input");
+        lines.push((cb.checked ? "  ✓ " : "  ✗ ") + l.querySelector("span").childNodes[0].textContent.trim());
+      });
+      lines.push("");
+    });
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    lines.push("Résultat : " + done + " / " + boxes.length);
+    var txt = lines.join("\n");
+    if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    btn.textContent = "✓ Rapport copié";
+    setTimeout(function () { btn.textContent = "⬇ Exporter le rapport"; }, 2000);
+  });
+
+  document.getElementById("btn-reset").addEventListener("click", function () {
+    writeState({});
+    boxes.forEach(function (b) { b.checked = false; });
+    refresh();
+  });
+})();
+</script>
+</body>
+</html>

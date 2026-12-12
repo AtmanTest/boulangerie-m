@@ -343,21 +343,30 @@
     }
   }
 
-  /* ---------- base cloud : hydratation au démarrage ---------- */
+  /* ---------- base cloud : hydratation au démarrage ----------
+     La version de la base (compteur monotone, incrémenté par l'admin) fait
+     foi ; comparer des horodatages locaux laissait chaque appareil croire
+     qu'il était à jour. On mémorise par appareil la dernière version
+     appliquée : toute version supérieure est hydratée puis la page recharge.
+     --------------------------------------------- */
+  var CLOUD_SEEN = "atelier-m:cloud-seen-version";
+
   function initCloud() {
     if (!window.CloudDB || !window.CloudDB.enabled()) return;
     window.CloudDB.load().then(function (doc) {
       if (!doc || !doc.data) return;
-      var localCfg = readLS("atelier-m:config:v1", {});
-      var localStamp = localCfg.updatedAt || 0;
-      var cloudStamp = (doc.data.updatedAt) || 0;
-      if (cloudStamp <= localStamp) return;
+      if (!Object.keys(doc.data).length) return;        // ligne vide : ne rien écraser
+      var seen = -1;
+      try { seen = Number(localStorage.getItem(CLOUD_SEEN)); } catch (e) {}
+      if (!isFinite(seen)) seen = -1;
+      if (doc.version <= seen) return;                  // déjà appliquée ici
       window.Store.hydrate(doc.data);
-      var guard = "atelier-m:cloud-reload";
-      var seen = null;
-      try { seen = sessionStorage.getItem(guard); } catch (e) {}
-      if (seen !== String(doc.version)) {
-        try { sessionStorage.setItem(guard, String(doc.version)); } catch (e) {}
+      try { localStorage.setItem(CLOUD_SEEN, String(doc.version)); } catch (e) {}
+      var guard = "atelier-m:cloud-reload:" + doc.version;
+      var done = false;
+      try { done = sessionStorage.getItem(guard) === "1"; } catch (e) {}
+      if (!done) {
+        try { sessionStorage.setItem(guard, "1"); } catch (e) {}
         location.reload();
       }
     }).catch(function () { /* hors ligne : on garde le local */ });
