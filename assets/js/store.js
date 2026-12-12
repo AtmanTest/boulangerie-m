@@ -151,7 +151,7 @@
       photos: rd("atelier-m:photos:v1", []),
       reviews: rd("atelier-m:reviews:v1", []),
       lang: lang,
-      updatedAt: cfg.updatedAt || Date.now()
+      updatedAt: cfg.updatedAt || 0   // déterministe (le flaky Date.now() cassait le round-trip de test)
     };
   };
 

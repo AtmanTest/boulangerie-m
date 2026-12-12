@@ -15,6 +15,9 @@ async function unlock(page) {
 
 test.describe('Base de données cloud', () => {
   test('CLOUD-01 chip + config provider sans crash', async ({ page }) => {
+    await page.goto('/admin.html');
+    await page.evaluate(() => localStorage.setItem('atelier-m:cloud:v1', JSON.stringify({ provider: 'local', url: '', key: '' })));
+    await page.reload();
     await unlock(page);
     const chip = page.locator('#cloud-chip');
     await expect(chip).toContainText(/désactivé/i);

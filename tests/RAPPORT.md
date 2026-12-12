@@ -3,6 +3,16 @@
 > Ce fichier est **rempli après chaque run global** (harness + Playwright).
 > Plan de référence : [PLAN-DE-TEST.md](PLAN-DE-TEST.md) — 171 cas.
 
+## Run #6 — 2026-12-12 — ✅ 189/189 (chromium + firefox + mobile)
+
+**Base cloud réelle activée** : projet Supabase `uuxaifiystjbniezebaa` (celui géré par le PAT fourni).
+Table `settings` créée via l'API Management (`database/query`), clé anon récupérée (`GET /api-keys`)
+et branchée dans `db-config.js` (provider `supabase`). Synchro vérifiée de bout en bout contre la
+vraie base avec la clé anon : lecture `main` v0 (200), upsert POST `Prefer: merge-duplicates` (200),
+restauration PATCH (204). Tests rendus déterministes vis-à-vis de la base de prod (état local forcé
+dans cloud.spec / fields-all.spec / harness CLOUD-01) + correctif du `Store.snapshot()` non
+déterministe (`updatedAt || 0`) qui rendait CLOUD-02 flaky. GUIDE §3bis mis à jour.
+
 ## Run #5 — 2026-12-12 — ✅ 189/189 (chromium + firefox + mobile)
 
 Couche **base de données cloud** (`assets/js/db.js` + `db-config.js` + `supabase/schema.sql`) :

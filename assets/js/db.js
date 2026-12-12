@@ -29,7 +29,7 @@
 
   function enabled() {
     var c = conf();
-    return c.provider !== "local" && !!c.url;
+    return c.provider !== "local" && !!c.url && !!c.key;
   }
 
   function headers() {

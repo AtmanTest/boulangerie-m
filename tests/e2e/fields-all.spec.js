@@ -3,6 +3,8 @@ const { test, expect } = require('@playwright/test');
 
 async function unlock(page) {
   await page.goto('/admin.html');
+  // évite que les sauvegardes de tests ne poussent vers la vraie base cloud
+  await page.evaluate(() => localStorage.setItem('atelier-m:cloud:v1', JSON.stringify({ provider: 'local', url: '', key: '' })));
   if (await page.locator('#lock').isHidden()) return;
   for (let i = 0; i < 3; i++) {
     await page.fill('#lock input', '1234');

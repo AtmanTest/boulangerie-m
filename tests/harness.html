@@ -650,6 +650,8 @@
       } },
 
     { id: "CLOUD-01", group: "i18n & champs", title: "Base cloud : chip « désactivé » en local, config enregistrée, provider supabase activable", run: async function () {
+        await loadPage("admin.html");
+        win("admin.html").localStorage.setItem("atelier-m:cloud:v1", JSON.stringify({ provider: "local", url: "", key: "" }));
         await loadPage("admin.html"); await unlockAdmin();
         var chip = q("admin.html", "#cloud-chip");
         assert(chip, "chip cloud absente");

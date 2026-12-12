@@ -78,6 +78,10 @@ Par défaut (« provider **local** »), les réglages vivent dans le navigateur 
    (recettes, textes, chiffres, coordonnées, horaires, photos, avis, langue) vers la table `settings` ;
    le chip d'état en haut de l'admin affiche « ☁️ Syncro vN ».
 
+**État courant :** projet Supabase `uuxaifiystjbniezebaa` connecté — la table `settings` existe,
+la clé anon est pré-configurée dans `db-config.js` et la synchro a été testée de bout en bout
+(lecture, upsert, restauration). Aucun collage manuel n'est nécessaire pour ce projet.
+
 Gestes disponibles : **⬇️ Tirer du cloud** (recharger la vitrine depuis la base), **⬆️ Pousser**
 (écraser la base avec l'état local), gestion des **conflits** par version monotone (confirmation
 avant écrasement), garde de taille (> 3,5 Mo : les photos restent en local), et repli automatique
