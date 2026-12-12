@@ -431,12 +431,13 @@
         document.getElementById("ph-in-" + i).addEventListener("change", function (e) {
           var f = e.target.files[0]; e.target.value = "";
           if (!f) return;
-          resizeImage(f, 1600, 0.82).then(function (data) {
+          resizeImage(f, 1280, 0.76).then(function (data) {
             var photos = readLS(K_PH, []);
             photos[i] = data;
             writeLS(K_PH, photos);
             renderPhSlots();
             toast(t("ts.photo"));
+            scheduleCloudPush();
           }).catch(function (err) { toast(t("ts.photoFail", { e: err.message })); });
         });
         document.getElementById("ph-del-" + i).addEventListener("click", function () {
@@ -445,6 +446,7 @@
           writeLS(K_PH, photos);
           renderPhSlots();
           toast(t("ts.photoDel"));
+          scheduleCloudPush();
         });
       })(i);
     }
@@ -481,6 +483,7 @@
     writeLS(K_PH, picked);
     renderPhSlots();
     closeGal();
+    scheduleCloudPush();
     toast(t("ts.galOk", { n: picked.length }));
   }
 
@@ -614,7 +617,10 @@
     var probe = JSON.stringify(snap);
     if (probe.length > 3500000) {
       snap.photos = [];
-      toast("Document trop volumineux : photos exclues du cloud (restent en local)");
+      var mo = Math.round(probe.length / 1048576 * 10) / 10;
+      cloudChip("⚠️ Photos non synchronisées (trop lourdes)");
+      toast("Photos trop lourdes pour la base (" + mo + " Mo) : elles restent sur cet appareil. " +
+            "Réduisez à 1 ou 2 photos, ou utilisez la galerie du site (images déjà optimisées).");
     }
     return window.CloudDB.save(snap, cloudLastVersion, force).then(function (res) {
       if (res && res.conflict) {
@@ -634,6 +640,15 @@
       toast("Synchro cloud impossible : " + String((e && e.message) || e));
       return null;
     });
+  }
+
+  /* Pousse vers la base après une modification isolée (photos, avis…),
+     avec debounce pour ne pas marteler PostgREST. */
+  var cloudPushTimer = null;
+  function scheduleCloudPush() {
+    if (!window.CloudDB || !window.CloudDB.enabled()) return;
+    clearTimeout(cloudPushTimer);
+    cloudPushTimer = setTimeout(function () { syncToCloud(false); }, 900);
   }
 
   /* ---------- câblage ---------- */

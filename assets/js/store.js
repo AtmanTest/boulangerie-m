@@ -146,7 +146,7 @@
     var lang = null;
     try { lang = localStorage.getItem("atelier-m:lang"); } catch (e) {}
     return {
-      produits: rd("atelier-m:produits:v1", []),
+      produits: Store.all(),          // seeds résolus : sinon un push depuis un navigateur neuf enverrait []
       config: cfg,
       photos: rd("atelier-m:photos:v1", []),
       reviews: rd("atelier-m:reviews:v1", []),
